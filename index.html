@@ -119,7 +119,8 @@
  <a href="contact.html">संपर्क व दुकान</a>
  </nav>
  <div class="header-actions">
- <a href="cart.html" class="cart-trigger-btn" id="header-cart-link" aria-label="कार्ट">
+ <button type="button" class="lang-switch-btn" id="vm-lang-switch-btn" role="switch" aria-checked="false" aria-label="Switch language to English" title="Switch language to English"><span class="vm-toggle-track" aria-hidden="true"><span class="vm-toggle-option vm-toggle-hi">हि</span><span class="vm-toggle-knob"></span><span class="vm-toggle-option vm-toggle-en">EN</span></span></button>
+      <a href="cart.html" class="cart-trigger-btn" id="header-cart-link" aria-label="कार्ट">
  <span>🛒 कार्ट</span>
  <span class="cart-badge" id="header-cart-count">0</span>
  </a>
@@ -282,42 +283,44 @@
  <p>प्रतिदिन सुबह 9:00 बजे से रात 9:00 बजे तक<br>GSTIN: 23BSDPV5529B1ZV</p>
  </div>
  </div>
- </div>
+     <div class="vm-contact-map-block">
+      <div class="vm-map-frame-wrap">
+      <iframe title="विश्वकर्मा म्यूज़िकल्स अमानगंज लोकेशन मैप" src="https://maps.google.com/maps?q=24.4278711,80.0425885&z=16&output=embed" width="100%" height="280" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+      <div class="sec-actions-row vm-directions-row">
+        <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=24.4278711,80.0425885" target="_blank" rel="noopener noreferrer">डायरेक्शन देखें</a>
+      </div>
+    </div>
+  </div>
  </section>
 
  </main>
  <div class="sec-footer-light-wrap">
-<section id="vm-customer-trust-hub" style="padding:28px 16px;background:#fffaf0;border-top:1px solid #ead7b7;">
- <div style="max-width:1200px;margin:0 auto;">
- <h2 style="margin:0 0 8px;color:#4a1105 !important;font-weight:800;">विश्वकर्मा म्यूज़िकल्स - ग्राहक भरोसा, गुणवत्ता व कार्यशाला प्रमाण (स्था. 1990)</h2>
- <p style="margin:0 0 16px;color:#231208 !important;font-weight:600;">प्रोप्राइटर: तुलसी दास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | सीधा कॉल: <strong>+91 97550 88022</strong> | ईमेल: <strong>info@vishwakarmamusicals.in</strong></p>
- <div class="vm-trust-grid">
- <div class="vm-trust-card">
- <strong>1990 से हस्तनिर्मित परंपरा</strong>
- <span>चीड़, सागौन, शीशम व आम की लकड़ी, बकरे के चमड़े के जांचे हुए पुड़े और 440Hz सुर मिलान के साथ विश्वसनीय कारीगरी।</span>
- </div>
- <div class="vm-trust-card">
- <strong>सत्यापित GSTIN व MSME पंजीकरण</strong>
- <span>GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; पारदर्शी Zoho बिलिंग व स्पष्ट कर विवरण।</span>
- </div>
- <div class="vm-trust-card">
- <strong>सुरक्षित HDFC बैंक / UPI सत्यापन</strong>
- <span>हर ऑनलाइन ऑर्डर भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद ही प्रसंस्करण व डिस्पैच के लिए आगे बढ़ता है।</span>
- </div>
- <div class="vm-trust-card">
- <strong>Delhivery One कूरियर व 6 माह वारंटी</strong>
- <span>नए वाद्य यंत्रों की सुरक्षित देशव्यापी कूरियर शिपिंग तथा कार्यशाला में 6 माह सीमित कारीगरी व सुर वारंटी।</span>
- </div>
- </div>
- <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;">
- <a href="catalog.html" class="btn" style="padding:10px 16px;background:#6b1d08;color:#fde047;border-radius:8px;text-decoration:none;font-weight:700;">लाइव कैटलॉग देखें</a>
- <a href="downloads.html" class="btn" style="padding:10px 16px;background:#fde047;color:#231208 !important;border-radius:8px;text-decoration:none;font-weight:800;border:1px solid #160a04;">कैटलॉग व ब्रोशर डाउनलोड करें</a>
- 
- </div>
- <div style="margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid #d4a340;">
- <iframe title="विश्वकर्मा म्यूज़िकल्स अमानगंज लोकेशन मैप" src="https://maps.google.com/maps?q=24.4278711,80.0425885&z=16&output=embed" width="100%" height="280" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
- </div>
- </div>
+<section class="sec-light workshop-assurance-light" id="workshop-assurance">
+  <div class="container">
+    <div class="sec-head">
+      <h2>विश्वकर्मा म्यूज़िकल्स — गुणवत्ता व कार्यशाला प्रमाण</h2>
+      <p>प्रोप्राइटर: तुलसी दास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, म.प्र. - 488441 | कॉल: +91 97550 88022 | ईमेल: info@vishwakarmamusicals.in</p>
+    </div>
+    <div class="contact-three-cards">
+      <div class="contact-item-card">
+        <b>1990 से हस्तनिर्मित परंपरा</b>
+        <p>चीड़, सागौन, शीशम व आम की लकड़ी, बकरे के चमड़े के जांचे हुए पुड़े और 440Hz सुर मिलान के साथ विश्वसनीय कारीगरी।</p>
+      </div>
+      <div class="contact-item-card">
+        <b>सत्यापित GSTIN व MSME पंजीकरण</b>
+        <p>GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; स्पष्ट कर विवरण व पारदर्शी बिलिंग व्यवस्था।</p>
+      </div>
+      <div class="contact-item-card">
+        <b>भुगतान सत्यापन, Delhivery One व वारंटी</b>
+        <p>भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद Delhivery One से सुरक्षित डिस्पैच व कार्यशाला में 6 माह सीमित वारंटी।</p>
+      </div>
+    </div>
+    <div class="sec-actions-row">
+      <a class="btn btn-gold" href="catalog.html">लाइव कैटलॉग देखें</a>
+      <a class="btn btn-outline" href="downloads.html">कैटलॉग व ब्रोशर डाउनलोड करें</a>
+    </div>
+</div>
 </section>
 <footer class="page-footer-nav-dark">
  <div class="pfn-links">

@@ -97,13 +97,6 @@
         '<strong>विश्वकर्मा म्यूज़िकल्स</strong>' +
         '<button type="button" id="vm-drawer-close" aria-label="मेन्यू बंद करें">✕</button>' +
       '</div>' +
-      '<div class="vm-drawer-lang-row">' +
-        '<span class="vm-drawer-lang-label">भाषा:</span>' +
-        '<div class="vm-lang-switch-bar vm-drawer-lang-bar" aria-label="भाषा चुनें">' +
-          '<button type="button" class="vm-lang-btn" data-vm-set-lang="hi" aria-pressed="true">हिंदी</button>' +
-          '<button type="button" class="vm-lang-btn" data-vm-set-lang="en" aria-pressed="false">English</button>' +
-        '</div>' +
-      '</div>' +
       '<a href="index.html">होम</a>' +
       '<a href="instruments.html">वाद्य यंत्र</a>' +
       '<a href="catalog.html">लाइव कैटलॉग</a>' +
@@ -165,93 +158,7 @@
   }
 
   function rebuildTrustSectionOnce() {
-    if (document.getElementById("vm-trust-rebuilt-section")) return;
-    var oldTrust = document.getElementById("vm-customer-trust-hub") || Array.prototype.slice.call(document.querySelectorAll("section")).find(function (sec) {
-      var txt = sec.textContent || "";
-      return txt.indexOf("विश्वकर्मा म्यूज़िकल्स - ग्राहक भरोसा, गुणवत्ता व कार्यशाला प्रमाण") !== -1;
-    });
-    if (!oldTrust || !oldTrust.parentElement) return;
-
-    var anchorParent = oldTrust.parentElement;
-    var nextSibling = oldTrust.nextElementSibling;
-    var existingMapIframe = oldTrust.querySelector("iframe[src*='maps.google.com'], iframe[src*='google.com/maps']");
-    if (existingMapIframe && existingMapIframe.parentNode) {
-      existingMapIframe.parentNode.removeChild(existingMapIframe);
-    }
-    anchorParent.removeChild(oldTrust);
-
-    var sec = document.createElement("section");
-    sec.id = "vm-trust-rebuilt-section";
-    sec.className = "vm-trust-section";
-    sec.setAttribute("data-vm-trust-section", "1");
-
-    var h2 = document.createElement("h2");
-    h2.className = "vm-trust-heading";
-    h2.textContent = "विश्वकर्मा म्यूज़िकल्स - ग्राहक भरोसा, गुणवत्ता व कार्यशाला प्रमाण";
-    sec.appendChild(h2);
-
-    var meta = document.createElement("p");
-    meta.className = "vm-trust-meta-line";
-    meta.innerHTML =
-      "प्रोप्राइटर: तुलसी दास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | सीधा कॉल: <strong>+91 97550 88022</strong> | ईमेल: <strong>info@vishwakarmamusicals.in</strong>";
-    sec.appendChild(meta);
-
-    var cardsData = [
-      {
-        title: "1990 से हस्तनिर्मित परंपरा",
-        desc: "चीड़, सागौन, शीशम व आम की लकड़ी, बकरे के चमड़े के जांचे हुए पुड़े और 440Hz सुर मिलान के साथ विश्वसनीय कारीगरी।"
-      },
-      {
-        title: "सत्यापित GSTIN व MSME पंजीकरण",
-        desc: "GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; पारदर्शी Zoho बिलिंग व स्पष्ट कर विवरण।"
-      },
-      {
-        title: "सुरक्षित HDFC बैंक / UPI सत्यापन",
-        desc: "हर ऑनलाइन ऑर्डर भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद ही प्रसंस्करण व डिस्पैच के लिए आगे बढ़ता है।"
-      },
-      {
-        title: "Delhivery One कूरियर व 6 माह वारंटी",
-        desc: "नए वाद्य यंत्रों की सुरक्षित देशव्यापी कूरियर शिपिंग तथा कार्यशाला में 6 माह सीमित कारीगरी व सुर वारंटी।"
-      }
-    ];
-
-    var grid = document.createElement("div");
-    grid.className = "vm-trust-cards-grid";
-    cardsData.forEach(function (item) {
-      var card = document.createElement("div");
-      card.className = "vm-trust-small-card";
-      card.innerHTML = "<h3>" + item.title + "</h3><p>" + item.desc + "</p>";
-      grid.appendChild(card);
-    });
-    sec.appendChild(grid);
-
-    var rating = document.createElement("p");
-    rating.className = "vm-trust-rating-plain";
-    rating.textContent = "Google रेटिंग: 5.0 ★ (12+ सत्यापित ग्राहक समीक्षाएं)";
-    sec.appendChild(rating);
-
-    var btnRow = document.createElement("div");
-    btnRow.className = "vm-trust-bottom-cta-row";
-    btnRow.innerHTML =
-      "<a href='catalog.html' class='btn vm-3d-btn'>लाइव कैटलॉग देखें</a>" +
-      "<a href='downloads.html' class='btn vm-3d-btn'>कैटलॉग व ब्रोशर डाउनलोड करें</a>";
-    sec.appendChild(btnRow);
-
-    if (existingMapIframe) {
-      existingMapIframe.style.border = "0";
-      existingMapIframe.style.display = "block";
-      existingMapIframe.style.width = "100%";
-      var mapBox = document.createElement("div");
-      mapBox.className = "vm-map-frame-wrap vm-trust-map-wrap";
-      mapBox.appendChild(existingMapIframe);
-      sec.appendChild(mapBox);
-    }
-
-    if (nextSibling && nextSibling.parentElement === anchorParent) {
-      anchorParent.insertBefore(sec, nextSibling);
-    } else {
-      anchorParent.appendChild(sec);
-    }
+    return;
   }
 
   function applySmartWrapping() {
@@ -264,7 +171,7 @@
       "अमानगंज, जिला पन्ना (म.प्र.) 488441"
     ];
 
-    document.querySelectorAll(".badge-tag, .vm-trust-meta-line, .pfn-copy, .meta-bar span, .sec-head p").forEach(function (el) {
+    document.querySelectorAll(".badge-tag, .pfn-copy, .meta-bar span, .sec-head p").forEach(function (el) {
       if (el.getAttribute("data-vm-wrapped") === "1") return;
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
       var textNodes = [];
@@ -307,7 +214,7 @@
 
     var mapIframe = document.querySelector("iframe[src*='maps.google.com'], iframe[src*='google.com/maps']");
     if (!mapIframe || mapIframe.dataset.vmMapDone === "1") return;
-    if (mapIframe.closest("#vm-trust-rebuilt-section, #vm-customer-trust-hub, #shop-google-map")) return;
+    if (mapIframe.closest("#shop-google-map")) return;
     mapIframe.dataset.vmMapDone = "1";
 
     var mapWrap = mapIframe.closest(".vm-map-frame-wrap") || mapIframe.parentElement || mapIframe;
@@ -468,7 +375,7 @@
     "झीका": "Jheeka", "झांझ": "Jhanjh", "मंजीरा": "Manjeera", "पारंपरिक लकड़ी का डमरू": "Traditional Wooden Damru",
     "लोक वाद्य": "Folk Instruments", "सहायक सामग्री": "Accessories", "धोंकनी": "Dhonkni",
     "मुख्य शिल्पकार": "Master Craftsman", "संस्थापक व मुख्य शिल्पकार": "Founder & Master Craftsman",
-    "स्था. 1990": "Est. 1990", "स्थापित 1990": "Established 1990", : "35+ years of experience",
+    "स्था. 1990": "Est. 1990", "स्थापित 1990": "Established 1990",
     "कार्यशाला सेवा": "Workshop service",
     "अमानगंज कार्यशाला में उपलब्ध": "Available at the Amanganj workshop", "संपर्क करें": "Contact us",
     "कार्ट देखें →": "View cart →", "कार्ट में जोड़ें": "Add to cart", "कार्ट देखें": "View cart",
@@ -1107,7 +1014,7 @@
       if (typeof NodeFilter !== "undefined") {
         var walker = document.createTreeWalker(walkRoot, NodeFilter.SHOW_TEXT, {
           acceptNode: function (node) {
-            return node.parentElement && node.parentElement.closest("script, style, noscript, template, [data-vm-set-lang]")
+            return node.parentElement && node.parentElement.closest("script, style, noscript, template, #vm-lang-switch-btn")
               ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
           }
         });
@@ -1131,7 +1038,7 @@
         for (var e = 0; e < descendants.length; e++) elements.push(descendants[e]);
       }
       elements.forEach(function (el) {
-        if (el.closest && el.closest("script, style, noscript, template")) return;
+        if (el.closest && el.closest("script, style, noscript, template, #vm-lang-switch-btn")) return;
         ["placeholder", "aria-label", "title", "alt", "data-label"].forEach(function (attr) {
           if (!el.hasAttribute(attr)) return;
           var saved = vmAttributeOriginals.get(el);
@@ -1171,10 +1078,6 @@
       else if (hiVal) el.textContent = hiVal;
     }
 
-    var switcherBars = document.querySelectorAll(".vm-lang-switch-bar");
-    for (var s = 0; s < switcherBars.length; s++) {
-      switcherBars[s].setAttribute("aria-label", activeLang === "en" ? "Choose Language" : "भाषा चुनें");
-    }
 
     var navAndHeaderItems = document.querySelectorAll(".site-header .brand-name, .site-header .main-nav a, .site-header .cart-trigger-btn > span:first-child");
     for (var n = 0; n < navAndHeaderItems.length; n++) {
@@ -1193,46 +1096,15 @@
       if (hiLine) hiLine.style.display = activeLang === "en" ? "none" : "";
     }
 
-    var buttons = document.querySelectorAll("[data-vm-set-lang]");
-    for (var k = 0; k < buttons.length; k++) {
-      buttons[k].setAttribute("aria-pressed", buttons[k].getAttribute("data-vm-set-lang") === activeLang ? "true" : "false");
-    }
 
     applyUnifiedTranslations(activeLang);
     if (typeof window.vmFitCardTitles === "function") window.vmFitCardTitles(document);
     document.documentElement.setAttribute("data-vm-lang-pending", "0");
     if (typeof window.CustomEvent === "function") {
-      var languageEvent = new CustomEvent("vm:languagechange", { detail: { language: activeLang, previousLanguage: previousLang } });
-      window.dispatchEvent(languageEvent);
-      document.dispatchEvent(new CustomEvent("vm:languagechange", { detail: { language: activeLang, previousLanguage: previousLang } }));
+      document.dispatchEvent(new CustomEvent("vm:languagechange", { bubbles: true, detail: { language: activeLang, previousLanguage: previousLang } }));
     }
   }
 
-  function injectLanguageSwitcherIfNeeded() {
-    if (document.querySelector(".header-actions .vm-lang-switch-bar, .site-header .vm-lang-switch-bar")) return;
-    var headerTarget = document.querySelector(".site-header .header-actions") || document.querySelector("header .container, header nav, header");
-    if (!headerTarget) return;
-    var bar = document.createElement("div");
-    bar.className = "vm-lang-switch-bar";
-    bar.setAttribute("aria-label", "भाषा चुनें");
-    var hiBtn = document.createElement("button");
-    hiBtn.type = "button";
-    hiBtn.className = "vm-lang-btn";
-    hiBtn.setAttribute("data-vm-set-lang", "hi");
-    hiBtn.textContent = "हिंदी";
-    var enBtn = document.createElement("button");
-    enBtn.type = "button";
-    enBtn.className = "vm-lang-btn";
-    enBtn.setAttribute("data-vm-set-lang", "en");
-    enBtn.textContent = "English";
-    bar.appendChild(hiBtn);
-    bar.appendChild(enBtn);
-    if (headerTarget.classList && headerTarget.classList.contains("header-actions") && headerTarget.firstChild) {
-      headerTarget.insertBefore(bar, headerTarget.firstChild);
-    } else {
-      headerTarget.appendChild(bar);
-    }
-  }
 
   function loadSavedProfile() {
     try { var raw = window.localStorage.getItem(PROFILE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
@@ -1345,10 +1217,7 @@
     return value;
   }
 
-  document.addEventListener("click", function (ev) {
-    var target = ev.target && ev.target.closest ? ev.target.closest("[data-vm-set-lang]") : null;
-    if (target) applyLanguageState(target.getAttribute("data-vm-set-lang"));
-  });
+
 
   if (typeof MutationObserver !== "undefined" && document.documentElement) {
     var vmObserverTimer = null;
@@ -1387,12 +1256,10 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
-      injectLanguageSwitcherIfNeeded();
       applyLanguageState(detectDeviceLanguage());
       enhanceFormsWithEasyExamples();
     });
   } else {
-    injectLanguageSwitcherIfNeeded();
     applyLanguageState(detectDeviceLanguage());
     enhanceFormsWithEasyExamples();
   }
@@ -1406,4 +1273,33 @@
       return targetLanguage === "en" ? vmTranslateKnown(value) : vmTranslateKnownToHindi(value);
     }
   };
+})();
+
+/* One shared switch handler and visual-state synchronizer. */
+(function () {
+  function syncSwitch(language) {
+    var btn = document.getElementById("vm-lang-switch-btn");
+    if (!btn) return;
+    var isEn = language === "en";
+    btn.setAttribute("aria-checked", isEn ? "true" : "false");
+    btn.setAttribute("aria-label", isEn ? "Switch language to Hindi" : "Switch language to English");
+    btn.setAttribute("title", isEn ? "Switch language to Hindi" : "Switch language to English");
+    btn.setAttribute("data-lang", isEn ? "en" : "hi");
+  }
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("#vm-lang-switch-btn") : null;
+    if (!btn) return;
+    ev.preventDefault();
+    var current = document.documentElement.getAttribute("data-vm-lang") || "hi";
+    var next = current === "en" ? "hi" : "en";
+    if (window.VM_LangController && typeof window.VM_LangController.applyLanguageState === "function") {
+      window.VM_LangController.applyLanguageState(next);
+    }
+  });
+  document.addEventListener("vm:languagechange", function (ev) {
+    syncSwitch(ev.detail && ev.detail.language ? ev.detail.language : (document.documentElement.getAttribute("data-vm-lang") || "hi"));
+  });
+  function syncInitial() { syncSwitch(document.documentElement.getAttribute("data-vm-lang") || window.VM_INITIAL_LANG || "hi"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncInitial, { once: true });
+  else syncInitial();
 })();

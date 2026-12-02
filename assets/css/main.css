@@ -1191,15 +1191,9 @@ img, svg, iframe, video, input, textarea, select {
 .badge-tag,
 .sec-head p,
 .pfn-copy,
-.vm-trust-meta-line {
-  text-wrap: balance;
-}
 
 @media (max-width: 420px) {
 
-  .vm-trust-meta-line .vm-nowrap {
-    white-space: normal;
-  }
 }
 
 /* Workshop Light First Section */
@@ -1395,23 +1389,6 @@ section#workshop-services .btn-outline {
   visibility: visible;
 }
 
-.vm-drawer-lang-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px 12px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid rgba(253, 224, 71, 0.2);
-}
-
-.vm-drawer-lang-label {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #fde68a;
-}
-
 .vm-drawer-header {
   display: flex;
   justify-content: space-between;
@@ -1472,128 +1449,7 @@ section#workshop-services .btn-outline {
   color: #fde047;
 }
 
-/* Trust Section */
-#vm-trust-rebuilt-section,
-.vm-trust-section {
-  max-width: 1120px;
-  margin: 0 auto 28px;
-  padding: 24px 18px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
 
-#vm-trust-rebuilt-section .vm-trust-heading,
-.vm-trust-section .vm-trust-heading {
-  margin: 2px 0;
-  color: #4a1105;
-  font-weight: 800;
-  text-align: center;
-}
-
-#vm-trust-rebuilt-section .vm-trust-meta-line,
-#vm-trust-rebuilt-section .vm-trust-rating-plain,
-.vm-trust-section .vm-trust-meta-line,
-.vm-trust-section .vm-trust-rating-plain {
-  margin: 0;
-  color: #231208;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-.vm-trust-cards-grid {
-  width: 100%;
-  max-width: 1060px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 8px auto;
-}
-
-.vm-trust-small-card {
-  position: relative;
-  isolation: isolate;
-  background: #220f06;
-  color: #fff8eb;
-  border: 1.5px solid #c9942c;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-  text-align: center;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
-}
-
-.vm-trust-small-card:hover {
-  transform: translateY(-4px);
-  background: #2b1308;
-  border-color: #ffe08a;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.30);
-}
-
-.vm-trust-small-card h3 {
-  color: #ffe08a;
-  margin: 0 0 6px 0;
-  font-weight: 700;
-}
-
-.vm-trust-small-card p {
-  color: #fff8eb;
-  margin: 0;
-  line-height: 1.55;
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-.vm-trust-bottom-cta-row {
-  margin-top: 6px;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: center;
-}
-
-/* The runtime rebuilds #vm-customer-trust-hub as #vm-trust-rebuilt-section.
-   Use dark text for its heading and metadata because the footer surface is light. */
-#vm-trust-rebuilt-section .vm-trust-heading {
-  color: #4a1105 !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
-
-#vm-trust-rebuilt-section .vm-trust-meta-line,
-#vm-trust-rebuilt-section .vm-trust-meta-line strong,
-#vm-trust-rebuilt-section .vm-trust-rating-plain {
-  color: #231208 !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
-
-.vm-trust-map-wrap {
-  width: 100%;
-  max-width: 1060px;
-  margin: 8px auto 0;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 2px solid var(--gold-border);
-  box-shadow: 0 8px 22px rgba(28, 15, 6, 0.18);
-  background: #eae0d0;
-}
-
-.vm-trust-map-wrap iframe {
-  width: 100%;
-  height: 280px;
-  border: 0;
-  display: block;
-}
 
 .vm-3d-btn {
   display: inline-flex;
@@ -1739,22 +1595,23 @@ footer.page-footer-nav-dark {
   .vm-mobile-menu-btn {
     display: inline-flex;
   }
-  .main-nav,
-  nav.main-nav,
-  .desktop-nav,
-  .nav-links,
-  .header-nav,
-  .header-nav-links,
-  .site-header .header-actions .vm-lang-switch-bar {
-    display: none;
-  }
-  .site-header .header-inner {
+  .site-header .header-inner,
+  .site-header .header-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: nowrap;
     gap: 8px;
   }
+  .main-nav,
+  nav.main-nav,
+  .desktop-nav,
+  .nav-links,
+  .header-nav,
+  .header-nav-links {
+    display: none !important;
+  }
+  .site-header .header-actions { flex-shrink: 0; gap: 6px; }
   .site-header .brand-logo {
     flex: 1 1 auto;
     min-width: 0;
@@ -1892,15 +1749,6 @@ footer.page-footer-nav-dark {
   }
 }
 
-@media (max-width: 640px) {
-  .vm-trust-cards-grid,
-  .vm-trust-grid {
-    grid-template-columns: 1fr;
-  }
-  .vm-trust-map-wrap iframe {
-    height: 240px;
-  }
-}
 
 @media (max-width: 600px) {
   .inst-grid {
@@ -1926,75 +1774,13 @@ html[lang="en"] .vm-name-en,
 html[lang="en"] [data-vm-en-only="1"] {
   display: none !important;
 }
-.vm-lang-switch-bar { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; flex-shrink: 0; }
-.vm-lang-btn {
-  padding: 5px 10px;
-  min-height: 32px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(230, 184, 77, 0.58);
-  background: rgba(255, 255, 255, 0.05);
-  color: #f7eee4;
-  cursor: pointer;
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-family: inherit;
-  line-height: 1.2;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-.vm-lang-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
-.vm-lang-btn[aria-pressed="true"] {
-  background: var(--gold-bright);
-  color: #1a0e04;
-  border-color: var(--gold-bright);
-  font-weight: 800;
-}
 .vm-field-guide { display: block; margin-top: 4px; font-size: 12px; line-height: 1.45; opacity: 0.88; }
 .vm-autofill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; }
 .vm-autofill-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
 
-
-/* Vishwakarma Musicals: High-contrast text & grid visibility for #vm-customer-trust-hub */
-#vm-customer-trust-hub,
-#vm-customer-trust-hub p,
-#vm-customer-trust-hub span,
-#vm-customer-trust-hub strong {
-  color: #231208 !important;
-}
-#vm-customer-trust-hub h2 {
-  color: #4a1105 !important;
-}
-.vm-trust-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 14px auto;
-}
-.vm-trust-card {
-  background: #220f06;
-  color: #fffaf0;
-  border: 1.5px solid #c9942c;
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-}
-#vm-customer-trust-hub .vm-trust-card,
-#vm-customer-trust-hub .vm-trust-card span {
-  color: #fffaf0 !important;
-}
-#vm-customer-trust-hub .vm-trust-card strong {
-  color: #ffe08a !important;
-}
-
 /* Keep trust-card spacing consistent on narrow screens. */
 @media (max-width: 768px) {
   .hero-trust-row,
-  .vm-trust-grid {
-    gap: 8px !important;
-  }
 }
 
 /* Footer wrapper consolidated above */
@@ -2002,3 +1788,131 @@ html[lang="en"] [data-vm-en-only="1"] {
 
 /* Prevent a mixed-language first paint while the local dictionary is applied. */
 html[data-vm-lang-pending="1"] body { visibility: hidden; }
+
+/* [CENTRAL_CARD_SYSTEM] Shared grid and dark-gold card styling across pages/sections */
+.contact-three-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .contact-three-cards {
+    grid-template-columns: 1fr;
+  }
+}
+.contact-item-card {
+  background: linear-gradient(155deg, #2a1208 0%, #160904 100%) !important;
+  color: #fff9ed !important;
+  border: 2px solid #9c6221 !important;
+  border-radius: 14px !important;
+  padding: 22px 20px !important;
+  box-shadow: 0 8px 22px rgba(28, 15, 6, 0.22) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.contact-item-card b,
+.contact-item-card strong {
+  color: #ffd97d !important;
+  display: block;
+}
+.contact-item-card p {
+  margin: 0 !important;
+  color: #fff6e5 !important;
+  overflow-wrap: anywhere;
+}
+/* [/CENTRAL_CARD_SYSTEM] */
+
+/* [WORKSHOP_ASSURANCE_LIGHT_CENTER] Light background and centered header, buttons, and map */
+section#workshop-assurance.workshop-assurance-light {
+  background: linear-gradient(180deg, #fbf5e8 0%, #f3e7cf 100%) !important;
+  color: #241208 !important;
+  text-align: center !important;
+}
+section#workshop-assurance.workshop-assurance-light .sec-head,
+section#workshop-assurance.workshop-assurance-light .sec-head h2,
+section#workshop-assurance.workshop-assurance-light .sec-head p {
+  text-align: center !important;
+  margin-left: auto;
+  margin-right: auto;
+  color: #241208 !important;
+}
+section#workshop-assurance.workshop-assurance-light .sec-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  text-align: center;
+}
+section#workshop-assurance.workshop-assurance-light .vm-map-frame-wrap {
+  margin-top: 24px;
+  text-align: center;
+}
+section#workshop-assurance.workshop-assurance-light .vm-map-frame-wrap iframe {
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+/* [/WORKSHOP_ASSURANCE_LIGHT_CENTER] */
+
+/* [CONTACT_MAP_DIRECTIONS] Map and directions button at bottom of #contact */
+section#contact .vm-contact-map-block {
+  margin-top: 24px;
+  text-align: center;
+}
+section#contact .vm-map-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  max-width: 920px;
+  height: 280px;
+  margin: 0 auto;
+  border: 2px solid rgba(255, 217, 125, 0.35);
+  border-radius: 12px;
+}
+section#contact .vm-directions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  text-align: center;
+}
+/* [/CONTACT_MAP_DIRECTIONS] */
+
+/* [VM_LANG_SWITCH_3D] Single shared Hindi/English control; readable at browser zoom 100%. */
+.header-actions .lang-switch-btn,
+#vm-lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 5px 9px;
+  border: 1px solid #8e641b;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4b2d1b 0%, #241309 100%);
+  color: #fff1c4;
+  box-shadow: 0 4px 0 #120902, 0 6px 10px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.22);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.header-actions .lang-switch-btn:hover,
+#vm-lang-switch-btn:hover { border-color: #ffe08a; box-shadow: 0 4px 0 #120902, 0 7px 13px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3); }
+.header-actions .lang-switch-btn:active,
+#vm-lang-switch-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #120902, 0 3px 6px rgba(0,0,0,.3), inset 0 1px 2px rgba(0,0,0,.25); }
+.vm-toggle-track { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 54px; height: 27px; padding: 0 5px; box-sizing: border-box; border: 1px solid #76501a; border-radius: 999px; background: linear-gradient(180deg,#160d08,#39200e); box-shadow: inset 0 3px 5px rgba(0,0,0,.72), inset 0 1px 1px rgba(255,231,174,.18), 0 1px 0 rgba(255,255,255,.14); }
+.vm-toggle-option { position: relative; z-index: 1; width: 14px; text-align: center; color: #ffe6a0; font: 800 9px/1 Arial,sans-serif; }
+.vm-toggle-knob { position: absolute; z-index: 2; top: 2px; left: 2px; width: 21px; height: 21px; border: 1px solid #fff0bd; border-radius: 50%; background: linear-gradient(145deg,#fff4c9 0%,#f2c65b 48%,#b9791c 100%); box-shadow: 0 2px 3px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.9), inset 0 -2px 2px rgba(122,73,9,.25); transition: transform .24s cubic-bezier(.2,.8,.2,1); }
+#vm-lang-switch-btn[aria-checked="true"] .vm-toggle-knob { transform: translateX(27px); }
+#vm-lang-switch-btn:focus-visible { outline: 3px solid #ffe08a; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { #vm-lang-switch-btn, .vm-toggle-knob { transition-duration: .01ms; } }
+/* [/VM_LANG_SWITCH_3D] */

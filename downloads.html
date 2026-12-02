@@ -67,305 +67,9 @@
  }
 } </style>
 <!-- VM_PREMIUM_VCARD_START -->
-<style id="vm-premium-vcard-style">
- .visiting-card-box {
- position: relative !important;
- background-color: #1a0b05 !important;
- background-image:
- radial-gradient(circle at 50% 0%, rgba(252, 224, 155, 0.25), transparent 55%),
- radial-gradient(circle at 12% 88%, rgba(216, 159, 49, 0.18), transparent 44%),
- radial-gradient(circle at 88% 88%, rgba(216, 159, 49, 0.18), transparent 44%),
- url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2756%27 viewBox=%270 0 56 56%27%3E%3Cg fill=%27none%27 stroke=%27%23fce09b%27 stroke-opacity=%270.11%27 stroke-width=%271%27%3E%3Cpath d=%27M28 4 L52 28 L28 52 L4 28 Z%27/%3E%3Ccircle cx=%2728%27 cy=%2728%27 r=%277%27/%3E%3Ccircle cx=%2728%27 cy=%2728%27 r=%272%27/%3E%3C/g%3E%3C/svg%3E"),
- linear-gradient(155deg, #32170a 0%, #190a04 52%, #0e0502 100%) !important;
- background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 100% 100% !important;
- border: 2.5px solid #e5b042 !important;
- border-radius: 22px !important;
- padding: 28px 22px !important;
- color: #fffdf9 !important;
- font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Hindi', sans-serif !important;
- box-shadow:
- inset 0 0 0 1.5px rgba(252, 224, 155, 0.48),
- inset 0 0 34px rgba(0, 0, 0, 0.58),
- 0 18px 36px rgba(0, 0, 0, 0.42) !important;
- }
- .visiting-card-box::before,
- .visiting-card-box::after {
- content: "" !important;
- position: absolute !important;
- width: 18px !important;
- height: 18px !important;
- border-color: #fce09b !important;
- pointer-events: none !important;
- opacity: 0.85 !important;
- }
- .visiting-card-box::before {
- top: 10px !important;
- left: 10px !important;
- border-top: 2px solid #fce09b !important;
- border-left: 2px solid #fce09b !important;
- border-top-left-radius: 6px !important;
- }
- .visiting-card-box::after {
- bottom: 10px !important;
- right: 10px !important;
- border-bottom: 2px solid #fce09b !important;
- border-right: 2px solid #fce09b !important;
- border-bottom-right-radius: 6px !important;
- }
- .visiting-card-box .vc-top {
- border-bottom: 1px solid rgba(252, 215, 119, 0.42) !important;
- padding-bottom: 14px !important;
- margin-bottom: 14px !important;
- }
- .visiting-card-box .vc-top h3 {
- color: #fce09b !important;
- font-size: clamp(1.48rem, 2.2vw, 1.82rem) !important;
- letter-spacing: 0.02em;
- text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
- }
- .visiting-card-box .vc-body {
- background: rgba(255, 248, 231, 0.055) !important;
- border: 1px solid rgba(252, 215, 119, 0.25) !important;
- border-radius: 14px !important;
- padding: 14px 15px !important;
- font-size: 0.95rem !important;
- line-height: 1.74 !important;
- color: #fbf4e6 !important;
- }
- .visiting-card-box .vc-body p {
- margin: 0 !important;
- padding: 7px 0 !important;
- border-bottom: 1px dashed rgba(252, 215, 119, 0.16) !important;
- }
- .visiting-card-box .vc-body p:last-child {
- border-bottom: 0 !important;
- padding-bottom: 2px !important;
- }
- .visiting-card-box .vc-body p:first-child {
- padding-top: 2px !important;
- }
- .visiting-card-box .vc-footer {
- margin-top: 14px !important;
- padding: 11px 12px !important;
- border-top: 1px solid rgba(252, 215, 119, 0.42) !important;
- background: linear-gradient(90deg, transparent, rgba(252, 215, 119, 0.15), transparent) !important;
- border-radius: 8px !important;
- color: #fce09b !important;
- font-weight: 700 !important;
- display: flex !important;
- flex-direction: column !important;
- align-items: center !important;
- gap: 4px !important;
- }
- .visiting-card-box .vc-footer > span {
- display: block !important;
- width: 100% !important;
- text-align: center !important;
- }
- .visiting-card-box .btn-wrap {
- margin-top: 16px !important;
- display: flex !important;
- gap: 10px !important;
- justify-content: center !important;
- flex-wrap: wrap !important;
- }
 
- @media print {
- @page { size: A4 portrait; margin: 12mm; }
- html, body {
- -webkit-print-color-adjust: exact !important;
- print-color-adjust: exact !important;
- background: #ffffff !important;
- margin: 0 !important;
- padding: 0 !important;
- }
- .site-header,
- .sec-footer-light-wrap,
- .page-footer-nav-dark,
- .mobile-sticky-bar,
- .no-print,
- button,
- .btn-wrap {
- display: none !important;
- }
- body.printing-vcard-only > :not(main),
- body.printing-vcard-only main > :not(#maintenance-guide),
- body.printing-vcard-only #maintenance-guide .sec-head,
- body.printing-vcard-only #maintenance-guide .care-sheet-light,
- body.printing-vcard-only .visiting-card-box .no-print,
- body.printing-vcard-only .visiting-card-box .btn-wrap,
- body.printing-vcard-only .visiting-card-box button {
- display: none !important;
- }
- body.printing-vcard-only main,
- body.printing-vcard-only #maintenance-guide,
- body.printing-vcard-only #maintenance-guide .container,
- body.printing-vcard-only #maintenance-guide .guide-grid {
- display: block !important;
- padding: 0 !important;
- margin: 0 !important;
- width: 100% !important;
- max-width: 100% !important;
- background: transparent !important;
- }
- body.printing-vcard-only .visiting-card-box {
- display: block !important;
- max-width: 460px !important;
- width: 100% !important;
- margin: 14mm auto 0 !important;
- -webkit-print-color-adjust: exact !important;
- print-color-adjust: exact !important;
- box-shadow: inset 0 0 0 1.5px rgba(252, 224, 155, 0.48) !important;
- break-inside: avoid !important;
- page-break-inside: avoid !important;
- }
- }
- /* High-contrast screen and exported-card rules for the maintenance guide. */
- #maintenance-guide .guide-grid {
- grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
- align-items: stretch;
- }
- #maintenance-guide .guide-grid > .care-sheet-light,
- #maintenance-guide .guide-grid > .visiting-card-box {
- box-sizing: border-box;
- min-width: 0;
- width: 100%;
- opacity: 1 !important;
- filter: none !important;
- }
- #maintenance-guide .care-sheet-light {
- background: #ffffff !important;
- color: #1c0f06 !important;
- border: 2px solid #b98222 !important;
- box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
- }
- #maintenance-guide .care-sheet-light h3 {
- color: #4a1105 !important;
- border-bottom-color: #b98222 !important;
- line-height: 1.4;
- overflow-wrap: anywhere;
- }
- #maintenance-guide .care-list {
- margin: 0 0 18px !important;
- padding: 0 !important;
- }
- #maintenance-guide .care-list li {
- color: #231208 !important;
- font-size: 0.97rem;
- line-height: 1.75;
- overflow-wrap: anywhere;
- }
- #maintenance-guide .care-list li strong {
- color: #1c0f06 !important;
- font-weight: 800;
- }
- #maintenance-guide .care-list li::before {
- color: #7a4b08 !important;
- }
- #maintenance-guide .visiting-card-box {
- color: #fffdf9 !important;
- -webkit-text-fill-color: #fffdf9;
- border-color: #e5b042 !important;
- }
- #maintenance-guide .visiting-card-box .vc-top span,
- #maintenance-guide .visiting-card-box .vc-top h3,
- #maintenance-guide .visiting-card-box .vc-body strong,
- #maintenance-guide .visiting-card-box .vc-footer {
- color: #fce09b !important;
- -webkit-text-fill-color: #fce09b;
- }
- #maintenance-guide .visiting-card-box .vc-top p,
- #maintenance-guide .visiting-card-box .vc-body,
- #maintenance-guide .visiting-card-box .vc-body p,
- #maintenance-guide .visiting-card-box .vc-footer > span {
- color: #fffdf9 !important;
- -webkit-text-fill-color: #fffdf9;
- overflow-wrap: anywhere;
- }
- #maintenance-guide .visiting-card-box .vc-body {
- border-color: rgba(252, 215, 119, 0.55) !important;
- }
- #maintenance-guide .care-sheet-light .btn-wrap,
- #maintenance-guide .visiting-card-box .btn-wrap {
- display: flex;
- flex-wrap: wrap;
- justify-content: center;
- gap: 10px;
- max-width: 100%;
- }
- #maintenance-guide .care-sheet-light .btn.btn-gold,
- #maintenance-guide .visiting-card-box .btn.btn-gold {
- box-sizing: border-box;
- min-width: 0;
- max-width: 100%;
- min-height: 46px;
- color: #160a04 !important;
- -webkit-text-fill-color: #160a04 !important;
- white-space: normal;
- overflow-wrap: anywhere;
- }
- @media (max-width: 900px) {
- #maintenance-guide .guide-grid {
- grid-template-columns: minmax(0, 1fr) !important;
- gap: 18px;
- }
- }
- @media (max-width: 420px) {
- #maintenance-guide .care-sheet-light,
- #maintenance-guide .visiting-card-box {
- padding: 18px 14px !important;
- }
- #maintenance-guide .care-list li {
- font-size: 0.93rem;
- }
- }
-</style>
 <!-- VM_PREMIUM_VCARD_END -->
-<style id="vm-3d-vcard-btns-style">
- .visiting-card-box .btn-wrap {
- margin-top: 18px;
- display: flex;
- gap: 12px 16px;
- justify-content: center;
- align-items: center;
- flex-wrap: wrap;
- }
- .visiting-card-box .btn.btn-gold {
- display: inline-flex;
- align-items: center;
- justify-content: center;
- gap: 8px;
- min-height: 46px;
- padding: 10px 24px;
- border-radius: 999px;
- font-weight: 700;
- font-size: 0.95rem;
- background: linear-gradient(180deg, #fce09b 0%, #d89f31 55%, #b1791a 100%) !important;
- color: #1a0e04 !important;
- -webkit-text-fill-color: #1a0e04 !important;
- border: 1px solid #734c0a !important;
- box-shadow: 0 5px 0 rgba(48,28,8,.55), 0 10px 18px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.6);
- cursor: pointer;
- }
- .visiting-card-box .btn.btn-gold:hover {
- transform: translateY(-3px);
- filter: brightness(1.04);
- box-shadow: 0 8px 0 rgba(48,28,8,.48), 0 16px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.68);
- }
- .visiting-card-box .btn.btn-gold:active {
- transform: translateY(3px);
- box-shadow: 0 2px 0 rgba(48,28,8,.55), 0 4px 8px rgba(0,0,0,.18);
- }
- @media print {
- .visiting-card-box .no-print,
- .visiting-card-box .btn-wrap,
- .visiting-card-box button,
- #print-visiting-card-btn,
- #download-visiting-card-btn {
- display: none !important;
- }
- }
-</style>
+
 
 <style id="vm-care-guide-print-style">
 #vm-care-print-only {
@@ -402,8 +106,75 @@
  }
 }
 </style>
+<style id="vm-right-visiting-card-unified">
+  .visiting-card-box {
+    background: linear-gradient(145deg, #1a0b05 0%, #32170a 58%, #1c0c06 100%);
+    color: #fff6e5;
+    border: 1.5px solid rgba(229, 176, 66, 0.72);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 28px rgba(24, 10, 4, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .visiting-card-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e5b042' stroke-opacity='0.10' stroke-width='1'%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3Cpath d='M32 6v52M6 32h52'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .visiting-card-box > * {
+    position: relative;
+    z-index: 1;
+  }
+  .visiting-card-box .vc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #f3d389;
+    border-bottom: 1px solid rgba(229, 176, 66, 0.28);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .visiting-card-box .vc-title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.25;
+    color: #fff8eb;
+    -webkit-text-fill-color: #fff8eb;
+  }
+  .visiting-card-box .vc-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #f6e2b3;
+  }
+  .visiting-card-box .vc-meta {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #fff6e5;
+  }
+  .visiting-card-box .vc-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(229, 176, 66, 0.28);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media print {
+    .visiting-card-box .no-print,
+    .visiting-card-box .btn-wrap {
+      display: none !important;
+    }
+  }
+</style>
 </head>
-<body> <header class="site-header" id="site-header"> <div class="container header-inner"> <a class="brand-logo" href="index.html"> <img src="assets/images/brand/logo.webp" alt="विश्वकर्मा म्यूज़िकल्स लोगो" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='assets/images/brand/favicon.webp';}else{this.style.display='none';}"> <span class="brand-name">विश्वकर्मा म्यूज़िकल्स</span> </a> <nav class="main-nav" aria-label="मुख्य नेविगेशन"> <a href="index.html">होम</a> <a href="instruments.html">वाद्य यंत्र</a> <a href="workshop.html">वर्कशॉप व मरम्मत</a> <a href="downloads.html">डाउनलोड</a> <a href="about.html">हमारे बारे में</a> <a href="contact.html">संपर्क व दुकान</a> </nav> <div class="header-actions"> <a href="cart.html" class="cart-trigger-btn" id="header-cart-link" aria-label="कार्ट"> <span>🛒 कार्ट</span> <span class="cart-badge" id="header-cart-count">0</span> </a> </div> </div> </header>
+<body> <header class="site-header" id="site-header"> <div class="container header-inner"> <a class="brand-logo" href="index.html"> <img src="assets/images/brand/logo.webp" alt="विश्वकर्मा म्यूज़िकल्स लोगो" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='assets/images/brand/favicon.webp';}else{this.style.display='none';}"> <span class="brand-name">विश्वकर्मा म्यूज़िकल्स</span> </a> <nav class="main-nav" aria-label="मुख्य नेविगेशन"> <a href="index.html">होम</a> <a href="instruments.html">वाद्य यंत्र</a> <a href="workshop.html">वर्कशॉप व मरम्मत</a> <a href="downloads.html">डाउनलोड</a> <a href="about.html">हमारे बारे में</a> <a href="contact.html">संपर्क व दुकान</a> </nav> <div class="header-actions">
+          <button type="button" class="lang-switch-btn" id="vm-lang-switch-btn" role="switch" aria-checked="false" aria-label="Switch language to English" title="Switch language to English"><span class="vm-toggle-track" aria-hidden="true"><span class="vm-toggle-option vm-toggle-hi">हि</span><span class="vm-toggle-knob"></span><span class="vm-toggle-option vm-toggle-en">EN</span></span></button>
+          <a href="cart.html" class="cart-trigger-btn" id="header-cart-link" aria-label="कार्ट"> <span>🛒 कार्ट</span> <span class="cart-badge" id="header-cart-count">0</span> </a> </div> </div> </header>
 <main id="main-content"> <section class="sec-light" id="downloads-section"> <div class="container"> <div class="sec-head"> <h1>डाउनलोड एवं प्रिंट संसाधन केंद्र</h1> <p>विश्वकर्मा म्यूज़िकल्स का आधिकारिक वाद्य कैटलॉग, हारमोनियम धोंकनी व ढोलक रख-रखाव निर्देशिका और डिजिटल विज़िटिंग कार्ड सीधे देखें व PDF में सहेजें।</p> </div> <div class="downloads-grid"> <article class="dl-card-dark"> <div class="dl-icon-circle" aria-hidden="true">📜</div> <span class="dl-tag">A4 प्रिंट व PDF रेडी</span> <h3>आधिकारिक वाद्य एवं सेवा कैटलॉग</h3> <p>स्केल चेंजर हारमोनियम, सफ़री हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।</p> <div class="btn-wrap"> <a class="btn btn-gold" href="catalog.html">📜 कैटलॉग खोलें व PDF सेव करें →</a> </div> </article> <article class="dl-card-dark"> <div class="dl-icon-circle" aria-hidden="true">🪗</div> <span class="dl-tag">रख-रखाव निर्देशिका</span> <h3>वाद्य यंत्र सुरक्षा एवं मौसम देखभाल गाइड</h3> <p>हारमोनियम की धोंकनी और पीतल रीड्स को नमी से बचाने तथा ढोलक व तबले के प्राकृतिक चमड़े के पुड़ों की उम्र बढ़ाने के शिल्प नियम।</p> <div class="btn-wrap"> <a class="btn btn-gold" href="#maintenance-guide">📖 नीचे निर्देशिका पढ़ें ↓</a> </div> </article> <article class="dl-card-dark"> <div class="dl-icon-circle" aria-hidden="true">🪪</div> <span class="dl-tag">संपर्क कार्ड (.vcf)</span> <h3>डिजिटल विज़िटिंग कार्ड</h3> <p>मुख्य शिल्पकार श्री तुलसी दास विश्वकर्मा का सीधा फ़ोन नंबर, आधिकारिक ईमेल, कार्यशाला पता और GSTIN विवरण एक क्लिक में फ़ोन में सहेजें।</p> <div class="btn-wrap"> <button type="button" class="btn btn-gold" id="download-vcard-btn">⬇️ संपर्क (.vcf) फ़ोन में सेव करें</button> </div> </article> </div> </div> </section> <hr class="gold-section-divider"> <section class="sec-dark" id="maintenance-guide"> <div class="container"> <div class="sec-head"> <h2>वाद्य रख-रखाव नियम एवं डिजिटल विज़िटिंग कार्ड</h2> <p>आपके वाद्य यंत्रों का मधुर सुर और मज़बूती वर्षों तक बनाए रखने के लिए आवश्यक सावधानियाँ।</p> </div> <div class="guide-grid"> <div class="care-sheet-light"> <h3>वाद्य यंत्र रख-रखाव एवं कार्यशाला नीति</h3> <ul class="care-list"> <li><strong>हारमोनियम व सफ़री हारमोनियम:</strong> बजाने के बाद स्टॉपर बंद रखें और धोंकनी को पूरी तरह अंदर दबाकर लॉक करें। वाद्य को कभी भी सीलन वाली दीवार या सीधी तेज़ धूप में न रखें।</li> <li><strong>ढोलक व तबला पुड़े:</strong> वर्षा ऋतु में अत्यधिक नमी से बचाने के लिए वाद्य को सूखे कपड़े या कवर में रखें। तान कसने के बाद लंबे समय तक बिना बजाए अत्यधिक तनाव में न छोड़ें।</li> <li><strong>झीका, मंजीरा व बांसुरी:</strong> उपयोग के बाद सूखे सूती कपड़े से पोंछकर रखें ताकि पीतल/कांसा की चमक और बांसुरी की प्राकृतिक नमी संतुलित बनी रहे।</li> <li><strong>कूरियर व मरम्मत नियम:</strong> Delhivery One कूरियर शिपिंग केवल नए वाद्य यंत्रों के ऑर्डर पर उपलब्ध है। किसी भी प्रकार की मरम्मत या सुर मिलान के लिए वाद्य लेकर स्वयं अमानगंज कार्यशाला में आना अनिवार्य है।</li> <li><strong>ऑर्डर एवं भुगतान नियम:</strong> नए वाद्य यंत्र की कार्यशाला तैयारी या डिस्पैच से पहले UPI अथवा HDFC Bank Transfer द्वारा अग्रिम/पूर्ण भुगतान अनिवार्य है।</li> </ul> <div class="btn-wrap no-print"> <button type="button" class="btn btn-gold" id="print-care-guide-btn">🖨️ इस गाइड को प्रिंट / PDF सेव करें</button> </div> </div> <aside class="visiting-card-box">
  <div class="vc-top">
  <span style="font-size:0.84rem;color:#fce09b;font-weight:700;display:block;">स्थापित 1990 </span>
@@ -522,7 +293,72 @@
  '<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#f4ede0;font-family:"Noto Sans Devanagari","Tiro Devanagari Hindi",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}.visiting-card-box{max-width:460px;width:100%;text-align:center}.vc-top span{color:#fce09b;font-weight:700}.vc-body strong{color:#fce09b}.no-print,.btn-wrap,button{display:none!important}',
  extraCss,
  '@media print{body{background:#fff;padding:0;min-height:auto}.visiting-card-box{margin:12mm auto 0}.no-print,.btn-wrap,button{display:none!important}}</style>',
- '</head><body>',
+ '<style id="vm-right-visiting-card-unified">
+  .visiting-card-box {
+    background: linear-gradient(145deg, #1a0b05 0%, #32170a 58%, #1c0c06 100%);
+    color: #fff6e5;
+    border: 1.5px solid rgba(229, 176, 66, 0.72);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 28px rgba(24, 10, 4, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .visiting-card-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e5b042' stroke-opacity='0.10' stroke-width='1'%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3Cpath d='M32 6v52M6 32h52'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .visiting-card-box > * {
+    position: relative;
+    z-index: 1;
+  }
+  .visiting-card-box .vc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #f3d389;
+    border-bottom: 1px solid rgba(229, 176, 66, 0.28);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .visiting-card-box .vc-title {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.25;
+    color: #fff8eb;
+    -webkit-text-fill-color: #fff8eb;
+  }
+  .visiting-card-box .vc-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #f6e2b3;
+  }
+  .visiting-card-box .vc-meta {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #fff6e5;
+  }
+  .visiting-card-box .vc-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(229, 176, 66, 0.28);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media print {
+    .visiting-card-box .no-print,
+    .visiting-card-box .btn-wrap {
+      display: none !important;
+    }
+  }
+</style>
+</head><body>',
  clone.outerHTML,
  '</body></html>'
  ];
@@ -586,4 +422,5 @@
 </script>
 </body>
 </html>
+
 
