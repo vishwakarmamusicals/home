@@ -111,6 +111,7 @@
     var cat = isEn ? (item.categoryEn || "") : (item.categoryHi || item.categoryEn || "");
     var desc = isEn ? (item.descEn || "") : (item.descHi || item.descEn || "");
     if (desc === "" && !isEn) desc = item.descHi || "";
+    var detail = desc;
     var label = service ? (isEn ? "Service" : "सेवा") : (isEn ? "Instrument" : "वाद्य यंत्र");
     var url = "product.html?sku=" + encodeURIComponent(item.sku || "");
     var unitVal = isEn ? (item.unitEn || item.unitHi) : (item.unitHi || item.unitEn);

@@ -19,7 +19,7 @@ The parser also recognizes `*_hindi` and `*_english` aliases, plus legacy `item 
 ## Completeness and language checks
 
 - Each active row must have both locale values for name, description, and category.
-- English values must contain no Devanagari characters. Missing English is shown as **English translation pending**; it is never machine-translated at runtime.
+- English values must contain no Devanagari characters. The site uses explicit English catalog fields (or an exact curated translation where available); if English content is absent, it is omitted rather than displaying a pending-translation placeholder. Complete the English fields in the source catalog for full bilingual coverage.
 - When features are maintained, the English list should have the same number of entries as the Hindi list and preserve meaning/order.
 - Unit and status-note columns are optional, but must be supplied as a pair.
 - Do not put SKU, price, or other operational data into descriptive translation fields.

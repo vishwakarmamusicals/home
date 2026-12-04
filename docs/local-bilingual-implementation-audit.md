@@ -5,7 +5,7 @@
 ## Implemented locally
 
 - Added a synchronous language bootstrap to all 13 top-level HTML pages. It reads `vm_preferred_lang_v1`, accepts only `hi`/`en`, sets `lang` and `data-vm-lang` before page content, and marks English first paint pending until the local controller applies translations.
-- Removed runtime MyMemory/fallback call references and replaced unknown English output with the visible `English translation pending` marker. `vm:languagechange` is dispatched after the selected locale is applied.
+- Removed runtime MyMemory/fallback call references. The current renderer uses explicit English catalog fields or exact curated translations, omits unavailable English fields, and does not show a visible pending-translation marker. `vm:languagechange` is dispatched after the selected locale is applied.
 - Added shared bilingual catalog parsing/selection/validation for name, description, features, category, unit, and status-note fields. The catalog page now uses that shared parser and rerenders when language changes; product details select locale-specific fields and rerender; cart and checkout summaries rerender; the cart toast refreshes while visible; field guides carry Hindi and English variants.
 - Added the bilingual catalog schema and a read-only PowerShell CSV validator. Both are local; they do not write to the source spreadsheet or any API.
 - Retained the existing local cache version bump to `vm_dynamic_products_v21` so older single-language cached records are not treated as bilingual.
@@ -22,7 +22,7 @@
 
 ## Catalog-data limitation
 
-The last available read-only catalog audit snapshot contained 46 rows and 408 text values, with 301 values still containing Hindi after curated dictionary matching. A fresh read-only CSV fetch failed in the prior session. Accordingly, the implementation deliberately surfaces missing English rather than claiming the existing source data is completely translated. Populate the explicit `*_hi` / `*_en` columns and run `tools/Validate-BilingualCatalog.ps1` against a local CSV export before treating the catalog as complete.
+An earlier read-only catalog audit snapshot contained 46 rows and 408 text values, with 301 values still containing Hindi after curated dictionary matching. The public source feed also has explicit English fields (including legacy aliases) that the local parser recognizes. Populate the explicit `*_hi` / `*_en` columns and run `tools/Validate-BilingualCatalog.ps1` against a local CSV export before treating every source row as complete.
 
 ## Backup and review boundary
 
@@ -35,3 +35,11 @@ The complete pre-edit source snapshot is at `_backups/pre-update-2026-11-30` (60
 
 सक्रिय कैश कुंजी नोट (2026-12-04): यहाँ v21 ऐतिहासिक संदर्भ के रूप में दर्ज है; वर्तमान assets/js/config.js में सक्रिय कैश कुंजी v22 (vm_dynamic_products_v22) है।
 
+
+
+## Addendum — 2026-12-04 language-switch fix
+
+- Updated home and instruments product-card rendering to use the bilingual catalog fields for names, descriptions, categories, and features. Empty/loading states, filters, counters, and related-product cards now follow the selected language; related cards rerender when the language changes. The catalog table’s details cell now reads the localized description instead of an undefined variable.
+- Removed the unused runtime pending-translation constant and added targeted English translations for remaining visible home/instruments copy. The schema note now states that missing English fields are omitted rather than shown as a placeholder.
+- Headless Chromium checks used a read-only snapshot of the public catalog feed: Hindi → English → Hindi passed on home and instruments cards; product-related cards and catalog rows rendered in English without Devanagari; full-page English scans of `index.html` and `instruments.html` found no visible Devanagari except the intentional `हि` language-switch option. No uncaught page errors were reported.
+- `node --check` passed for the shared JavaScript and changed inline scripts. No source/API/Sheet write, Git push, or deployment was performed; no credentials or tokens were added.

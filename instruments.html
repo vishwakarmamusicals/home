@@ -285,11 +285,12 @@
       });
     }
 
-    function applyFiltersAndRender() {
-      var grid = document.getElementById("all-products-grid");
-      var loader = document.getElementById("sheet-loader-box");
-      var counter = document.getElementById("vm-results-counter");
-      if (!grid) return;
+	    function applyFiltersAndRender() {
+	      var grid = document.getElementById("all-products-grid");
+	      var loader = document.getElementById("sheet-loader-box");
+	      var counter = document.getElementById("vm-results-counter");
+	      if (!grid) return;
+	      var language = document.documentElement.getAttribute("data-vm-lang") === "en" ? "en" : "hi";
 
       var q = vmNormalizeSearchText(vmSearchQuery);
       var filtered = vmAllProducts.filter(function (p) {
@@ -310,44 +311,54 @@
         filtered = filtered.slice().sort(function (a, b) { return (Number(b.price) || 0) - (Number(a.price) || 0); });
       }
 
-      if (loader && vmAllProducts.length > 0) loader.style.display = "none";
-      if (counter) {
-        counter.textContent = vmAllProducts.length > 0
-          ? ("दिखाए जा रहे वाद्य: " + filtered.length + " / " + vmAllProducts.length)
-          : "वाद्य सूची तैयार की जा रही है...";
-      }
+	      if (loader && vmAllProducts.length > 0) loader.style.display = "none";
+	      if (counter) {
+	        counter.textContent = vmAllProducts.length > 0
+	          ? (language === "en" ? ("Showing " + filtered.length + " of " + vmAllProducts.length + " instruments") : ("दिखाए जा रहे वाद्य: " + filtered.length + " / " + vmAllProducts.length))
+	          : (language === "en" ? "Preparing the instrument list..." : "वाद्य सूची तैयार की जा रही है...");
+	      }
 
       if (!filtered.length) {
-        if (vmAllProducts.length === 0) {
-          if (loader) {
-            loader.style.display = "block";
-            loader.innerHTML = '<h3 style="color:var(--maroon-title);margin-bottom:6px;">अभी वाद्य सूची उपलब्ध नहीं हो सकी</h3><p style="color:var(--text-muted-dark);">कृपया +91 97550 88022 पर संपर्क करें।</p>';
-          }
+	        if (vmAllProducts.length === 0) {
+	          if (loader) {
+	            loader.style.display = "block";
+	            loader.innerHTML = language === "en"
+	              ? '<h3 style="color:var(--maroon-title);margin-bottom:6px;">The instrument list is temporarily unavailable</h3><p style="color:var(--text-muted-dark);">Please call +91 97550 88022.</p>'
+	              : '<h3 style="color:var(--maroon-title);margin-bottom:6px;">अभी वाद्य सूची उपलब्ध नहीं हो सकी</h3><p style="color:var(--text-muted-dark);">कृपया +91 97550 88022 पर संपर्क करें।</p>';
+	          }
           grid.innerHTML = "";
           return;
         }
-        grid.innerHTML = '<p style="text-align:center;color:var(--text-muted-dark);padding:24px 0;">इस खोज या श्रेणी के अनुसार कोई वाद्य नहीं मिला। फ़िल्टर रीसेट करके देखें।</p>';
+	        grid.innerHTML = '<p style="text-align:center;color:var(--text-muted-dark);padding:24px 0;">' + (language === "en" ? "No instruments match this search or category. Try resetting the filters." : "इस खोज या श्रेणी के अनुसार कोई वाद्य नहीं मिला। फ़िल्टर रीसेट करके देखें।") + '</p>';
         return;
       }
 
-      grid.innerHTML = filtered.map(function (p) {
-        var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : "संपर्क करें";
-        var safeImage = vmSafeImageUrl(p.mainImage);
-        var imgHtml = safeImage ? '<img src="' + vmEscapeHtml(safeImage) + '" alt="' + vmEscapeHtml(p.nameFull) + '" loading="lazy" onerror="this.style.display=\'none\'">' : "";
-        var specsHtml = (p.features || []).map(function (f) { return "<li>" + vmEscapeHtml(sanitizeVMText(f)) + "</li>"; }).join("");
-        var rawTitle = sanitizeVMText(p.nameFull);
-        var titleHtml = (window.VMCatalog && typeof window.VMCatalog.renderTwoLineTitleHtml === "function") ? window.VMCatalog.renderTwoLineTitleHtml(rawTitle) : vmEscapeHtml(rawTitle);
+	      grid.innerHTML = filtered.map(function (p) {
+	        var displayName = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "name", language) : "";
+	        displayName = displayName || (language === "en" ? p.sku : p.nameFull);
+	        var category = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "category", language) : "";
+	        var description = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "description", language) : "";
+	        if (!description && language === "hi") description = p.shortDesc || "";
+	        var features = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "features", language) : (p.features || []);
+	        if (!Array.isArray(features)) features = features ? [features] : [];
+	        features = features.filter(Boolean);
+	        var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : (language === "en" ? "Contact us" : "संपर्क करें");
+	        var safeImage = vmSafeImageUrl(p.mainImage);
+	        var imgHtml = safeImage ? '<img src="' + vmEscapeHtml(safeImage) + '" alt="' + vmEscapeHtml(displayName) + '" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+	        var specsHtml = features.map(function (f) { return "<li>" + vmEscapeHtml(sanitizeVMText(f)) + "</li>"; }).join("");
+	        var rawTitle = sanitizeVMText(p.nameFull);
+	        var titleHtml = (window.VMCatalog && typeof window.VMCatalog.renderTwoLineTitleHtml === "function") ? window.VMCatalog.renderTwoLineTitleHtml(p) : vmEscapeHtml(displayName);
         var detailHref = "product.html?slug=" + encodeURIComponent(p.slug).replace(/\'/g, "%27");
         return (
           '<article class="pcard-dark-in-light" onclick="location.href=\'' + detailHref + '\'">' +
             '<div class="pcard-img-box-white">' + imgHtml + '<span class="pcard-sku-pill">' + vmEscapeHtml(sanitizeVMText(p.sku)) + '</span><span class="pcard-price-pill">' + priceText + '</span></div>' +
             '<div class="pcard-body">' +
-              '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeVMText(p.badgeLabel)) + '</span>' +
-              '<h2 class="pcard-title-light" data-vm-raw-name="' + vmEscapeHtml(rawTitle) + '">' + titleHtml + '</h2>' +
-              '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeVMText(p.shortDesc)) + '</p>' +
-              '<ul class="pcard-specs-dark">' + specsHtml + '</ul>' +
-              '<div class="pcard-act" onclick="event.stopPropagation();">' +
-                '<button type="button" class="btn btn-gold" onclick="window.VMCartUI.addItem(\'' + window.vmInlineJsSingleQuoteContent(p.sku) + '\', \'' + window.vmInlineJsSingleQuoteContent(p.nameFull) + '\', ' + Number(p.price || 0) + ')">कार्ट में जोड़ें</button>' +
+	            '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeVMText(category || (language === "en" ? "Instrument" : p.badgeLabel))) + '</span>' +
+	            '<h2 class="pcard-title-light" data-vm-raw-name="' + vmEscapeHtml(rawTitle) + '" data-vm-name-hi="' + vmEscapeHtml(p.nameHi || "") + '" data-vm-name-en="' + vmEscapeHtml(p.nameEn || "") + '">' + titleHtml + '</h2>' +
+	            (description ? '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeVMText(description)) + '</p>' : '') +
+	            '<ul class="pcard-specs-dark">' + specsHtml + '</ul>' +
+	            '<div class="pcard-act" onclick="event.stopPropagation();">' +
+	              '<button type="button" class="btn btn-gold" onclick="window.VMCartUI.addItem(\'' + window.vmInlineJsSingleQuoteContent(p.sku) + '\', \'' + window.vmInlineJsSingleQuoteContent(displayName) + '\', ' + Number(p.price || 0) + ')">' + (language === "en" ? "Add to cart" : "कार्ट में जोड़ें") + '</button>' +
               '</div>' +
             '</div>' +
           '</article>'

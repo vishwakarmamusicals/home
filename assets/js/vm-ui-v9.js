@@ -970,14 +970,47 @@
 	    "केवल 10 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 10 digits (0–9).",
 	    "केवल 6 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 6 digits (0–9).",
 	    "केवल 4 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 4 digits (0–9).",
-	    "ID में अंग्रेज़ी अक्षरों (A–Z, जैसे A, B, C) और अंकों (0–9) का उपयोग करें।": "For the ID, use English letters (A–Z, such as A, B, C) and digits (0–9)."
+	    "ID में अंग्रेज़ी अक्षरों (A–Z, जैसे A, B, C) और अंकों (0–9) का उपयोग करें।": "For the ID, use English letters (A–Z, such as A, B, C) and digits (0–9).",
+	    "तुलसीदास विश्वकर्मा": "Tulsidas Vishwakarma",
+	    "तुलसीदास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार": "Tulsidas Vishwakarma — Founder & Master Craftsman",
+	    "वर्ष 1990 से अमानगंज में वाद्य निर्माण, रीड व स्वर मिलान, धोंकनी फिटिंग, पुड़े बांधने और मरम्मत का कार्य स्वयं तन्मयता और अनुभव के साथ कर रहे हैं, ताकि हर कलाकार को शुद्ध, टिकाऊ और संतुलित ध्वनि मिले।": "Since 1990, he has personally made and repaired instruments in Amanganj, matched reeds and tuning, fitted Dhonkni, and fitted drumheads, with the aim of giving every artist clear, durable, balanced sound.",
+	    "हमारी विरासत जानें →": "Discover our heritage →",
+	    "प्रमुख वाद्य यंत्र संग्रह": "Featured Instrument Collection",
+	    "शीशम, सागौन, आम व चीड़ की सूखी लकड़ी और प्राकृतिक पुड़ों से तैयार वाद्य यंत्रों का लाइव संग्रह।": "A live collection of instruments made with seasoned sheesham, teak, mango, and pine wood and natural drumheads.",
+	    "लाइव वाद्य सूची लोड हो रही है...": "Loading the live instrument list...",
+	    "सभी वाद्य यंत्र देखें →": "View all instruments →",
+	    "डायरेक्शन देखें": "Get directions",
+	    "विश्वकर्मा म्यूज़िकल्स — गुणवत्ता व कार्यशाला प्रमाण": "Vishwakarma Musicals — Quality & Workshop Assurance",
+	    "प्रोप्राइटर: तुलसीदास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, म.प्र. - 488441 | कॉल: +91 97550 88022 | ईमेल: info@vishwakarmamusicals.in": "Proprietor: Tulsidas Vishwakarma | House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441 | Phone: +91 97550 88022 | Email: info@vishwakarmamusicals.in",
+	    "1990 से हस्तनिर्मित परंपरा": "Handcrafted tradition since 1990",
+	    "प्रत्येक वाद्य की सामग्री का सत्यापित विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s product page for verified material details.",
+	    "सत्यापित GSTIN व MSME पंजीकरण": "Verified GSTIN & MSME Registration",
+	    "GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; स्पष्ट कर विवरण व पारदर्शी बिलिंग व्यवस्था।": "GSTIN: 23BSDPV5529B1ZV. Udyam MSME-registered business with clear tax details and transparent billing.",
+	    "भुगतान सत्यापन, Delhivery One व वारंटी": "Payment Verification, Delhivery One & Warranty",
+	    "भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद Delhivery One से सुरक्षित डिस्पैच। वारंटी की लागू शर्तें ऑर्डर के समय लिखित रूप में बताई जाएँगी।": "Secure dispatch via Delhivery One follows payment verification (PAYMENT_REVIEW → VERIFIED). Applicable warranty terms will be provided in writing when you order.",
+	    "मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441 में शिल्पित, कार्यशाला जाँच व परखे गए वाद्य यंत्र।": "Instruments crafted, workshop-checked, and tested at House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441.",
+	    "वाद्य खोजें": "Search instruments",
+	    "वाद्य नाम, धोंकनी, झीका, मंजीरा, डमरू या SKU कोड खोजें...": "Search by instrument name, Dhonkni, Jheeka, Manjira, Damru, or SKU...",
+	    "क्रम चुनें": "Sort by",
+	    "क्रम: अनुशंसित": "Sort: Recommended",
+	    "मूल्य: कम से अधिक": "Price: Low to high",
+	    "मूल्य: अधिक से कम": "Price: High to low",
+	    "फ़िल्टर रीसेट": "Reset filters",
+	    "सीधी कार्यशाला सहायता: +91 97550 88022": "Direct workshop assistance: +91 97550 88022",
+	    "वाद्य सूची लोड हो रही है...": "Loading the instrument list...",
+	    "प्रोप्राइटर:": "Proprietor:",
+	    "शाला मोहल्ला": "Shala Mohalla",
+	    "जिला पन्ना": "District Panna",
+	    "म.प्र.": "Madhya Pradesh",
+	    "कॉल:": "Phone:",
+	    "ईमेल:": "Email:"
   };
   var vmTextOriginals = new WeakMap();
   var vmAttributeOriginals = new WeakMap();
   var vmPageTitleOriginal = document.title;
   var vmLastAppliedTitle = document.title;
   var vmTranslationKeys = Object.keys(VM_TRANSLATIONS_EN).sort(function (a, b) { return b.length - a.length; });
-  var VM_TRANSLATION_PENDING_EN = "English translation pending";  var vmMissingTranslationNodes = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  var vmMissingTranslationNodes = typeof WeakSet !== "undefined" ? new WeakSet() : null;
   var vmMissingTranslationCount = 0;
 
   function vmHasHindi(value) {

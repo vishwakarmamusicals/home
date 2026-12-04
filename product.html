@@ -269,10 +269,12 @@
       return list;
     }
 
+    var vmRelatedProducts = [];
     function renderRelatedProducts(allProducts, currentProduct) {
       var wrap = document.getElementById("vm-related-products");
       var grid = document.getElementById("vm-related-grid");
       if (!wrap || !grid || !Array.isArray(allProducts) || !currentProduct) return;
+      var language = document.documentElement.getAttribute("data-vm-lang") === "en" ? "en" : "hi";
 
       var others = allProducts.filter(function (p) {
         return p.sku !== currentProduct.sku && String(p.rawCategory || "") === String(currentProduct.rawCategory || "");
@@ -285,19 +287,23 @@
 
       wrap.style.display = "block";
       grid.innerHTML = others.map(function (p) {
-        var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : "संपर्क करें";
+        var displayName = window.VMCatalog.getLocalizedField(p, "name", language) || (language === "en" ? p.sku : p.nameFull);
+        var category = window.VMCatalog.getLocalizedField(p, "category", language) || (language === "en" ? "Instrument" : p.badgeLabel);
+        var description = window.VMCatalog.getLocalizedField(p, "description", language);
+        if (!description && language === "hi") description = p.shortDesc || "";
+        var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : (language === "en" ? "Contact us" : "संपर्क करें");
         var safeImg = vmSafeImageUrl(p.mainImage);
-        var imgHtml = safeImg ? '<img src="' + vmEscapeHtml(safeImg) + '" alt="' + vmEscapeHtml(p.nameFull) + '" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+        var imgHtml = safeImg ? '<img src="' + vmEscapeHtml(safeImg) + '" alt="' + vmEscapeHtml(displayName) + '" loading="lazy" onerror="this.style.display=\'none\'">' : "";
         var detailHref = "product.html?slug=" + encodeURIComponent(p.slug).replace(/\'/g, "%27");
         return (
           '<article class="pcard-dark-in-light" onclick="location.href=\'' + detailHref + '\'">' +
             '<div class="pcard-img-box-white">' + imgHtml + '<span class="pcard-sku-pill">' + vmEscapeHtml(sanitizeVMText(p.sku)) + '</span><span class="pcard-price-pill">' + priceText + '</span></div>' +
             '<div class="pcard-body">' +
-              '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeVMText(p.badgeLabel)) + '</span>' +
-              '<h3 class="pcard-title-light">' + vmEscapeHtml(sanitizeVMText(p.nameFull)) + '</h3>' +
-              '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeVMText(p.shortDesc)) + '</p>' +
+              '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeVMText(category)) + '</span>' +
+              '<h3 class="pcard-title-light">' + window.VMCatalog.renderTwoLineTitleHtml(p) + '</h3>' +
+              (description ? '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeVMText(description)) + '</p>' : '') +
               '<div class="pcard-act" onclick="event.stopPropagation();">' +
-                '<button type="button" class="btn btn-gold" onclick="window.VMCartUI.addItem(\'' + window.vmInlineJsSingleQuoteContent(p.sku) + '\', \'' + window.vmInlineJsSingleQuoteContent(p.nameFull) + '\', ' + Number(p.price || 0) + ')">कार्ट में जोड़ें</button>' +
+                '<button type="button" class="btn btn-gold" onclick="window.VMCartUI.addItem(\'' + window.vmInlineJsSingleQuoteContent(p.sku) + '\', \'' + window.vmInlineJsSingleQuoteContent(displayName) + '\', ' + Number(p.price || 0) + ')">' + (language === "en" ? "Add to cart" : "कार्ट में जोड़ें") + '</button>' +
               '</div>' +
             '</div>' +
           '</article>'
@@ -426,19 +432,24 @@
     }
 
     document.addEventListener("vm:languagechange", function () {
-      if (window.__VM_CURRENT_PRODUCT) renderProductDetail(window.__VM_CURRENT_PRODUCT);
+      if (window.__VM_CURRENT_PRODUCT) {
+        renderProductDetail(window.__VM_CURRENT_PRODUCT);
+        if (vmRelatedProducts.length) renderRelatedProducts(vmRelatedProducts, window.__VM_CURRENT_PRODUCT);
+      }
     });
 
     document.addEventListener("DOMContentLoaded", async function () {
       if (window.VMCatalog) {
         var cached = window.VMCatalog.getCachedProducts();
         if (cached && cached.length) {
+          vmRelatedProducts = cached;
           var p0 = findProductByParam(cached);
           renderProductDetail(p0);
           renderRelatedProducts(cached, p0);
         }
         var live = await window.VMCatalog.fetchLiveProducts();
         if (live && live.length) {
+          vmRelatedProducts = live;
           var p1 = findProductByParam(live);
           renderProductDetail(p1);
           renderRelatedProducts(live, p1);

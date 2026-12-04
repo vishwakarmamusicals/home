@@ -351,43 +351,54 @@
  return (typeof sanitizeVMText === "function") ? sanitizeVMText(out) : out;
  }
 
- function renderHomeProducts(products) {
- var grid = document.getElementById("home-products-grid");
- var loader = document.getElementById("sheet-loader-box");
- if (!grid) return;
- var list = Array.isArray(products) ? products.slice(0, 8) : [];
- if (!list.length) {
- if (loader) {
- loader.innerHTML = '<h3 style="color:var(--maroon-title);margin-bottom:6px;">अभी वाद्य सूची उपलब्ध नहीं हो सकी</h3><p style="color:var(--text-muted-dark);">कृपया <a href="instruments.html" style="text-decoration:underline;font-weight:700;">वाद्य यंत्र</a> पेज खोलें या +91 97550 88022 पर संपर्क करें।</p>';
- }
- return;
- }
- if (loader) loader.style.display = "none";
- grid.innerHTML = list.map(function (p) {
- var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : "संपर्क करें";
- var safeImage = vmSafeImageUrl(p.mainImage);
- var imgHtml = safeImage
- ? '<img src="' + vmEscapeHtml(safeImage) + '" alt="' + vmEscapeHtml(p.nameFull) + '" loading="lazy" onerror="this.style.display=\'none\'">'
- : "";
- var specsHtml = (p.features || []).map(function (f) {
- return "<li>" + vmEscapeHtml(sanitizeIndexText(f)) + "</li>";
- }).join("");
- var rawTitle = sanitizeIndexText(p.nameFull); var titleHtml = (window.VMCatalog && typeof window.VMCatalog.renderTwoLineTitleHtml === "function") ? window.VMCatalog.renderTwoLineTitleHtml(rawTitle) : vmEscapeHtml(rawTitle);
- return (
- '<article class="pcard-dark-in-light" onclick="location.href=' + vmInlineJsArg("product.html?slug=" + encodeURIComponent(p.slug)) + '">' +
- '<div class="pcard-img-box-white">' +
- imgHtml +
+	function renderHomeProducts(products) {
+	 var grid = document.getElementById("home-products-grid");
+	 var loader = document.getElementById("sheet-loader-box");
+	 if (!grid) return;
+	 var language = document.documentElement.getAttribute("data-vm-lang") === "en" ? "en" : "hi";
+	 var list = Array.isArray(products) ? products.slice(0, 8) : [];
+	 if (!list.length) {
+	 if (loader) {
+	 loader.innerHTML = language === "en"
+	 ? '<h3 style="color:var(--maroon-title);margin-bottom:6px;">The instrument list is temporarily unavailable</h3><p style="color:var(--text-muted-dark);">Please visit the <a href="instruments.html" style="text-decoration:underline;font-weight:700;">Instruments</a> page or call +91 97550 88022.</p>'
+	 : '<h3 style="color:var(--maroon-title);margin-bottom:6px;">अभी वाद्य सूची उपलब्ध नहीं हो सकी</h3><p style="color:var(--text-muted-dark);">कृपया <a href="instruments.html" style="text-decoration:underline;font-weight:700;">वाद्य यंत्र</a> पेज खोलें या +91 97550 88022 पर संपर्क करें।</p>';
+	 }
+	 return;
+	 }
+	 if (loader) loader.style.display = "none";
+	 grid.innerHTML = list.map(function (p) {
+	 var displayName = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "name", language) : "";
+	 displayName = displayName || (language === "en" ? p.sku : p.nameFull);
+	 var category = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "category", language) : "";
+	 var description = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "description", language) : "";
+	 if (!description && language === "hi") description = p.shortDesc || "";
+	 var features = window.VMCatalog && typeof window.VMCatalog.getLocalizedField === "function" ? window.VMCatalog.getLocalizedField(p, "features", language) : (p.features || []);
+	 if (!Array.isArray(features)) features = features ? [features] : [];
+	 features = features.filter(Boolean);
+	 var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : (language === "en" ? "Contact us" : "संपर्क करें");
+	 var safeImage = vmSafeImageUrl(p.mainImage);
+	 var imgHtml = safeImage
+	 ? '<img src="' + vmEscapeHtml(safeImage) + '" alt="' + vmEscapeHtml(displayName) + '" loading="lazy" onerror="this.style.display=\'none\'">'
+	 : "";
+	 var specsHtml = features.map(function (f) {
+	 return "<li>" + vmEscapeHtml(sanitizeIndexText(f)) + "</li>";
+	 }).join("");
+	 var rawTitle = sanitizeIndexText(p.nameFull); var titleHtml = (window.VMCatalog && typeof window.VMCatalog.renderTwoLineTitleHtml === "function") ? window.VMCatalog.renderTwoLineTitleHtml(p) : vmEscapeHtml(displayName);
+	 return (
+	 '<article class="pcard-dark-in-light" onclick="location.href=' + vmInlineJsArg("product.html?slug=" + encodeURIComponent(p.slug)) + '">' +
+	 '<div class="pcard-img-box-white">' +
+	 imgHtml +
  '<span class="pcard-sku-pill">' + vmEscapeHtml(sanitizeIndexText(p.sku)) + '</span>' +
  '<span class="pcard-price-pill">' + priceText + '</span>' +
- '</div>' +
- '<div class="pcard-body">' +
- '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeIndexText(p.badgeLabel)) + '</span>' +
- '<h3 class="pcard-title-light" data-vm-raw-name="' + vmEscapeHtml(rawTitle) + '">' + titleHtml + '</h3>' +
- '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeIndexText(p.shortDesc)) + '</p>' +
- '<ul class="pcard-specs-dark">' + specsHtml + '</ul>' +
- '<div class="pcard-act" onclick="event.stopPropagation();">' +
- '<button type="button" class="btn btn-gold" onclick="window.VMCartUI && window.VMCartUI.addItem(' + vmInlineJsArg(p.sku) + ', ' + vmInlineJsArg(p.nameFull) + ', ' + Number(p.price || 0) + ')">कार्ट में जोड़ें</button>' +
- '</div>' +
+	 '</div>' +
+	 '<div class="pcard-body">' +
+	 '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeIndexText(category || (language === "en" ? "Instrument" : p.badgeLabel))) + '</span>' +
+	 '<h3 class="pcard-title-light" data-vm-raw-name="' + vmEscapeHtml(rawTitle) + '" data-vm-name-hi="' + vmEscapeHtml(p.nameHi || "") + '" data-vm-name-en="' + vmEscapeHtml(p.nameEn || "") + '">' + titleHtml + '</h3>' +
+	 (description ? '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeIndexText(description)) + '</p>' : '') +
+	 '<ul class="pcard-specs-dark">' + specsHtml + '</ul>' +
+	 '<div class="pcard-act" onclick="event.stopPropagation();">' +
+	 '<button type="button" class="btn btn-gold" onclick="window.VMCartUI && window.VMCartUI.addItem(' + vmInlineJsArg(p.sku) + ', ' + vmInlineJsArg(displayName) + ', ' + Number(p.price || 0) + ')">' + (language === "en" ? "Add to cart" : "कार्ट में जोड़ें") + '</button>' +
+	 '</div>' +
  '</div>' +
  '</article>'
  );
