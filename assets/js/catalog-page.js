@@ -2,19 +2,26 @@
   "use strict";
 
   function lang() {
-    return (document.documentElement.lang || localStorage.getItem("vm_lang") || "hi").toLowerCase().startsWith("en") ? "en" : "hi";
+    var attr = document.documentElement.getAttribute("data-vm-lang") || document.documentElement.lang || "";
+    var stored = "";
+    try {
+      stored = window.localStorage.getItem("vm_preferred_lang_v1") || window.localStorage.getItem("vm_lang") || "";
+    } catch (e) {}
+    return String(attr || stored || "hi").toLowerCase().indexOf("en") === 0 ? "en" : "hi";
   }
 
   function esc(v) {
+    if (typeof window.vmEscapeHtml === "function") return window.vmEscapeHtml(v);
     return String(v == null ? "" : v)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function pickThumb(item) {
-    var raw = (item && (item.Main_Image_URL || item.mainImage || item.img || item.thumbnail || item.image || item.imageUrl)) || "";
+    var raw = (item && (item.mainImage || item.img || item.Main_Image_URL || item.thumbnail || item.image || item.imageUrl)) || "";
     raw = String(raw).trim();
     if (!raw) return "";
     if (/^https?:\/\//i.test(raw) || raw.indexOf("/") === 0 || raw.indexOf("assets/") === 0 || raw.indexOf("./") === 0) {
@@ -34,83 +41,68 @@
     return "₹" + num.toLocaleString("en-IN");
   }
 
-  function mapJsonItems(items) {
+  function normalizeItem(obj, idx) {
+    var sku = String(obj.sku || obj["SKU Code"] || obj.code || ("VM-" + (idx + 1))).trim().toUpperCase();
+    var nameHi = String(obj.nameHi || obj.nameHindi || obj.name_hi || obj["Item Name (HI)"] || obj["Item Name"] || obj.name || sku).trim();
+    var nameEn = String(obj.nameEn || obj.nameEnglish || obj.name_en || obj["Item Name (EN)"] || obj["Item Name"] || obj.name || sku).trim();
+    var catHi = String(obj.categoryHi || obj.category_hi || obj.Category || obj.category || "").trim();
+    var catEn = String(obj.categoryEn || obj.category_en || obj.Category || obj.category || "").trim();
+    var descHi = String(obj.descriptionHi || obj.shortDescHi || obj.description_hi || obj.Short_Description || obj.Key_Features || obj.Product_Subtitle || obj.description || "").trim();
+    var descEn = String(obj.descriptionEn || obj.shortDescEn || obj.description_en || obj.Short_Description || obj.Key_Features || obj.Product_Subtitle || obj.description || "").trim();
+    var price = parsePrice(obj.price != null ? obj.price : (obj["Final Customer Price (₹)"] || obj.MRP_Price || 0));
+    var itemType = String(obj.type || obj.Item_Type || "").trim().toLowerCase();
+    var isService = Boolean(obj.isService) || /service|repair|tuning|मरम्मत|सेवा/.test(itemType + " " + catHi + " " + catEn) || sku.indexOf("VM-S") === 0 || sku.indexOf("VM-R") === 0;
+    var imgRaw = String(obj.mainImage || obj.img || obj.Main_Image_URL || obj.thumbnail || obj.image || "").trim();
+    var unitHi = String(obj.unitHi || obj.unit_hi || obj.Unit || obj.unit || "").trim();
+    var unitEn = String(obj.unitEn || obj.unit_en || obj.Unit || obj.unit || "").trim();
+
+    return {
+      sku: sku,
+      isService: isService,
+      nameHi: nameHi,
+      nameEn: nameEn,
+      nameFull: obj.nameFull || nameHi || nameEn || sku,
+      categoryHi: catHi,
+      categoryEn: catEn,
+      descHi: descHi,
+      descEn: descEn,
+      price: price,
+      unitHi: unitHi,
+      unitEn: unitEn,
+      mainImage: imgRaw,
+      type: itemType
+    };
+  }
+
+  function mapObjectList(items) {
     if (!Array.isArray(items)) return [];
-    return items.map(function (obj, idx) {
-      var sku = String(obj["SKU Code"] || obj.sku || obj.code || ("VM-" + (idx + 1))).trim();
-      var nameHi = String(obj.name_hi || obj["Item Name (HI)"] || obj["Item Name"] || obj.nameHi || obj.name || sku).trim();
-      var nameEn = String(obj.name_en || obj["Item Name (EN)"] || obj["Item Name"] || obj.nameEn || obj.name || sku).trim();
-      var fullName = lang() === "en" ? (nameEn || nameHi || sku) : (nameHi || nameEn || sku);
-      var catHi = String(obj.category_hi || obj.Category || obj.categoryHi || obj.category || "").trim();
-      var catEn = String(obj.category_en || obj.Category || obj.categoryEn || obj.category || "").trim();
-      var descHi = String(obj.description_hi || obj.Short_Description || obj.Key_Features || obj.Product_Subtitle || obj.descriptionHi || obj.description || "").trim();
-      var descEn = String(obj.description_en || obj.Short_Description || obj.Key_Features || obj.Product_Subtitle || obj.descriptionEn || obj.description || "").trim();
-      var price = parsePrice(obj["Final Customer Price (₹)"] || obj.MRP_Price || obj.price || 0);
-      var itemType = String(obj.Item_Type || obj.type || "").trim().toLowerCase();
-      var imgRaw = String(obj.Main_Image_URL || obj.mainImage || obj.thumbnail || obj.image || "").trim();
-      var unitHi = String(obj.unit_hi || obj.Unit || obj.unit || "").trim();
-      var unitEn = String(obj.unit_en || obj.Unit || obj.unit || "").trim();
-      return {
-        sku: sku,
-        nameHi: nameHi,
-        nameEn: nameEn,
-        nameFull: fullName,
-        categoryHi: catHi,
-        categoryEn: catEn,
-        descHi: descHi,
-        descEn: descEn,
-        price: price,
-        unit: lang() === "en" ? (unitEn || unitHi) : (unitHi || unitEn),
-        mainImage: imgRaw,
-        type: itemType
-      };
-    }).filter(function (it) {
+    return items.map(normalizeItem).filter(function (it) {
       return Boolean(it.sku || it.nameFull);
     });
   }
 
-  function parseCsvLine(line) {
-    var out = [];
-    var cur = "";
-    var inQuotes = false;
-    for (var i = 0; i < line.length; i++) {
-      var ch = line[i];
-      if (inQuotes) {
-        if (ch === '"' && line[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = false;
-        } else {
-          cur += ch;
+  function parseCsvViaCentral(csvText) {
+    if (window.VMCsv && typeof window.VMCsv.parse === "function") {
+      var rows = window.VMCsv.parse(csvText);
+      if (window.VMCatalog && typeof window.VMCatalog.parseCatalogRows === "function") {
+        var parsed = window.VMCatalog.parseCatalogRows(rows);
+        var combined = [].concat(parsed.products || [], parsed.services || []);
+        if (combined.length > 0) return mapObjectList(combined);
+      }
+      if (rows.length >= 2) {
+        var headers = rows[0].map(function (h) { return String(h || "").trim(); });
+        var objs = [];
+        for (var r = 1; r < rows.length; r++) {
+          var obj = {};
+          for (var c = 0; c < headers.length; c++) {
+            obj[headers[c]] = rows[r][c] != null ? String(rows[r][c]).trim() : "";
+          }
+          objs.push(obj);
         }
-      } else if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ",") {
-        out.push(cur);
-        cur = "";
-      } else {
-        cur += ch;
+        return mapObjectList(objs);
       }
     }
-    out.push(cur);
-    return out;
-  }
-
-  function parseCsvText(csvText) {
-    var lines = String(csvText || "").split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
-    if (lines.length < 2) return [];
-    var headers = parseCsvLine(lines[0]).map(function (h) { return h.trim(); });
-    var rows = [];
-    for (var i = 1; i < lines.length; i++) {
-      var cols = parseCsvLine(lines[i]);
-      var obj = {};
-      for (var c = 0; c < headers.length; c++) {
-        obj[headers[c]] = cols[c] != null ? String(cols[c]).trim() : "";
-      }
-      rows.push(obj);
-    }
-    return mapJsonItems(rows);
+    return [];
   }
 
   function rowHtml(item, service) {
@@ -118,10 +110,12 @@
     var name = isEn ? (item.nameEn || item.nameHi || item.sku) : (item.nameHi || item.nameEn || item.sku);
     var cat = isEn ? (item.categoryEn || item.categoryHi || "") : (item.categoryHi || item.categoryEn || "");
     var desc = isEn ? (item.descEn || item.descHi || "") : (item.descHi || item.descEn || "");
+    if (desc === "English translation pending") desc = item.descHi || "";
     var detail = [cat, desc].filter(Boolean).join(" — ");
     var label = service ? (isEn ? "Service" : "सेवा") : (isEn ? "Instrument" : "वाद्य यंत्र");
     var url = "product.html?sku=" + encodeURIComponent(item.sku || "");
-    var unitText = (!service && item.unit) ? (" / " + esc(item.unit)) : "";
+    var unitVal = isEn ? (item.unitEn || item.unitHi) : (item.unitHi || item.unitEn);
+    var unitText = (!service && unitVal) ? (" / " + esc(unitVal)) : "";
     var thumbSrc = pickThumb(item);
     var thumbHtml = thumbSrc
       ? '<a href="' + esc(service ? "workshop.html" : url) + '" style="display:inline-block;margin-right:8px;vertical-align:middle;"><img src="' + esc(thumbSrc) + '" alt="' + esc(name) + '" loading="lazy" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #d89f31;" onerror="this.style.display=\'none\'"></a>'
@@ -146,8 +140,8 @@
     var sBody = document.getElementById("services-table-body");
     var note = document.getElementById("catalog-sync-note");
     var isEn = lang() === "en";
-    var prods = items.filter(function (x) { return !/service|repair|tuning|मरम्मत|सेवा/.test(String(x.type || "") + " " + String(x.categoryHi || "") + " " + String(x.categoryEn || "")); });
-    var servs = items.filter(function (x) { return /service|repair|tuning|मरम्मत|सेवा/.test(String(x.type || "") + " " + String(x.categoryHi || "") + " " + String(x.categoryEn || "")); });
+    var prods = items.filter(function (x) { return !x.isService; });
+    var servs = items.filter(function (x) { return x.isService; });
     if (pBody) {
       pBody.innerHTML = prods.length
         ? prods.map(function (it) { return rowHtml(it, false); }).join("")
@@ -163,20 +157,24 @@
     }
   }
 
+  function getCacheKey() {
+    return (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v21";
+  }
+
   function saveCache(items) {
     try {
-      var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v21";
-      localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), items: items }));
+      localStorage.setItem(getCacheKey(), JSON.stringify(items));
     } catch (e) {}
   }
 
   function readCache() {
     try {
-      var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v21";
-      var raw = localStorage.getItem(key);
+      var raw = localStorage.getItem(getCacheKey());
       if (!raw) return [];
       var parsed = JSON.parse(raw);
-      return Array.isArray(parsed && parsed.items) ? parsed.items : [];
+      if (Array.isArray(parsed)) return mapObjectList(parsed);
+      if (parsed && Array.isArray(parsed.items)) return mapObjectList(parsed.items);
+      return [];
     } catch (e) {
       return [];
     }
@@ -194,7 +192,7 @@
         return r.text();
       })
       .then(function (txt) {
-        var parsed = parseCsvText(txt);
+        var parsed = parseCsvViaCentral(txt);
         if (parsed.length > 0) return parsed;
         return loadFromCsvUrls(urls, idx + 1);
       })
@@ -221,7 +219,7 @@
           })
           .then(function (j) {
             var rawItems = Array.isArray(j && j.items) ? j.items : (Array.isArray(j) ? j : []);
-            return mapJsonItems(rawItems);
+            return mapObjectList(rawItems);
           })
           .catch(function () {
             return [];

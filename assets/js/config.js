@@ -15,9 +15,10 @@ const VM_CONFIG = {
   cartStorageKey: "vm_cart_items_v1",
   cartPageUrl: "cart.html",
   checkoutPageUrl: "checkout.html",
-  catalogCacheKey: "vm_dynamic_products_v21",
+  catalogCacheKey: "vm_dynamic_products_v22",
   orderApiUrl: "https://script.google.com/macros/s/AKfycbwOEq3_FHfPasyD-o20j-796l6nz3jeQP5peI3BhAkn_F3WIfet1KCg0U2TmvrjjAbs/exec",
   catalogCsvUrls: [
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxmRXEXpXbRP-fGIWSA9TmpUvmfUXoJnYN18gLctc4zHrjLvmIS3euzEU964kcIldpo8-VoT6Y84uC/pub?gid=954670530&single=true&output=csv"
     ]
 };
+

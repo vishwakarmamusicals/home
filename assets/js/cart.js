@@ -42,6 +42,13 @@ function ensureVMToast() {
   toast.setAttribute("role", "status");
   toast.setAttribute("aria-live", "polite");
   toast.style.cssText = "position:fixed;top:50%;left:50%;z-index:260;background:#1a0e06;color:#ffffff;border:2px solid #e6b84d;border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,0.65);display:flex;flex-direction:column;align-items:center;text-align:center;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 32px));opacity:0;transform:translate(-50%,-50%) scale(0.96);pointer-events:none;transition:opacity 0.25s ease,transform 0.25s ease;";
+  var close = document.createElement("button");
+  close.type = "button";
+  close.textContent = "✕";
+  close.setAttribute("aria-label", "जारी रखें / संदेश बंद करें");
+  close.style.cssText = "position:absolute;top:6px;right:8px;border:0;background:transparent;color:#fff;font-size:1rem;cursor:pointer;padding:4px 7px;";
+  close.addEventListener("click", function () { toast.style.opacity = "0"; toast.style.transform = "translate(-50%,-50%) scale(0.96)"; toast.style.pointerEvents = "none"; if (vmToastTimer) clearTimeout(vmToastTimer); });
+  toast.appendChild(close);
   var msg = document.createElement("span");
   msg.id = "vm-cart-toast-msg";
   msg.style.cssText = "flex:1;font-size:0.9rem;line-height:1.45;";

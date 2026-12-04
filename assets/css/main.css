@@ -102,10 +102,13 @@ section { padding: clamp(60px, 8vw, 92px) 0; position: relative; isolation: isol
 }
 .main-nav {
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
-  gap: clamp(14px, 2vw, 26px);
-  overflow-x: auto;
-  scrollbar-width: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.2vw, 16px);
+  overflow: visible;
 }
 .main-nav::-webkit-scrollbar { display: none; }
 .main-nav a {
@@ -1916,3 +1919,8 @@ section#contact .vm-directions-row {
 #vm-lang-switch-btn:focus-visible { outline: 3px solid #ffe08a; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { #vm-lang-switch-btn, .vm-toggle-knob { transition-duration: .01ms; } }
 /* [/VM_LANG_SWITCH_3D] */
+
+/* Site-Wide Persistent View / Zoom Scale Control */
+.cart-payment-note { margin: 18px 0 0; padding: 13px 16px; border: 1px solid var(--gold-border); border-radius: 12px; color: var(--text-dark); background: #fffaf0; line-height: 1.6; }
+
+@media (max-width: 480px) { .site-header .brand-name { display: none; } }

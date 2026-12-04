@@ -79,29 +79,8 @@
  text-decoration: underline;
  }
 </style>
-<script>
-(function () {
- try {
- var saved = localStorage.getItem("vm_preferred_lang_v1");
- var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "hi"];
- var chosen = "hi";
- if (saved && ["hi","en","mr","bn","ta","te","gu"].indexOf(saved.toLowerCase()) !== -1) {
- chosen = saved.toLowerCase();
- } else {
- for (var i = 0; i < list.length; i++) {
- var c = String(list[i] || "").toLowerCase().split("-")[0];
- if (c === "en") { chosen = "en"; break; }
- if (c === "hi") { chosen = "hi"; break; }
- if (["mr","bn","ta","te","gu"].indexOf(c) !== -1) { chosen = c; break; }
- }
- }
- document.documentElement.setAttribute("lang", chosen);
- document.documentElement.setAttribute("data-vm-lang", chosen);
- } catch (e) {
- document.documentElement.setAttribute("lang", "hi");
- }
-})();
-</script>
+
+  <script src="assets/js/vm-view-state.js"></script>
 </head>
 <body>
  <header class="site-header" id="site-header">
@@ -113,12 +92,12 @@
  <nav class="main-nav" aria-label="मुख्य नेविगेशन">
  <a href="index.html" class="active">होम</a>
  <a href="instruments.html">वाद्य यंत्र</a>
- <a href="workshop.html">वर्कशॉप व मरम्मत</a>
+ <a href="workshop.html">कार्यशाला व मरम्मत</a>
  <a href="downloads.html">डाउनलोड</a>
  <a href="about.html">हमारे बारे में</a>
  <a href="contact.html">संपर्क व दुकान</a>
  </nav>
- <div class="header-actions">
+ <div class="header-actions"> 
  <button type="button" class="lang-switch-btn" id="vm-lang-switch-btn" role="switch" aria-checked="false" aria-label="Switch language to English" title="Switch language to English"><span class="vm-toggle-track" aria-hidden="true"><span class="vm-toggle-option vm-toggle-hi">हि</span><span class="vm-toggle-knob"></span><span class="vm-toggle-option vm-toggle-en">EN</span></span></button>
       <a href="cart.html" class="cart-trigger-btn" id="header-cart-link" aria-label="कार्ट">
  <span>🛒 कार्ट</span>
@@ -151,9 +130,9 @@
  <div class="container">
  <div class="craftsman-flat-box">
  <div class="craftsman-photo-circle">
- <img src="assets/images/workshop/founder.webp" alt="तुलसी दास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='https://drive.google.com/thumbnail?id=1PQw3Oh1VXbBweYBn7uOnp0SO9OljcA7n&sz=w500';}else{this.style.display='none';}" loading="lazy">
+ <img src="assets/images/workshop/founder.webp" alt="तुलसीदास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='https://drive.google.com/thumbnail?id=1PQw3Oh1VXbBweYBn7uOnp0SO9OljcA7n&sz=w500';}else{this.style.display='none';}" loading="lazy">
  </div>
- <h2 class="serif" style="font-size:clamp(1.8rem,4vw,2.5rem);color:var(--maroon-title);margin-bottom:10px;">तुलसी दास विश्वकर्मा</h2>
+ <h2 class="serif" style="font-size:clamp(1.8rem,4vw,2.5rem);color:var(--maroon-title);margin-bottom:10px;">तुलसीदास विश्वकर्मा</h2>
  <p style="font-size:1.02rem;color:var(--text-muted-dark);max-width:760px;margin-bottom:22px;">
  वर्ष 1990 से अमानगंज में वाद्य निर्माण, रीड व स्वर मिलान, धोंकनी फिटिंग, पुड़े बांधने और मरम्मत का कार्य स्वयं तन्मयता और अनुभव के साथ कर रहे हैं, ताकि हर कलाकार को शुद्ध, टिकाऊ और संतुलित ध्वनि मिले।
  </p>
@@ -176,7 +155,7 @@
  <div class="sheet-loader-box" id="sheet-loader-box">
  <div class="spinner"></div>
  <h3 style="color:var(--maroon-title);margin-bottom:6px;">लाइव वाद्य सूची लोड हो रही है...</h3>
- <p style="color:var(--text-muted-dark);font-size:0.95rem;">Google Sheet से ताज़ा वाद्य विवरण व मूल्य प्राप्त किए जा रहे हैं।</p>
+ <p style="color:var(--text-muted-dark);font-size:0.95rem;">वाद्य विवरण और उपलब्ध जानकारी तैयार की जा रही है।</p>
  </div>
 
  <div class="inst-grid" id="home-products-grid"></div>
@@ -300,12 +279,12 @@
   <div class="container">
     <div class="sec-head">
       <h2>विश्वकर्मा म्यूज़िकल्स — गुणवत्ता व कार्यशाला प्रमाण</h2>
-      <p>प्रोप्राइटर: तुलसी दास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, म.प्र. - 488441 | कॉल: +91 97550 88022 | ईमेल: info@vishwakarmamusicals.in</p>
+      <p>प्रोप्राइटर: तुलसीदास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, म.प्र. - 488441 | कॉल: +91 97550 88022 | ईमेल: info@vishwakarmamusicals.in</p>
     </div>
     <div class="contact-three-cards">
       <div class="contact-item-card">
         <b>1990 से हस्तनिर्मित परंपरा</b>
-        <p>चीड़, सागौन, शीशम व आम की लकड़ी, बकरे के चमड़े के जांचे हुए पुड़े और 440Hz सुर मिलान के साथ विश्वसनीय कारीगरी।</p>
+        <p>प्रत्येक वाद्य की सामग्री का सत्यापित विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।</p>
       </div>
       <div class="contact-item-card">
         <b>सत्यापित GSTIN व MSME पंजीकरण</b>
@@ -313,7 +292,7 @@
       </div>
       <div class="contact-item-card">
         <b>भुगतान सत्यापन, Delhivery One व वारंटी</b>
-        <p>भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद Delhivery One से सुरक्षित डिस्पैच व कार्यशाला में 6 माह सीमित वारंटी।</p>
+        <p>भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद Delhivery One से सुरक्षित डिस्पैच। वारंटी की लागू शर्तें ऑर्डर के समय लिखित रूप में बताई जाएँगी।</p>
       </div>
     </div>
     <div class="sec-actions-row">
@@ -329,7 +308,7 @@
  <a href="catalog.html">कैटलॉग</a>
  <a href="cart.html">कार्ट</a>
  <a href="checkout.html">चेकआउट</a>
- <a href="workshop.html">वर्कशॉप व मरम्मत</a>
+ <a href="workshop.html">कार्यशाला व मरम्मत</a>
  <a href="downloads.html">डाउनलोड</a>
  <a href="about.html">हमारे बारे में</a>
  <a href="contact.html">संपर्क व दुकान</a>
@@ -434,8 +413,11 @@
  });
  </script>
 <script src="assets/js/vm-ui-v9.js" defer></script>
+
 </body>
 </html>
+
+
 
 
 
