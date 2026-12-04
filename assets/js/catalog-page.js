@@ -43,12 +43,12 @@
 
   function normalizeItem(obj, idx) {
     var sku = String(obj.sku || obj["SKU Code"] || obj.code || ("VM-" + (idx + 1))).trim().toUpperCase();
-    var nameHi = String(obj.nameHi || obj.nameHindi || obj.name_hi || obj["Item Name (HI)"] || obj["Item Name"] || obj.name || sku).trim();
-    var nameEn = String(obj.nameEn || obj.nameEnglish || obj.name_en || obj["Item Name (EN)"] || obj["Item Name"] || obj.name || sku).trim();
+  var nameHi = String(obj.name_hi || obj["Item Name (HI)"] || obj["Item Name"] || sku).trim();
+  var nameEn = String(obj.nameEn || obj.nameEnglish || obj.item_name_en || obj.name_en || obj["Item Name (EN)"] || obj.name || sku).trim();
     var catHi = String(obj.categoryHi || obj.category_hi || obj.Category || obj.category || "").trim();
     var catEn = String(obj.categoryEn || obj.category_en || obj.Category || obj.category || "").trim();
-    var descHi = String(obj.descriptionHi || obj.shortDescHi || obj.description_hi || obj.Short_Description || obj.Key_Features || obj.Product_Subtitle || obj.description || "").trim();
-    var descEn = String(obj.descriptionEn || obj.shortDescEn || obj.description_en || obj.Short_Description || obj.Key_Features || obj.Product_Subtitle || obj.description || "").trim();
+    var descHi = String(obj.descriptionHi || obj.shortDescHi || obj.description_hi   || obj.Product_Subtitle || obj.description || "").trim();
+    var descEn = String(obj.descriptionEn || obj.shortDescEn || obj.description_en   || obj.Product_Subtitle || obj.description || "").trim();
     var price = parsePrice(obj.price != null ? obj.price : (obj["Final Customer Price (₹)"] || obj.MRP_Price || 0));
     var itemType = String(obj.type || obj.Item_Type || "").trim().toLowerCase();
     var isService = Boolean(obj.isService) || /service|repair|tuning|मरम्मत|सेवा/.test(itemType + " " + catHi + " " + catEn) || sku.indexOf("VM-S") === 0 || sku.indexOf("VM-R") === 0;
@@ -60,8 +60,8 @@
       sku: sku,
       isService: isService,
       nameHi: nameHi,
-      nameEn: nameEn,
-      nameFull: obj.nameFull || nameHi || nameEn || sku,
+    nameEn: nameEn,
+      nameFull: obj.nameFull  || nameEn || sku,
       categoryHi: catHi,
       categoryEn: catEn,
       descHi: descHi,
@@ -107,10 +107,10 @@
 
   function rowHtml(item, service) {
     var isEn = lang() === "en";
-    var name = isEn ? (item.nameEn || item.nameHi || item.sku) : (item.nameHi || item.nameEn || item.sku);
-    var cat = isEn ? (item.categoryEn || item.categoryHi || "") : (item.categoryHi || item.categoryEn || "");
-    var desc = isEn ? (item.descEn || item.descHi || "") : (item.descHi || item.descEn || "");
-    if (desc === "English translation pending") desc = item.descHi || "";    var detail = [cat, desc].filter(Boolean).join(" — ");
+    var name = isEn ? (item.nameEn || item.sku) : (item.nameHi || item.nameEn || item.sku);
+    var cat = isEn ? (item.categoryEn || "") : (item.categoryHi || item.categoryEn || "");
+    var desc = isEn ? (item.descEn || "") : (item.descHi || item.descEn || "");
+    if (desc === "" && !isEn) desc = item.descHi || "";
     var label = service ? (isEn ? "Service" : "सेवा") : (isEn ? "Instrument" : "वाद्य यंत्र");
     var url = "product.html?sku=" + encodeURIComponent(item.sku || "");
     var unitVal = isEn ? (item.unitEn || item.unitHi) : (item.unitHi || item.unitEn);
@@ -121,7 +121,7 @@
       : "";
     return "<tr>" +
       '<td data-label="' + esc(label + " code") + '"><span class="sku-pill">' + esc(item.sku) + "</span></td>" +
-      '<td data-label="' + esc(label) + '">' + thumbHtml + '<strong class="vm-catalog-item-title" data-vm-raw-name="' + esc(name) + '" data-vm-name-hi="' + esc(item.nameHi || name) + '" data-vm-name-en="' + esc(item.nameEn || name) + '">' + esc(name) + "</strong></td>" +
+      '<td data-label="' + esc(label) + '">' + thumbHtml + '<strong class="vm-catalog-item-title" data-vm-raw-name="' + esc(name) + '" data-vm-name-hi="' + esc(name) + '" data-vm-name-en="' + esc(item.nameEn || name) + '">' + esc(name) + "</strong></td>" +
       '<td data-label="' + esc(isEn ? "Details" : "विवरण") + '">' + esc(detail || "—") + "</td>" +
       '<td data-label="' + esc(isEn ? "Price" : "मूल्य") + '" class="price-cell">' + esc(money(item.price)) + unitText + "</td>" +
       '<td class="no-print"><a class="btn action-link" href="' + esc(service ? "tel:+919755088022" : url) + '">' + esc(service ? (isEn ? "Call" : "कॉल करें") : (isEn ? "View" : "देखें")) + "</a></td>" +
@@ -157,7 +157,7 @@
   }
 
   function getCacheKey() {
-    return (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v21";
+    return (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v22";
   }
 
   function saveCache(items) {
@@ -218,7 +218,7 @@
             var rawItems = Array.isArray(j && j.items) ? j.items : (Array.isArray(j) ? j : []);
             return mapObjectList(rawItems);
           })
-          .catch (errPage) { try { window.__VM_CATALOG_PAGE_STATE = { ok: false, error: errPage && errPage.message ? errPage.message : 'load failed', at: new Date().toISOString() }; } catch (ignore) {} return []; })
+          .catch(function (errPage) { try { window.__VM_CATALOG_PAGE_STATE = { ok: false, error: errPage && errPage.message ? errPage.message : 'load failed', at: new Date().toISOString() }; } catch (ignore) {} return []; })
       : Promise.resolve([]);
 
     apiPromise.then(function (apiItems) {
@@ -250,7 +250,4 @@
     initCatalogPage();
   }
 })();
-
-
-
 

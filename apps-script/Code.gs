@@ -910,7 +910,7 @@ function prefillDefaultWarrantySpecNotes() {
     var aqRange = imSheet.getRange(2, 43, numRows, 1);
     var aqVals = aqRange.getValues();
     var aqFormulas = aqRange.getFormulas();
-    var defaultNote = "कारीगरी संबंधी शर्तें • हस्तनिर्मित";
+    var defaultNote = "6 माह कारीगरी व सुर वारंटी • हस्तनिर्मित";
     var updatedCount = 0;
     var alreadyFilledCount = 0;
 
@@ -2692,7 +2692,8 @@ function lookupDelhiveryAwbStatus(awbNumber) {
 
   var url = DELHIVERY_TRACKING_API_URL +
     (DELHIVERY_TRACKING_API_URL.indexOf("?") === -1 ? "?" : "&") +
-    "waybill=" + encodeURIComponent(cleanAwb);
+    "waybill=" + encodeURIComponent(cleanAwb) +
+    "&token=" + encodeURIComponent(secrets.DELHIVERY_API_TOKEN);
   var options = {
     method: "get",
     headers: {
@@ -3366,7 +3367,7 @@ function doGet(e) {
         obj[headers[c]] = sanitizeBrandText_(rows[i][c]);
       }
       var skuVal = obj["SKU Code"] || obj["SKU"] || "";
-      var stVal = String(obj["Product_Status"] || obj["Status"] || "active").trim().toLowerCase();
+      var stVal = String(obj["Product_Status"] || obj["Status"] || "active").toLowerCase();
       if (skuVal && stVal === "active") items.push(obj);
     }
     return jsonStatusResponse_({ status: "ok", items: items });
@@ -4646,16 +4647,14 @@ function saveSidebarEntry(payload) {
       var effectiveFulfill = String(writeRow[colFulfill - 1] || "");
       if (dispSerial) {
         writeRow[colSer - 1] = dispSerial;
-        if (isVerifiedNow && /dispatch\|deliver/i.test(effectiveFulfill)) {
-        if (typeof enforceWorkflowGates === "function") { try { enforceWorkflowGates({ range: rowRange, value: effectiveFulfill, source: ss }); } catch (gateErr) {} }
+        if (isVerifiedNow && /dispatch|deliver/i.test(effectiveFulfill)) {
           markSerialSoldOrDispatched_(ss, dispSerial, String(rowVals[1] || "") + " [" + payload.orderId + "]", Utilities.formatDate(new Date(), CONFIG.TIMEZONE, "yyyy-MM-dd"), "");
         }
       }
       rowRange.setValues([writeRow]);
       var salesSyncMsg = "";
       var ordDraft = "";
-      if (isVerifiedNow && /dispatch\|deliver/i.test(effectiveFulfill)) {
-        if (typeof enforceWorkflowGates === "function") { try { enforceWorkflowGates({ range: rowRange, value: effectiveFulfill, source: ss }); } catch (gateErr) {} }
+      if (isVerifiedNow && /dispatch|deliver/i.test(effectiveFulfill)) {
         SpreadsheetApp.flush();
         var updatedOrdDisp = rowRange.getDisplayValues()[0];
         salesSyncMsg = "\n• बिक्री/स्टॉक सिंक: " + syncVerifiedOrderToSalesRegister_(ss, updatedOrdDisp, payload.orderId, sellerCode, dispSerial, Number(writeRow[colAdvance - 1]) || 0);
@@ -4744,7 +4743,7 @@ function saveSidebarEntry(payload) {
       var mainImg = sanitizeSafeUrl_(payload.mainImageUrl);
       var galleryImg = sanitizeSafeUrl_(payload.galleryImagesUrl) || mainImg;
       var videoUrl = sanitizeSafeUrl_(payload.videoUrl) || "https://www.youtube.com/@vishwakarmamusicals";
-      var warrantyBadge = preventFormulaInjection_(payload.specWarrantyNotes || "कारीगरी संबंधी शर्तें • हस्तनिर्मित");
+      var warrantyBadge = preventFormulaInjection_(payload.specWarrantyNotes || "6 माह कारीगरी व सुर वारंटी • हस्तनिर्मित");
       imSheet.getRange(imRow, 1, 1, 7).setValues([[
         cleanSku, cleanName, preventFormulaInjection_(payload.category || "Harmonium"),
         payload.source || "In-House Artisan", preventFormulaInjection_(payload.hsnCode || "92030090"),
@@ -5098,7 +5097,7 @@ function buildSidebarHtml_(bundle) {
     '  <div class="row2"><div><label>स्टॉपर्स (Stoppers)</label><input type="text" id="ni_stop" placeholder="मुख्य व ड्रोन स्टॉपर्स"></div><div><label>धोंकनी फोल्ड (Bellows)</label><input type="text" id="ni_bel" placeholder="जैसे: डबल फोल्ड / 7-फोल्ड"></div></div>',
     '  <div class="row2"><div><label>पुड़े विवरण (Heads)</label><input type="text" id="ni_head" placeholder="चांटी व बायाँ पुड़े"></div><div><label>धातु आइटम / हार्डवेयर</label><input type="text" id="ni_hw" placeholder="नट-बोल्ट, पीतल लॉक/रिंग"></div></div>',
     '  <label>साथ मिलने वाले सामान (Accessories)</label><input type="text" id="ni_acc" placeholder="कवर, पाना, रिंग, हथौड़ी आदि">',
-    '  <label>वारंटी व ट्यूनिंग नोट्स</label><input type="text" id="ni_war" value="कारीगरी संबंधी शर्तें • हस्तनिर्मित">',
+    '  <label>वारंटी व ट्यूनिंग नोट्स</label><input type="text" id="ni_war" value="6 माह कारीगरी व सुर वारंटी • हस्तनिर्मित">',
     '  <label>मुख्य छवि URL (वैकल्पिक)</label><input type="text" id="ni_img">',
     '  <button class="btn" onclick="submitForm(\'NEW_ITEM\')">🚀 चारों टैब्स में नया आइटम जोड़ें</button>',
     '</div>',
@@ -5135,7 +5134,7 @@ function buildSidebarHtml_(bundle) {
     '  <div class="row2"><div><label>स्टॉपर्स (AL)</label><input type="text" id="us_stop" placeholder="मुख्य व ड्रोन स्टॉपर्स"></div><div><label>धोंकनी फोल्ड (AM)</label><input type="text" id="us_bel" placeholder="जैसे: डबल फोल्ड / 7-फोल्ड"></div></div>',
     '  <div class="row2"><div><label>पुड़े विवरण (AN)</label><input type="text" id="us_head" placeholder="चांटी व बायाँ पुड़े"></div><div><label>धातु आइटम / हार्डवेयर (AO)</label><input type="text" id="us_hw" placeholder="नट-बोल्ट, पीतल लॉक/रिंग"></div></div>',
     '  <label>साथ मिलने वाले सामान (AP)</label><input type="text" id="us_acc" placeholder="कवर, पाना, रिंग, हथौड़ी आदि">',
-    '  <label>वारंटी व कार्यशाला ट्यूनिंग नोट्स (AQ)</label><input type="text" id="us_war" placeholder="कारीगरी संबंधी शर्तें • हस्तनिर्मित">',
+    '  <label>वारंटी व कार्यशाला ट्यूनिंग नोट्स (AQ)</label><input type="text" id="us_war" placeholder="6 माह कारीगरी व सुर वारंटी • हस्तनिर्मित">',
     '  <button class="btn" onclick="submitForm(\'UPDATE_ITEM_SPECS\')">🎼 स्पेसिफिकेशन अपडेट व सिंक करें</button>',
     '</div>',
     '<div id="statusBox" class="status-box"></div>',
@@ -5288,5 +5287,3 @@ function buildSidebarHtml_(bundle) {
   ];
   return htmlParts.join("\n");
 }
-
-

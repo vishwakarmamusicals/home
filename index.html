@@ -398,6 +398,15 @@
  }
 
  document.addEventListener("DOMContentLoaded", async function () {
+
+  document.addEventListener("vm:languagechange", function () {
+    var grid = document.getElementById("home-products-grid");
+    if (!grid || !grid.children || grid.children.length === 0) return;
+    if (window.VMCatalog && typeof window.VMCatalog.getCachedProducts === "function") {
+      var list = window.VMCatalog.getCachedProducts();
+      if (Array.isArray(list) && list.length) renderHomeProducts(list);
+    }
+  });
  if (window.VMCartUI && typeof window.VMCartUI.syncBadge === "function") {
  window.VMCartUI.syncBadge();
  }

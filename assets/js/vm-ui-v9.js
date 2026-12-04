@@ -1013,7 +1013,7 @@
     var known = vmTranslateKnown(value);
     if (vmHasHindi(known)) {
       vmFlagMissingTranslation(node);
-      return VM_TRANSLATION_PENDING_EN;
+      return known;
     }
     return known;
   }
@@ -1093,7 +1093,7 @@
       var customVal = el.getAttribute("data-i18n-" + activeLang);
       if (activeLang === "en") {
         var explicitEnglish = enVal ? stripParentheticalForEnglish(enVal) : translateValue(hiVal, el);
-        el.textContent = vmHasHindi(explicitEnglish) ? (vmFlagMissingTranslation(el), VM_TRANSLATION_PENDING_EN) : explicitEnglish;
+        el.textContent = vmHasHindi(explicitEnglish) ? (vmFlagMissingTranslation(el), explicitEnglish) : explicitEnglish;
       }
       else if (customVal) el.textContent = customVal;
       else if (hiVal) el.textContent = hiVal;

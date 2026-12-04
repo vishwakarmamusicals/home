@@ -398,7 +398,13 @@
         });
       }
 
-      if (window.VMCatalog) {
+    
+  document.addEventListener("vm:languagechange", function () {
+    if (Array.isArray(vmAllProducts) && vmAllProducts.length) {
+      applyFiltersAndRender();
+    }
+  });
+  if (window.VMCatalog) {
         var cached = window.VMCatalog.getCachedProducts();
         if (cached && cached.length) { vmAllProducts = cached; applyFiltersAndRender(); }
         var live = await window.VMCatalog.fetchLiveProducts();
