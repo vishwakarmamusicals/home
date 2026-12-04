@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <script src="assets/js/vm-lang-bootstrap.js"></script>
+  <link rel="icon" type="image/webp" href="assets/images/brand/favicon.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <title>वाद्य विवरण | विश्वकर्मा म्यूज़िकल्स अमानगंज</title>
+  <meta name="description" content="विश्वकर्मा म्यूज़िकल्स अमानगंज के वाद्य यंत्र का विस्तृत विवरण, मूल्य, पिनकोड शिपिंग अनुमान और कार्ट में जोड़ने की सुविधा।">
+  <link rel="canonical" href="https://vishwakarmamusicals.in/product.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .vm-breadcrumb {
+      max-width: 1080px;
+      margin: 0 auto 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #563a18;
+    }
+    .vm-breadcrumb a { color: #734c0a; text-decoration: none; }
+    .vm-breadcrumb a:hover { text-decoration: underline; }
+    .product-detail-card {
+      background: var(--surface-dark-card);
+      border: 2.5px solid var(--gold-border);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 38px);
+      color: var(--text-light);
+      box-shadow: var(--depth-shadow-dark);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 32px;
+      align-items: start;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .product-media-box {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--gold-border);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-media-box img { width: 100%; height: 100%; object-fit: cover; }
+    .vm-thumb-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .vm-thumb-btn {
+      width: 66px;
+      height: 50px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(252, 224, 155, 0.45);
+      background: #ffffff;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vm-thumb-btn.active { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(252, 224, 155, 0.35); }
+    .vm-thumb-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+    .vm-video-box {
+      margin-top: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(252, 224, 155, 0.4);
+      background: #140904;
+      aspect-ratio: 16 / 9;
+    }
+    .vm-video-box iframe { width: 100%; height: 100%; border: 0; }
+    .product-price-big { font-size: 1.72rem; font-weight: 800; color: var(--gold-bright); margin: 12px 0 14px; }
+    .vm-trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .vm-trust-pill {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(252, 224, 155, 0.14);
+      border: 1px solid rgba(252, 224, 155, 0.36);
+      color: #fce8b2;
+    }
+    .vm-pincode-checker {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #190c05;
+      border: 1px solid rgba(243, 198, 93, 0.35);
+    }
+    .vm-pincode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .vm-pincode-input {
+      flex: 1 1 150px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-border);
+      background: #fffefa;
+      color: var(--text-dark);
+      font-family: inherit;
+    }
+    .vm-pincode-status { margin-top: 8px; font-size: 0.86rem; color: #ffe28a; }
+    .product-features-list {
+      list-style: none;
+      background: #190c05;
+      border: 1.5px dashed rgba(243, 198, 93, 0.45);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .product-features-list li { margin-bottom: 8px; color: #ffffff; font-size: 0.94rem; }
+    .product-features-list li:last-child { margin-bottom: 0; }
+    .product-features-list li::before { content: "❖ "; color: var(--gold-bright); font-weight: 700; }
+    .vm-related-wrap {
+      max-width: 1080px;
+      margin: 34px auto 0;
+    }
+    .vm-related-wrap h2 {
+      color: var(--maroon-title);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+  </style>
+  <script src="assets/js/vm-view-state.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="index.html">
+        <img src="assets/images/brand/logo.webp" alt="विश्वकर्मा म्यूज़िकल्स लोगो" onerror="if(!this.dataset.f1){this.dataset.f1='1';this.src='assets/images/brand/favicon.webp';}else{this.style.display='none';}">
+        <span class="brand-name">विश्वकर्मा म्यूज़िकल्स</span>
+      </a>
+      <nav class="main-nav" aria-label="मुख्य नेविगेशन">
+        <a href="index.html">होम</a>
+        <a href="instruments.html" class="active">वाद्य यंत्र</a>
+        <a href="workshop.html">कार्यशाला व मरम्मत</a>
+        <a href="downloads.html">डाउनलोड</a>
+        <a href="about.html">हमारे बारे में</a>
+        <a href="contact.html">संपर्क व दुकान</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="lang-switch-btn" id="vm-lang-switch-btn" role="switch" aria-checked="false" aria-label="Switch language to English" title="Switch language to English">
+          <span class="vm-toggle-track" aria-hidden="true"><span class="vm-toggle-option vm-toggle-hi">हि</span><span class="vm-toggle-knob"></span><span class="vm-toggle-option vm-toggle-en">EN</span></span>
+        </button>
+        <a href="cart.html" class="cart-trigger-btn" id="header-cart-link" aria-label="कार्ट">
+          <span>🛒 कार्ट</span> <span class="cart-badge" id="header-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="sec-light" id="product-detail-section">
+      <div class="container">
+        <nav class="vm-breadcrumb" aria-label="ब्रेडक्रम्ब">
+          <a href="index.html">होम</a> &rsaquo; <a href="instruments.html">वाद्य यंत्र</a> &rsaquo; <span id="vm-crumb-name">वाद्य विवरण</span>
+        </nav>
+        <div class="sec-head" style="margin-bottom:24px;">
+          <h1 id="product-heading">वाद्य यंत्र विवरण</h1>
+        </div>
+        <div id="product-detail-container">
+          <div class="sheet-loader-box">
+            <div class="spinner"></div>
+            <h3 style="color:var(--maroon-title);margin-bottom:6px;">वाद्य विवरण लोड हो रहा है...</h3>
+            <p style="color:var(--text-muted-dark);font-size:0.95rem;">वाद्य की जानकारी तैयार की जा रही है।</p>
+          </div>
+        </div>
+        <div class="vm-related-wrap" id="vm-related-products" style="display:none;">
+          <h2>अन्य संबंधित वाद्य यंत्र</h2>
+          <div class="inst-grid" id="vm-related-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sec-footer-light-wrap">
+    <footer class="page-footer-nav-dark">
+      <div class="pfn-links">
+        <a href="index.html">होम</a>
+        <a href="instruments.html">वाद्य यंत्र</a>
+        <a href="catalog.html">कैटलॉग</a>
+        <a href="cart.html">कार्ट</a>
+        <a href="checkout.html">चेकआउट</a>
+        <a href="workshop.html">कार्यशाला व मरम्मत</a>
+        <a href="downloads.html">डाउनलोड</a>
+        <a href="about.html">हमारे बारे में</a>
+        <a href="contact.html">संपर्क व दुकान</a>
+        <a href="privacy-policy.html">गोपनीयता नीति</a>
+        <a href="terms-and-conditions.html">नियम व शर्तें</a>
+        <a href="disclaimer.html">अस्वीकरण</a>
+      </div>
+      <div class="social-links-footer" aria-label="सोशल मीडिया व व्हाट्सएप लिंक">
+        <a class="social-icon-btn" href="https://www.youtube.com/@vishwakarmamusicals" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a class="social-icon-btn" href="https://www.facebook.com/vishwakarmamusicalsamanganj/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        </a>
+        <a class="social-icon-btn" href="https://www.instagram.com/vishwakarmamusicals/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a class="social-icon-btn" href="https://wa.me/919755088022" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.57.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+        </a>
+      </div>
+      <p class="pfn-copy">
+        <span class="pfn-copy-main">© 2026 विश्वकर्मा म्यूज़िकल्स | फ़ोन: <a href="tel:+919755088022">+91 97550 88022</a> | ईमेल: <a href="mailto:info@vishwakarmamusicals.in">info@vishwakarmamusicals.in</a></span>
+        <span class="pfn-gst-line">GSTIN: 23BSDPV5529B1ZV</span>
+      </p>
+    </footer>
+  </div>
+
+  <div class="mobile-sticky-bar">
+    <a class="btn btn-gold" href="tel:+919755088022">📞 विशेषज्ञ को कॉल करें</a>
+    <a class="btn btn-outline" href="cart.html">🛒 कार्ट देखें</a>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script>
+    function findProductByParam(products) {
+      if (!Array.isArray(products) || !products.length) return null;
+      var params = new URLSearchParams(location.search);
+      var slug = String(params.get("slug") || "").trim().toLowerCase();
+      var sku = String(params.get("sku") || "").trim().toUpperCase();
+      if (slug) {
+        var bySlug = products.find(function (p) { return String(p.slug || "").toLowerCase() === slug || String(p.sku || "").toLowerCase() === slug; });
+        if (bySlug) return bySlug;
+      }
+      if (sku) {
+        var bySku = products.find(function (p) { return String(p.sku || "").toUpperCase() === sku; });
+        if (bySku) return bySku;
+      }
+      return products[0];
+    }
+
+    function extractYoutubeEmbedUrl(product) {
+      var raw = String((product && (product.videoUrl || product.youtubeUrl || product.demoVideo || product.video)) || "").trim();
+      if (!raw) return "";
+      var match = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (match && match[1]) return "https://www.youtube.com/embed/" + match[1];
+      return "";
+    }
+
+    function collectProductImages(product) {
+      var list = [];
+      [product.mainImage, product.image2, product.image3, product.image4, product.gallery].forEach(function (entry) {
+        if (!entry) return;
+        String(entry).split(/[|,]/).forEach(function (part) {
+          var safe = vmSafeImageUrl(part.trim());
+          if (safe && list.indexOf(safe) === -1) list.push(safe);
+        });
+      });
+      return list;
+    }
+
+    function renderRelatedProducts(allProducts, currentProduct) {
+      var wrap = document.getElementById("vm-related-products");
+      var grid = document.getElementById("vm-related-grid");
+      if (!wrap || !grid || !Array.isArray(allProducts) || !currentProduct) return;
+
+      var others = allProducts.filter(function (p) {
+        return p.sku !== currentProduct.sku && String(p.rawCategory || "") === String(currentProduct.rawCategory || "");
+      });
+      if (!others.length) {
+        others = allProducts.filter(function (p) { return p.sku !== currentProduct.sku; });
+      }
+      others = others.slice(0, 3);
+      if (!others.length) { wrap.style.display = "none"; return; }
+
+      wrap.style.display = "block";
+      grid.innerHTML = others.map(function (p) {
+        var priceText = p.price > 0 ? "₹" + Number(p.price).toLocaleString("en-IN") : "संपर्क करें";
+        var safeImg = vmSafeImageUrl(p.mainImage);
+        var imgHtml = safeImg ? '<img src="' + vmEscapeHtml(safeImg) + '" alt="' + vmEscapeHtml(p.nameFull) + '" loading="lazy" onerror="this.style.display=\'none\'">' : "";
+        var detailHref = "product.html?slug=" + encodeURIComponent(p.slug).replace(/\'/g, "%27");
+        return (
+          '<article class="pcard-dark-in-light" onclick="location.href=\'' + detailHref + '\'">' +
+            '<div class="pcard-img-box-white">' + imgHtml + '<span class="pcard-sku-pill">' + vmEscapeHtml(sanitizeVMText(p.sku)) + '</span><span class="pcard-price-pill">' + priceText + '</span></div>' +
+            '<div class="pcard-body">' +
+              '<span class="pcard-tag-gold">' + vmEscapeHtml(sanitizeVMText(p.badgeLabel)) + '</span>' +
+              '<h3 class="pcard-title-light">' + vmEscapeHtml(sanitizeVMText(p.nameFull)) + '</h3>' +
+              '<p class="pcard-desc-light">' + vmEscapeHtml(sanitizeVMText(p.shortDesc)) + '</p>' +
+              '<div class="pcard-act" onclick="event.stopPropagation();">' +
+                '<button type="button" class="btn btn-gold" onclick="window.VMCartUI.addItem(\'' + window.vmInlineJsSingleQuoteContent(p.sku) + '\', \'' + window.vmInlineJsSingleQuoteContent(p.nameFull) + '\', ' + Number(p.price || 0) + ')">कार्ट में जोड़ें</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function renderProductDetail(product) {
+      var box = document.getElementById("product-detail-container");
+      var heading = document.getElementById("product-heading");
+      var crumb = document.getElementById("vm-crumb-name");
+      if (!box) return;
+
+      if (!product) {
+        box.innerHTML = '<div class="sheet-loader-box"><h3 style="color:var(--maroon-title);margin-bottom:8px;">वाद्य विवरण नहीं मिल सका</h3><p style="color:var(--text-muted-dark);margin-bottom:16px;">कृपया वाद्य संग्रह देखें या +91 97550 88022 पर संपर्क करें।</p><a class="btn btn-gold" href="instruments.html">वाद्य संग्रह पर जाएं</a></div>';
+        return;
+      }
+
+      var language = document.documentElement.getAttribute("data-vm-lang") === "en" ? "en" : "hi";
+      var cleanName = sanitizeVMText(product.nameFull);
+      var displayName = window.VMCatalog.getLocalizedField(product, "name", language);
+      window.__VM_CURRENT_PRODUCT = product;
+
+      if (heading) {
+        heading.setAttribute("data-vm-raw-name", cleanName);
+        heading.textContent = displayName;
+      }
+      if (crumb) crumb.textContent = displayName;
+      document.title = displayName + " | " + (language === "en" ? "Vishwakarma Musicals Amanganj" : "विश्वकर्मा म्यूज़िकल्स अमानगंज");
+
+      var priceText = product.price > 0 ? "₹" + Number(product.price).toLocaleString("en-IN") : "संपर्क करें";
+      var images = collectProductImages(product);
+      var primaryImg = images[0] || "";
+      var imgHtml = primaryImg
+        ? '<img id="vm-main-product-img" src="' + vmEscapeHtml(primaryImg) + '" alt="' + vmEscapeHtml(cleanName) + '" onerror="this.style.display=\'none\'">'
+        : '<span style="color:#4a3424;font-weight:700;">' + vmEscapeHtml(sanitizeVMText(product.sku)) + '</span>';
+
+      var thumbsHtml = images.length > 1
+        ? ('<div class="vm-thumb-strip">' + images.map(function (src, idx) {
+            return '<button type="button" class="vm-thumb-btn' + (idx === 0 ? " active" : "") + '" data-img="' + vmEscapeHtml(src) + '" aria-label="चित्र ' + (idx + 1) + '"><img src="' + vmEscapeHtml(src) + '" alt="' + vmEscapeHtml(cleanName) + '"></button>';
+          }).join("") + '</div>')
+        : "";
+
+      var ytUrl = extractYoutubeEmbedUrl(product);
+      var videoHtml = ytUrl
+        ? ('<div class="vm-video-box"><iframe src="' + vmEscapeHtml(ytUrl) + '" title="' + vmEscapeHtml(cleanName) + ' डेमो वीडियो" loading="lazy" allowfullscreen></iframe></div>')
+        : "";
+
+      var weightBadge = Number(product.weightGrams) > 0
+        ? ('<span class="vm-trust-pill">सत्यापित वज़न: ' + Number(product.weightGrams) + ' ग्राम</span>')
+        : '<span class="vm-trust-pill">सुरक्षित कार्यशाला पैकिंग</span>';
+
+      var localizedFeatures = window.VMCatalog.getLocalizedField(product, "features", language);
+      var featuresHtml = (Array.isArray(localizedFeatures) ? localizedFeatures : [localizedFeatures]).map(function (f) {
+        return "<li>" + vmEscapeHtml(sanitizeVMText(f)) + "</li>";
+      }).join("");
+
+      box.innerHTML =
+        '<div class="product-detail-card">' +
+          '<div>' +
+            '<div class="product-media-box">' + imgHtml + '</div>' +
+            thumbsHtml +
+            videoHtml +
+          '</div>' +
+          '<div>' +
+            '<span class="pcard-tag-gold" style="display:inline-block;margin-bottom:10px;">' + vmEscapeHtml(sanitizeVMText(window.VMCatalog.getLocalizedField(product, "category", language))) + ' • कोड: ' + vmEscapeHtml(sanitizeVMText(product.sku)) + '</span>' +
+            '<div class="product-price-big">' + priceText + '</div>' +
+            '<div class="vm-trust-pills">' +
+              '<span class="vm-trust-pill">440Hz सुर मिलान</span>' +
+              '<span class="vm-trust-pill">अमानगंज कार्यशाला निर्मित</span>' +
+              weightBadge +
+            '</div>' +
+            '<p style="color:var(--text-muted-light);margin-bottom:16px;line-height:1.7;">' + vmEscapeHtml(sanitizeVMText(window.VMCatalog.getLocalizedField(product, "description", language))) + '</p>' +
+            '<ul class="product-features-list">' + featuresHtml + '</ul>' +
+            '<div class="vm-pincode-checker">' +
+              '<label for="vm-pin-input" style="font-size:0.88rem;font-weight:700;color:var(--gold-bright);">पिनकोड डिलीवरी व शिपिंग अनुमान</label>' +
+              '<div class="vm-pincode-row">' +
+                '<input type="text" id="vm-pin-input" class="vm-pincode-input" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="6 अंकों का पिनकोड (जैसे 488441)">' +
+                '<button type="button" class="btn btn-outline" id="vm-pin-check-btn">जाँचें</button>' +
+              '</div>' +
+              '<div class="vm-pincode-status" id="vm-pin-status">6 अंकों का पिनकोड डालकर अनुमानित Delhivery One पार्सल शिपिंग देखें।</div>' +
+            '</div>' +
+            '<div class="btn-wrap" style="justify-content:flex-start;">' +
+              '<button type="button" class="btn btn-gold" onclick="window.VMCartUI.addItem(\'' + window.vmInlineJsSingleQuoteContent(product.sku) + '\', \'' + window.vmInlineJsSingleQuoteContent(cleanName) + '\', ' + Number(product.price || 0) + ')">कार्ट में जोड़ें</button>' +
+              '<button type="button" class="btn btn-outline" id="vm-buy-now-btn">अभी खरीदें →</button>' +
+              '<a class="btn btn-outline" href="cart.html">कार्ट देखें</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      document.querySelectorAll(".vm-thumb-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mainImg = document.getElementById("vm-main-product-img");
+          if (mainImg) mainImg.src = btn.getAttribute("data-img");
+          document.querySelectorAll(".vm-thumb-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+        });
+      });
+
+      var pinBtn = document.getElementById("vm-pin-check-btn");
+      var pinInp = document.getElementById("vm-pin-input");
+      var pinStat = document.getElementById("vm-pin-status");
+      if (pinBtn && pinInp && pinStat) {
+        pinBtn.addEventListener("click", function () {
+          var p = pinInp.value.trim();
+          if (!/^[0-9]{6}$/.test(p)) {
+            pinStat.textContent = "कृपया वैध 6 अंकों का पिनकोड दर्ज करें।";
+            return;
+          }
+          var grams = Number(product.weightGrams) || 0;
+          var kg = grams > 0 ? Math.max(1, Math.ceil(grams / 1000)) : 1;
+          var base = p.indexOf("48") === 0 ? 75 : 120;
+          var perKg = p.indexOf("48") === 0 ? 25 : 45;
+          var est = base + Math.max(0, kg - 1) * perKg;
+          pinStat.textContent = "पिनकोड " + p + " के लिए अनुमानित शिपिंग: ₹" + est + (grams > 0 ? (" (" + kg + " kg भार अनुसार)") : " (अनुमानित)") + " — भुगतान PAYMENT_REVIEW में सत्यापित होता है।";
+        });
+      }
+
+      var buyNowBtn = document.getElementById("vm-buy-now-btn");
+      if (buyNowBtn) {
+        buyNowBtn.addEventListener("click", function () {
+          window.VMCartUI.addItem(product.sku, cleanName, Number(product.price || 0));
+          location.href = "checkout.html";
+        });
+      }
+    }
+
+    document.addEventListener("vm:languagechange", function () {
+      if (window.__VM_CURRENT_PRODUCT) renderProductDetail(window.__VM_CURRENT_PRODUCT);
+    });
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      if (window.VMCatalog) {
+        var cached = window.VMCatalog.getCachedProducts();
+        if (cached && cached.length) {
+          var p0 = findProductByParam(cached);
+          renderProductDetail(p0);
+          renderRelatedProducts(cached, p0);
+        }
+        var live = await window.VMCatalog.fetchLiveProducts();
+        if (live && live.length) {
+          var p1 = findProductByParam(live);
+          renderProductDetail(p1);
+          renderRelatedProducts(live, p1);
+        } else if (!cached || !cached.length) {
+          renderProductDetail(null);
+        }
+      }
+    });
+  </script>
+  <script src="assets/js/vm-ui-v9.js" defer></script>
+</body>
+</html>
