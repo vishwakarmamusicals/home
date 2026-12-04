@@ -110,8 +110,7 @@
     var name = isEn ? (item.nameEn || item.nameHi || item.sku) : (item.nameHi || item.nameEn || item.sku);
     var cat = isEn ? (item.categoryEn || item.categoryHi || "") : (item.categoryHi || item.categoryEn || "");
     var desc = isEn ? (item.descEn || item.descHi || "") : (item.descHi || item.descEn || "");
-    if (desc === "English translation pending") desc = item.descHi || "";
-    var detail = [cat, desc].filter(Boolean).join(" — ");
+    if (desc === "English translation pending") desc = item.descHi || "";    var detail = [cat, desc].filter(Boolean).join(" — ");
     var label = service ? (isEn ? "Service" : "सेवा") : (isEn ? "Instrument" : "वाद्य यंत्र");
     var url = "product.html?sku=" + encodeURIComponent(item.sku || "");
     var unitVal = isEn ? (item.unitEn || item.unitHi) : (item.unitHi || item.unitEn);
@@ -255,3 +254,8 @@
     initCatalogPage();
   }
 })();
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
+

@@ -578,7 +578,7 @@
     "नए वाद्य यंत्र की कार्यशाला तैयारी या डिस्पैच से पहले UPI अथवा HDFC Bank Transfer द्वारा अग्रिम/पूर्ण भुगतान अनिवार्य है।": "Advance/full payment via UPI or HDFC Bank Transfer is mandatory before the workshop preparation or dispatch of the new instrument.",
     "🖨️ इस गाइड को प्रिंट / PDF सेव करें": "🖨️ Print / Save this guide as a PDF",
     "विशेषज्ञता:": "specialization:",
-    "हारमोनियम, सफ़री हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं 440Hz सुर मिलान।": "Harmonium, Safri Harmonium, Sheesham Dholak, Tabla, Jheeka, Manjira, Flute and Complete Instrument Repair and 440Hz Tuning.",
+    "हारमोनियम, सफ़री हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं कार्यशाला जाँच।": "Harmonium, Safri Harmonium, Sheesham Dholak, Tabla, Jheeka, Manjira, Flute and Complete Instrument Repair and 440Hz Tuning.",
     "हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत": "Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India",
     "🖨️ कार्ड प्रिंट / PDF": "🖨️ Print Card / PDF",
     "प्रतिदिन सुबह 9:00 से रात 9:00 बजे तक": "Every day from 9:00 a.m. to 9:00 p.m.",
@@ -913,7 +913,7 @@
     "कूरियर शिपिंग लेबल और डिलीवरी में सही पहचान के लिए नाम व पूरा पता अंग्रेज़ी अक्षरों (A–Z) और अंकों (0–9) में भरें।": "For accurate courier shipping labels and delivery, enter your name and full address using English letters (A–Z) and digits (0–9).",
     "UPI या बैंक ट्रांसफर का भुगतान प्राप्ति और पुष्टि के बाद ही ऑर्डर की तैयारी / डिस्पैच आगे बढ़ेगा। कृपया भुगतान स्थिति के अपडेट की प्रतीक्षा करें।": "Order preparation or dispatch proceeds only after UPI or bank-transfer payment is received and confirmed. Please wait for the payment-status update.",
     "स्केल चेंजर हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "A live list of scale-changer and Safri harmoniums, dholaks, tabla, Jheeka, Manjira, bansuri, and repair services at the Amanganj workshop.",
-    "हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं 440Hz सुर मिलान।": "Harmonium, Safri harmonium, dholak, tabla, Jheeka, Manjira, bansuri, instrument repairs, and 440 Hz tuning.",
+    "हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं कार्यशाला जाँच।": "Harmonium, Safri harmonium, dholak, tabla, Jheeka, Manjira, bansuri, instrument repairs, and 440 Hz tuning.",
     "विशेषज्ञता:": "Specialization:",
     "कार्यशाला में मरम्मत सेवा के लिए आने से पहले +91 97550 88022 पर कॉल करें।": "Please call +91 97550 88022 before visiting the workshop for repair service.",
     "कार्यशाला व मरम्मत": "Workshop & Repairs",
@@ -977,8 +977,7 @@
   var vmPageTitleOriginal = document.title;
   var vmLastAppliedTitle = document.title;
   var vmTranslationKeys = Object.keys(VM_TRANSLATIONS_EN).sort(function (a, b) { return b.length - a.length; });
-  var VM_TRANSLATION_PENDING_EN = "English translation pending";
-  var vmMissingTranslationNodes = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+  var VM_TRANSLATION_PENDING_EN = "English translation pending";  var vmMissingTranslationNodes = typeof WeakSet !== "undefined" ? new WeakSet() : null;
   var vmMissingTranslationCount = 0;
 
   function vmHasHindi(value) {
@@ -1325,3 +1324,8 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncInitial, { once: true });
   else syncInitial();
 })();
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
+
