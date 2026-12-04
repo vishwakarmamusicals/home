@@ -1324,8 +1324,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncInitial, { once: true });
   else syncInitial();
 })();
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/main
+
 

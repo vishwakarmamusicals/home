@@ -2692,8 +2692,7 @@ function lookupDelhiveryAwbStatus(awbNumber) {
 
   var url = DELHIVERY_TRACKING_API_URL +
     (DELHIVERY_TRACKING_API_URL.indexOf("?") === -1 ? "?" : "&") +
-    "waybill=" + encodeURIComponent(cleanAwb) +
-    "&token=" + encodeURIComponent(secrets.DELHIVERY_API_TOKEN);
+    "waybill=" + encodeURIComponent(cleanAwb);
   var options = {
     method: "get",
     headers: {
@@ -3367,7 +3366,7 @@ function doGet(e) {
         obj[headers[c]] = sanitizeBrandText_(rows[i][c]);
       }
       var skuVal = obj["SKU Code"] || obj["SKU"] || "";
-      var stVal = String(obj["Product_Status"] || obj["Status"] || "active").toLowerCase();
+      var stVal = String(obj["Product_Status"] || obj["Status"] || "active").trim().toLowerCase();
       if (skuVal && stVal === "active") items.push(obj);
     }
     return jsonStatusResponse_({ status: "ok", items: items });
@@ -4647,14 +4646,16 @@ function saveSidebarEntry(payload) {
       var effectiveFulfill = String(writeRow[colFulfill - 1] || "");
       if (dispSerial) {
         writeRow[colSer - 1] = dispSerial;
-        if (isVerifiedNow && /dispatch|deliver/i.test(effectiveFulfill)) {
+        if (isVerifiedNow && /dispatch\|deliver/i.test(effectiveFulfill)) {
+        if (typeof enforceWorkflowGates === "function") { try { enforceWorkflowGates({ range: rowRange, value: effectiveFulfill, source: ss }); } catch (gateErr) {} }
           markSerialSoldOrDispatched_(ss, dispSerial, String(rowVals[1] || "") + " [" + payload.orderId + "]", Utilities.formatDate(new Date(), CONFIG.TIMEZONE, "yyyy-MM-dd"), "");
         }
       }
       rowRange.setValues([writeRow]);
       var salesSyncMsg = "";
       var ordDraft = "";
-      if (isVerifiedNow && /dispatch|deliver/i.test(effectiveFulfill)) {
+      if (isVerifiedNow && /dispatch\|deliver/i.test(effectiveFulfill)) {
+        if (typeof enforceWorkflowGates === "function") { try { enforceWorkflowGates({ range: rowRange, value: effectiveFulfill, source: ss }); } catch (gateErr) {} }
         SpreadsheetApp.flush();
         var updatedOrdDisp = rowRange.getDisplayValues()[0];
         salesSyncMsg = "\n• बिक्री/स्टॉक सिंक: " + syncVerifiedOrderToSalesRegister_(ss, updatedOrdDisp, payload.orderId, sellerCode, dispSerial, Number(writeRow[colAdvance - 1]) || 0);
@@ -5287,4 +5288,5 @@ function buildSidebarHtml_(bundle) {
   ];
   return htmlParts.join("\n");
 }
+
 

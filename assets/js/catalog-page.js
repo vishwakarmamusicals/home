@@ -174,9 +174,7 @@
       if (Array.isArray(parsed)) return mapObjectList(parsed);
       if (parsed && Array.isArray(parsed.items)) return mapObjectList(parsed.items);
       return [];
-    } catch (e) {
-      return [];
-    }
+    } catch (errPage) { try { window.__VM_CATALOG_PAGE_STATE = { ok: false, error: errPage && errPage.message ? errPage.message : 'load failed', at: new Date().toISOString() }; } catch (ignore) {} return []; }
   }
 
   function loadFromCsvUrls(urls, idx) {
@@ -220,9 +218,7 @@
             var rawItems = Array.isArray(j && j.items) ? j.items : (Array.isArray(j) ? j : []);
             return mapObjectList(rawItems);
           })
-          .catch(function () {
-            return [];
-          })
+          .catch (errPage) { try { window.__VM_CATALOG_PAGE_STATE = { ok: false, error: errPage && errPage.message ? errPage.message : 'load failed', at: new Date().toISOString() }; } catch (ignore) {} return []; })
       : Promise.resolve([]);
 
     apiPromise.then(function (apiItems) {
@@ -254,8 +250,7 @@
     initCatalogPage();
   }
 })();
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/main
+
+
 

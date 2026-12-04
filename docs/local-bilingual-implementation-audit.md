@@ -27,3 +27,11 @@ The last available read-only catalog audit snapshot contained 46 rows and 408 te
 ## Backup and review boundary
 
 The complete pre-edit source snapshot is at `_backups/pre-update-2026-11-30` (60 files, 1,794,057 bytes; backups and Git metadata excluded from that snapshot). The review ZIP is generated separately under `_backups` and excludes `_backups` and `.git` content. All current changes remain local and require human review before any future deployment or push.
+
+
+> **नोट (2026-12-04):** इस ऑडिट नोट में 21 ऐतिहासिक संदर्भ के रूप में दर्ज है; वर्तमान ssets/js/config.js में सक्रिय कैश कुंजी **22** (m_dynamic_products_v22) है।
+
+
+
+सक्रिय कैश कुंजी नोट (2026-12-04): यहाँ v21 ऐतिहासिक संदर्भ के रूप में दर्ज है; वर्तमान assets/js/config.js में सक्रिय कैश कुंजी v22 (vm_dynamic_products_v22) है।
+

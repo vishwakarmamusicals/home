@@ -327,6 +327,31 @@ function vmValidateBilingualRows(rows) {
   return vmParseCatalogRows(rows);
 }
 
+  function vmSetCatalogDiag(source, ok, detail) {
+    try {
+      window.__VM_LAST_CATALOG_STATUS = {
+        source: String(source || "unknown"),
+        ok: Boolean(ok),
+        detail: String(detail || ""),
+        at: new Date().toISOString()
+      };
+      if (!ok && typeof console !== "undefined" && typeof console.warn === "function") {
+        console.warn("[VMCatalog] " + source + ": " + (detail || "fetch failed"));
+      }
+    } catch (e) {}
+  }
+
+  function vmRecordCatalogSource(source, ok, detail) {
+    try {
+      window.__VM_CATALOG_SOURCE = {
+        source: String(source || "unknown"),
+        ok: Boolean(ok),
+        detail: String(detail || ""),
+        updatedAt: new Date().toISOString()
+      };
+    } catch (e) {}
+  }
+
 function vmMapRows(rows) {
   var result = vmParseCatalogRows(rows);
   if (result.issues.length || result.headerIssues.length) {
@@ -384,7 +409,7 @@ window.VMCatalog = {
       var raw = localStorage.getItem(key);
       var parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
-    } catch (e) { return []; }
+    } catch (errApi) { vmSetCatalogDiag('api', false, errApi && errApi.message ? errApi.message : 'API error'); return []; }
   },
   saveCachedProducts: function (products) {
     var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) ? VM_CONFIG.catalogCacheKey : "vm_dynamic_products_v21";
@@ -432,8 +457,8 @@ window.VMCatalog = {
   }
 };
 
-<<<<<<< HEAD
-=======
 
->>>>>>> origin/main
+
+
+
 
