@@ -135,7 +135,7 @@ function vmGetSingleLanguageName(rawName, language, fallback) {
     if (vmNameMatchesLanguage(translated, activeLanguage)) return translated;
   }
 
-  if (activeLanguage === "en") return "English translation pending";
+  if (activeLanguage === "en") return "";
   var safeFallback = vmCleanNamePart(fallback);
   if (vmNameMatchesLanguage(safeFallback, activeLanguage)) return safeFallback;
   return "वाद्य यंत्र";
@@ -287,7 +287,7 @@ function vmParseCatalogRows(rows) {
     var requiredPairs = ["name", "description", "category"];
     requiredPairs.forEach(function (field) {
       if (!vmGetLocalizedField(product, field, "hi") || vmGetLocalizedField(product, field, "hi") === "—") issues.push({ sku: sku, field: field, missingLanguage: "hi" });
-      if (!vmGetLocalizedField(product, field, "en") || vmGetLocalizedField(product, field, "en") === "English translation pending") issues.push({ sku: sku, field: field, missingLanguage: "en" });
+      if (!vmGetLocalizedField(product, field, "en") || vmGetLocalizedField(product, field, "en") === "") issues.push({ sku: sku, field: field, missingLanguage: "en" });
     });
     var hiFeatures = product.featuresHi || [];
     if (hiFeatures.length && (!product.featuresEn || product.featuresEn.length < hiFeatures.length)) issues.push({ sku: sku, field: "features", missingLanguage: "en" });
@@ -318,13 +318,13 @@ function vmGetLocalizedField(product, field, language) {
     if (!values.length) return [];
     var translatedFeatures = values.map(function (v) { return vmHasHindiName(v) ? vmTryCuratedEnglish(v) : v; });
     if (translatedFeatures.length && translatedFeatures.every(Boolean)) return translatedFeatures;
-    return ["English translation pending"];
+    return [];
   }
   if (lang === "hi") return value || "—";
   if (value && !vmHasHindiName(value)) return value;
   var hiValue = product[keys[0]];
   var curated = vmTryCuratedEnglish(hiValue);
-  return curated || "English translation pending";
+  return curated || "";
 }
 
 function vmValidateBilingualRows(rows) {
@@ -358,8 +358,8 @@ window.VMCatalog = {
   isTranslationMissing: function (product, field, language) {
     if (language !== "en") return false;
     var value = vmGetLocalizedField(product, field, "en");
-    if (Array.isArray(value)) return !value.length || value.some(function (item) { return !item || vmHasHindiName(item) || item === "English translation pending"; });
-    return !value || vmHasHindiName(value) || value === "English translation pending";
+    if (Array.isArray(value)) return !value.length || value.some(function (item) { return !item || vmHasHindiName(item) || item === ""; });
+    return !value || vmHasHindiName(value) || value === "";
   },
   refreshTitles: function (root) {
     var scope = root && root.querySelectorAll ? root : document;
@@ -436,4 +436,5 @@ window.VMCatalog = {
     return null;
   }
 };
+
 

@@ -977,7 +977,7 @@
   var vmPageTitleOriginal = document.title;
   var vmLastAppliedTitle = document.title;
   var vmTranslationKeys = Object.keys(VM_TRANSLATIONS_EN).sort(function (a, b) { return b.length - a.length; });
-  var VM_TRANSLATION_PENDING_EN = "English translation pending";
+  var VM_TRANSLATION_PENDING_EN = "";
   var vmMissingTranslationNodes = typeof WeakSet !== "undefined" ? new WeakSet() : null;
   var vmMissingTranslationCount = 0;
 
@@ -1325,3 +1325,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncInitial, { once: true });
   else syncInitial();
 })();
+
