@@ -1,8 +1,7 @@
 const VM_CONFIG = {
   brandName: "विश्वकर्मा म्यूज़िकल्स",
-  founderName: "तुलसी दास विश्वकर्मा",
+  founderName: "तुलसीदास विश्वकर्मा",
   establishedYear: 1990,
-  gstin: "23BSDPV5529B1ZV",
   phoneDisplay: "+91 97550 88022",
   phoneHref: "tel:+919755088022",
   email: "info@vishwakarmamusicals.in",
