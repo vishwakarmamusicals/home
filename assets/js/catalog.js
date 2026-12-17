@@ -462,3 +462,16 @@ window.VMCatalog = {
 
 
 
+
+
+/* === VISHWAKARMA MUSICALS — STRICT PUBLISH GATE HELPER (v1.0) === */
+window.vmIsItemOrderable = function(item) {
+  if (!item) return false;
+  if (typeof item.is_orderable === 'boolean') return item.is_orderable;
+  var status = String(item.product_status || item.status || '').trim().toLowerCase();
+  var price = Number(item.price_inr != null ? item.price_inr : item.price) || 0;
+  var stock = Number(item.live_stock != null ? item.live_stock : (item.stock != null ? item.stock : 0)) || 0;
+  var weight = Number(item.weight_grams != null ? item.weight_grams : (item.weight || 0)) || 0;
+  var img = String(item.image_url || item.mainImage || '').trim();
+  return status === 'active' && price > 0 && stock > 0 && weight > 0 && img !== '';
+};
