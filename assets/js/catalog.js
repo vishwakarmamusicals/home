@@ -213,9 +213,9 @@ function vmParseCatalogRows(rows) {
     categoryHi: colExact(["category hi", "category hindi"]),
     categoryEn: colExact(["category en", "category english", "category_en"]),
     price: col(["final customer price (₹)", "live price", "selling price", "price"]),
-    status: col(["product status", "status"]),
+    status: col(["product_status", "product status", "status"]),
     itemType: col(["item type", "type"]),
-    mainImage: col(["main image url", "main image", "image url", "thumbnail", "thumbnail url", "image"]),
+    mainImage: col(["main_image_url", "public_https_main_image_url", "main image url", "main image", "image url", "thumbnail", "thumbnail url", "image"]),
     legacyDescription: colExact(["short description", "short desc", "description"]),
     descriptionHi: colExact(["description hi", "short description hi", "description hindi"]),
     descriptionEn: colExact(["description en", "short description en", "description english", "short_description_en", "description_en", "detailed_description_en"]),
@@ -227,7 +227,11 @@ function vmParseCatalogRows(rows) {
     statusNoteHi: colExact(["status note hi", "status note hindi"]),
     statusNoteEn: colExact(["status note en", "status note english"]),
     slug: col(["page slug", "slug"]),
-    weight: col(["weight grams", "weight (g)", "weight"])
+    weight: col(["weight_grams", "weight grams", "weight (g)", "weight"]),
+    liveStock: col(["live_stock", "live stock", "stock"]),
+    publishGate: col(["catalog_publish_gate", "catalog publish gate"]),
+    strictReadiness: col(["strict_publish_readiness", "strict publish readiness"]),
+    mediaStatus: col(["media_status", "media status"])
   };
   ["sku", "nameHi", "nameEn", "descriptionHi", "descriptionEn", "featuresHi", "featuresEn", "categoryHi", "categoryEn"].forEach(function (key) {
     if (idx[key] === -1) empty.headerIssues.push("Missing column: " + key.replace(/([A-Z])/g, "_$1").toLowerCase());
@@ -239,6 +243,16 @@ function vmParseCatalogRows(rows) {
     if (!sku || vmNormalizeHeader(sku) === "sku" || vmNormalizeHeader(sku) === "sku code") continue;
     var status = vmReadField(row, idx.status).toLowerCase();
     if (["inactive", "disabled", "hidden", "no", "false", "0", "archived"].indexOf(status) !== -1) continue;
+    // VM_STRICT_PUBLISH_GATE_V1
+    var vmGateVal = idx.publishGate !== -1 ? vmReadField(row, idx.publishGate).toUpperCase() : "";
+    var vmStrictVal = idx.strictReadiness !== -1 ? vmReadField(row, idx.strictReadiness).toUpperCase() : "";
+    if (vmGateVal && vmGateVal.indexOf("BLOCKED") !== -1) continue;
+    if (vmStrictVal && vmStrictVal.indexOf("BLOCKED") !== -1) continue;
+    var vmWeightNum = idx.weight !== -1 ? parseFloat(String(vmReadField(row, idx.weight)).replace(/[^0-9.]/g, "")) : 0;
+    var vmPriceNum = idx.price !== -1 ? parseFloat(String(vmReadField(row, idx.price)).replace(/[^0-9.]/g, "")) : 0;
+    var vmImgVal = idx.mainImage !== -1 ? vmReadField(row, idx.mainImage).trim() : "";
+    var vmStockNum = idx.liveStock !== -1 ? parseFloat(String(vmReadField(row, idx.liveStock)).replace(/[^0-9.-]/g, "")) : 1;
+    if (!vmPriceNum || vmPriceNum <= 0 || !vmWeightNum || vmWeightNum <= 0 || !vmImgVal || vmStockNum <= 0) continue;
     var itemType = vmReadField(row, idx.itemType).toLowerCase();
     if (itemType.indexOf("raw") !== -1 || itemType.indexOf("pack") !== -1 || sku.indexOf("VM-RM") === 0 || sku.indexOf("VM-PK") === 0) continue;
     var isService = itemType.indexOf("service") !== -1 || itemType.indexOf("repair") !== -1 || sku.indexOf("VM-S") === 0 || sku.indexOf("VM-R") === 0;

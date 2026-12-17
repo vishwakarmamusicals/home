@@ -77,6 +77,17 @@
   function mapObjectList(items) {
     if (!Array.isArray(items)) return [];
     return items.map(normalizeItem).filter(function (it) {
+    // VM_CATPAGE_STRICT_GATE_V1
+    if (!it) return false;
+    var st = String(it.Product_Status || it.status || "").trim().toLowerCase();
+    var gt = String(it.Catalog_Publish_Gate || "").trim().toUpperCase();
+    var sr = String(it.Strict_Publish_Readiness || "").trim().toUpperCase();
+    if (["inactive", "disabled", "hidden", "no", "false", "0", "archived"].indexOf(st) !== -1) return false;
+    if (gt.indexOf("BLOCKED") !== -1 || sr.indexOf("BLOCKED") !== -1) return false;
+    var wt = parseFloat(String(it.Weight_Grams || it.weight || 0).replace(/[^0-9.]/g, "")) || 0;
+    var img = String(it.mainImage || it.Main_Image_URL || it.img || "").trim();
+    var pr = parseFloat(String(it.price || 0).replace(/[^0-9.]/g, "")) || 0;
+    if (pr <= 0 || wt <= 0 || !img) return false;
       return Boolean(it.sku || it.nameFull);
     });
   }
