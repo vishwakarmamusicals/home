@@ -232,7 +232,7 @@
       var infoBox = document.createElement("div");
       infoBox.className = "vm-map-below-actions";
       infoBox.innerHTML =
-        "<p class='vm-map-address-note'>मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत</p>" +
+        "<p class='vm-map-address-note'>मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441</p>" +
         "<div class='vm-map-top-row'>" +
           "<a href='tel:+919755088022' class='btn btn-gold vm-3d-btn'>📞 +91 97550 88022</a>" +
         "</div>" +
@@ -455,7 +455,7 @@
     "हस्तनिर्मित शास्त्रीय व लोक वाद्य यंत्र निर्माण, ट्यूनिंग एवं मरम्मत कार्यशाला (स्था. 1990)": "Workshop for the Making, Tuning, and Repair of Handmade Classical and Folk Instruments (Est. 1990)",
     "मुख्य शिल्पकार: श्री तुलसीदास विश्वकर्मा": "Master Craftsman: Mr. Tulsidas Vishwakarma",
     "वेबसाइट:": "Website:",
-    "मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत": "House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India",
+    "मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441": "H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441",
     "⏳ आधिकारिक कैटलॉग तैयार किया जा रहा है...": "⏳ Preparing the official catalog...",
     "१. हस्तनिर्मित वाद्य यंत्र संग्रह (Musical Instruments)": "1. Collection of Handmade Musical Instruments",
     "वाद्य यंत्र का नाम": "Name of the instrument",
@@ -542,7 +542,7 @@
     "आधिकारिक विधिक ईमेल": "Official Legal Email",
     "फ़ोन संपर्क": "Phone contact",
     "कार्यशाला व पत्राचार पता": "Workshop and Correspondence Address",
-    "विश्वकर्मा म्यूज़िकल्स, मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत": "Vishwakarma Musicals, House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India",
+    "विश्वकर्मा म्यूज़िकल्स, मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441": "Vishwakarma Musicals, H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441",
     "📞 +91 97550 88022 पर कॉल द्वारा संपर्क करें": "📞 Contact us by calling +91 97550 88022",
     "✉️ आधिकारिक ईमेल भेजें": "✉️ Send an official email",
     "आधिकारिक कैटलॉग, रख-रखाव गाइड व विज़िटिंग कार्ड डाउनलोड | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Download Official Catalog, Maintenance Guide and Visiting Card | Vishwakarma Musicals Amanganj",
@@ -606,7 +606,7 @@
     "बांसुरी, झीका व पारंपरिक लकड़ी का डमरू": "Bansuri, Jheeka, and Traditional Wooden Damru",
     "स्केल चयन, कांसा व लकड़ी की बनावट पर ध्यान देकर पारंपरिक संगत के लिए सही वाद्य पाएं।": "Find the right instrument for traditional accompaniment by paying attention to scale selection, brass and wood textures.",
     "मरम्मत, ट्यूनिंग और रखरखाव": "Repair, tuning and maintenance",
-    "सभी प्रकार की मरम्मत व ट्यूनिंग सेवाएं मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत स्थित कार्यशाला में उपलब्ध हैं।": "All types of repair and tuning services are available at the workshop at House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India.",
+    "सभी प्रकार की मरम्मत व ट्यूनिंग सेवाएं मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441 स्थित कार्यशाला में उपलब्ध हैं।": "All types of repair and tuning services are available at the workshop at H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441.",
     "हारमोनियम ट्यूनिंग व धोंकनी": "Harmonium Tuning and Dhonkni",
     "स्वर मिलान, रीड सफ़ाई/बदलाव, चाबी/बटन दुरुस्ती और एयरटाइट धोंकनी लीकेज की मरम्मत।": "Tuning, reed cleaning/replacement, key/button repair, and airtight Dhonkni leakage repair.",
     "ढोलक व तबला पुड़ी कार्य": "Dholak and Tabla Drumhead Work",
@@ -618,7 +618,7 @@
     "वाद्य खरीद, पार्सल शिपिंग या कार्यशाला में मरम्मत के समय की जानकारी के लिए सीधे संपर्क करें।": "Contact us directly for information on instrument purchases, parcel shipping, or workshop repair times.",
     "विश्वकर्मा म्यूज़िकल्स - ग्राहक भरोसा, गुणवत्ता व कार्यशाला प्रमाण": "Vishwakarma Musicals - Customer Trust, Quality and Workshop Certificate",
     "संचालन समय": "Business hours",
-    "प्रोप्राइटर: तुलसीदास विश्वकर्मा | मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | सीधा कॉल:": "Proprietor: Tulsidas Vishwakarma | Est. 1990 | House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India | Direct Call:",
+    "प्रोप्राइटर: तुलसीदास विश्वकर्मा | मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441 | सीधा कॉल:": "Proprietor: Tulsidas Vishwakarma | Est. 1990 | H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441 | Direct Call:",
     "1990 से हस्तनिर्मित परंपरा": "Handmade tradition since 1990",
     "प्रत्येक वाद्य की सामग्री का विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for its material specifications.",
     "सत्यापित MSME पंजीकृत व्यवसाय": "Verified MSME Registered Business",
@@ -637,7 +637,7 @@
     "हमारे म्यूज़िकल इंस्ट्रूमेंट का कलेक्शन | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Our Collection of Musical Instruments | Vishwakarma Musicals Amanganj",
     "❖ स्था. 1990 • लाइव शीट कैटलॉग ❖": "❖ Est. 1990 • Live Sheet Catalog ❖",
     "सम्पूर्ण वाद्य यंत्र संग्रह": "Complete Musical Instrument Collection",
-    "मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत से निर्मित व परखे गए वाद्य यंत्र।": "Musical instruments made and tested at House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India.",
+    "मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441 से निर्मित व परखे गए वाद्य यंत्र।": "Musical instruments made and tested at H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441.",
     "वाद्य खोजें": "Search for instruments",
     "वाद्य का नाम या कोड (SKU) खोजें...": "Search for the instrument name or code (SKU)...",
 	    "गोपनीयता नीति | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Privacy Policy | Vishwakarma Musicals, Amanganj",
@@ -725,7 +725,7 @@
     "संस्थापक एवं मुख्य शिल्पकार": "Founder and Master Craftsman",
     "🎵 वाद्य यंत्र संग्रह देखें": "🎵 View the collection of musical instruments",
     "वर्कशॉप, ट्यूनिंग व मरम्मत सेवाएं | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Workshop, Tuning and Repair Services | Vishwakarma Musicals Amanganj",
-    "❖ स्था. 1990 • मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत ❖": "❖ Est. 1990 • House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India ❖",
+    "❖ स्था. 1990 • मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441 ❖": "❖ Est. 1990 • H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441 ❖",
     "वर्कशॉप, ट्यूनिंग व मरम्मत सेवाएं": "Workshop, Tuning and Repair Services",
     "सभी मरम्मत व ट्यूनिंग कार्य अमानगंज कार्यशाला में तुलसीदास विश्वकर्मा स्वयं करते हैं।": "All repair and tuning work at the Amanganj workshop is done personally by Tulsidas Vishwakarma.",
     "हारमोनियम व सफ़री हारमोनियम सेवा": "Harmonium and Safri Harmonium Service",
@@ -898,7 +898,7 @@
     "वाद्य यंत्र": "Instruments",
     "कैटलॉग": "Catalog",
     "लाइव कैटलॉग": "Catalog",
-    "वर्ष 1990 में स्थापित विश्वकर्मा म्यूज़िकल्स, मकान नं. 109, हरदौल मंदिर के पास, शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत में स्थित एक पारंपरिक वाद्य निर्माण, ट्यूनिंग और मरम्मत कार्यशाला है। मुख्य शिल्पकार तुलसीदास विश्वकर्मा स्वयं अपने हाथों से वाद्य तैयार करते हैं, उनका संतुलन बनाते हैं और मरम्मत करते हैं।": "Established in 1990, Vishwakarma Musicals is a traditional instrument-making, tuning, and repair workshop at House No. 109, Near Hardaul Temple, Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India. Master craftsman Tulsidas Vishwakarma personally builds, balances, and repairs the instruments.",
+    "वर्ष 1990 में स्थापित विश्वकर्मा म्यूज़िकल्स, मकान नं. 109, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना (म.प्र.) - 488441 में स्थित एक पारंपरिक वाद्य निर्माण, ट्यूनिंग और मरम्मत कार्यशाला है। मुख्य शिल्पकार तुलसीदास विश्वकर्मा स्वयं अपने हाथों से वाद्य तैयार करते हैं, उनका संतुलन बनाते हैं और मरम्मत करते हैं।": "Established in 1990, Vishwakarma Musicals is a traditional instrument-making, tuning, and repair workshop at H. No. 109, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opp. Mangal Bhawan, Amanganj, Dist. Panna (M.P.) - 488441. Master craftsman Tulsidas Vishwakarma personally builds, balances, and repairs the instruments.",
     "लकड़ी और अन्य सामग्री के सत्यापित विवरण के लिए संबंधित वाद्य के व्यक्तिगत उत्पाद पृष्ठ पर दी गई जानकारी देखें।": "For verified details about wood and other materials, see the relevant instrument’s individual product page.",
     "लकड़ी और सामग्री का सत्यापित विवरण हर वाद्य के व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for verified wood and material details.",
     "सभी वाद्यों की लकड़ी और सामग्री का सत्यापित विवरण संबंधित उत्पाद पृष्ठ पर देखें।": "See the relevant product page for verified wood and material details for each instrument.",
