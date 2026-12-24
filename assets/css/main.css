@@ -1997,3 +1997,14 @@ section#contact .vm-directions-row {
   background: rgba(230, 184, 77, 0.18) !important;
   color: #ffffff !important;
 }
+
+/* Phase 3 (I-303): Responsive Model Comparison Table */
+.vm-comparison-section { padding: 32px 16px; }
+.vm-comparison-wrap { max-width: 980px; margin: 0 auto; }
+.vm-table-heading { color: var(--maroon-title, #4a2511); margin: 18px 0 10px; font-size: 1.18rem; font-weight: 800; }
+.vm-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid rgba(230, 184, 77, 0.35); }
+.vm-compare-table { width: 100%; border-collapse: collapse; min-width: 580px; background: rgba(26, 14, 6, 0.92); color: #fff6e5; font-size: 0.94rem; }
+.vm-compare-table th, .vm-compare-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(230, 184, 77, 0.18); vertical-align: top; }
+.vm-compare-table th { background: rgba(230, 184, 77, 0.16); color: var(--gold-bright, #e6b84d); font-weight: 700; }
+.vm-compare-table td small { color: rgba(255, 246, 229, 0.72); display: block; margin-top: 2px; }
+.vm-compare-note { margin-top: 14px; font-size: 0.88rem; color: var(--text-muted-light, #e6d5bc); }
