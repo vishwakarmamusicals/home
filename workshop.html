@@ -95,9 +95,7 @@
 
   
     </main><div class="sec-footer-light-wrap">
-<section class="vm-warranty-ref" data-vm-p7-warranty="1" data-hi-label="सीमित कारीगरी वारंटी:" data-en-label="Limited Workmanship Warranty:" data-hi-html="नए वाद्ययंत्रों की मूल संरचना और कार्यशाला सेवा के नियम <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">नियम व शर्तें (वारंटी)</a> में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।" data-en-html="See original structure and workshop service terms in <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">Terms &amp; Conditions (Warranty)</a>. Repairs &amp; 440 Hz tuning are available at the Amanganj workshop only." aria-label="वारंटी संदर्भ" style="max-width:900px;margin:20px auto 12px;padding:14px 18px;border-radius:12px;border:1px solid #d4af37;background:#1b140e;color:#f7ebd4;box-shadow:0 4px 14px rgba(0,0,0,0.22);font-size:0.95rem;line-height:1.6;">
-  <strong class="vm-warranty-title" style="color:#f4c95d;">सीमित कारीगरी वारंटी:</strong> <span class="vm-warranty-body">नए वाद्ययंत्रों की मूल संरचना और कार्यशाला सेवा के नियम <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">नियम व शर्तें (वारंटी)</a> में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।</span>
-</section>
+<section class="vm-warranty-ref" data-vm-p7-warranty="1" data-hi-title="सीमित कारीगरी वारंटी:" data-en-title="Limited Workmanship Warranty:" data-hi-text="नए वाद्ययंत्रों की मूल संरचना और कार्यशाला सेवा के नियम terms-and-conditions.html#warranty में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।" data-en-text="See original structure and workshop service terms in terms-and-conditions.html#warranty. Repairs and 440 Hz tuning are available at the Amanganj workshop only." aria-label="Warranty reference" style="max-width:900px;margin:20px auto 12px;padding:14px 18px;border-radius:12px;border:1px solid #d4af37;background:#1b140e;color:#f7ebd4;box-shadow:0 4px 14px rgba(0,0,0,0.22);font-size:0.95rem;line-height:1.6;"><strong class="vm-warranty-title" style="color:#f4c95d;">सीमित कारीगरी वारंटी:</strong> <span class="vm-warranty-body">नए वाद्ययंत्रों की मूल संरचना और कार्यशाला सेवा के नियम <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">नियम व शर्तें (वारंटी)</a> में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।</span></section>
 <footer class="page-footer-nav-dark">
       <div class="pfn-links">
         <a href="index.html">होम</a>
@@ -153,13 +151,29 @@
   }
   function applyWarrantyLang(){
     var lang = getLang();
-    document.querySelectorAll('.vm-warranty-ref[data-hi-html][data-en-html]').forEach(function(sec){
+    document.querySelectorAll('.vm-warranty-ref[data-hi-text][data-en-text]').forEach(function(sec){
       var titleEl = sec.querySelector('.vm-warranty-title');
       var bodyEl  = sec.querySelector('.vm-warranty-body');
-      var label   = lang === 'en' ? sec.getAttribute('data-en-label') : sec.getAttribute('data-hi-label');
-      var html    = lang === 'en' ? sec.getAttribute('data-en-html')  : sec.getAttribute('data-hi-html');
-      if (titleEl && label) titleEl.textContent = label;
-      if (bodyEl && html)   bodyEl.innerHTML    = html;
+      var title   = lang === 'en' ? sec.getAttribute('data-en-title') : sec.getAttribute('data-hi-title');
+      var text    = lang === 'en' ? sec.getAttribute('data-en-text')  : sec.getAttribute('data-hi-text');
+      if (titleEl && title) titleEl.textContent = title;
+      if (bodyEl) {
+        var linkText = lang === 'en' ? 'Terms & Conditions (Warranty)' : 'नियम व शर्तें (वारंटी)';
+        var parts = text.split('terms-and-conditions.html#warranty');
+        if (parts.length === 2) {
+          bodyEl.textContent = '';
+          bodyEl.appendChild(document.createTextNode(parts[0]));
+          var a = document.createElement('a');
+          a.href = 'terms-and-conditions.html#warranty';
+          a.textContent = linkText;
+          a.style.color = '#ffd98e';
+          a.style.textDecoration = 'underline';
+          bodyEl.appendChild(a);
+          bodyEl.appendChild(document.createTextNode(parts[1]));
+        } else {
+          bodyEl.textContent = text;
+        }
+      }
       sec.setAttribute('lang', lang);
     });
   }
