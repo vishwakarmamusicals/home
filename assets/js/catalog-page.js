@@ -245,7 +245,7 @@
           return;
         }
         if (cached.length === 0) {
-          render([], lang() === "en" ? "Unable to load live sheet data right now." : "अभी लाइव शीट डाटा लोड नहीं हो सका।");
+          render([], lang() === "en" ? "Our handcrafted musical instrument catalog is currently being updated with complete verified specifications. For immediate inquiries on Harmoniums, Safri Harmoniums, Dholaks, Tabla, Bansuri, Jheeka & Manjeera, please call +91 97550 88022 or visit our Amanganj workshop." : "हमारे हस्तनिर्मित वाद्ययंत्रों का ऑनलाइन कैटलॉग वर्तमान में अपडेट किया जा रहा है। नए हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, बांसुरी, झीका व मंजीरा की तुरंत जानकारी के लिए +91 97550 88022 पर कॉल करें या अमानगंज कार्यशाला में पधारें।");
         }
       });
     });
