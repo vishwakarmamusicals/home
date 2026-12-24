@@ -95,8 +95,8 @@
 
   
     </main><div class="sec-footer-light-wrap">
-<section class="vm-warranty-ref" data-vm-p7-warranty="1" aria-label="वारंटी संदर्भ" style="max-width:900px;margin:20px auto 12px;padding:12px 16px;border-radius:12px;border:1px solid rgba(212,175,55,0.45);background:rgba(20,24,32,0.72);font-size:0.95rem;line-height:1.55;">
-  <strong>सीमित कारीगरी वारंटी:</strong> नए वाद्य यंत्रों की मूल संरचना और कार्यशाला सेवा के नियम <a href="terms-and-conditions.html#warranty">नियम व शर्तें (वारंटी)</a> में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।
+<section class="vm-warranty-ref" data-vm-p7-warranty="1" data-hi-label="सीमित कारीगरी वारंटी:" data-en-label="Limited Workmanship Warranty:" data-hi-html="नए वाद्ययंत्रों की मूल संरचना और कार्यशाला सेवा के नियम <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">नियम व शर्तें (वारंटी)</a> में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।" data-en-html="See original structure and workshop service terms in <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">Terms &amp; Conditions (Warranty)</a>. Repairs &amp; 440 Hz tuning are available at the Amanganj workshop only." aria-label="वारंटी संदर्भ" style="max-width:900px;margin:20px auto 12px;padding:14px 18px;border-radius:12px;border:1px solid #d4af37;background:#1b140e;color:#f7ebd4;box-shadow:0 4px 14px rgba(0,0,0,0.22);font-size:0.95rem;line-height:1.6;">
+  <strong class="vm-warranty-title" style="color:#f4c95d;">सीमित कारीगरी वारंटी:</strong> <span class="vm-warranty-body">नए वाद्ययंत्रों की मूल संरचना और कार्यशाला सेवा के नियम <a href="terms-and-conditions.html#warranty" style="color:#ffd98e;text-decoration:underline;">नियम व शर्तें (वारंटी)</a> में देखें। मरम्मत व 440 Hz ट्यूनिंग केवल अमानगंज कार्यशाला में उपलब्ध हैं।</span>
 </section>
 <footer class="page-footer-nav-dark">
       <div class="pfn-links">
@@ -142,6 +142,40 @@
   <script src="assets/js/config.js"></script>
   <script src="assets/js/cart.js"></script>
 <script src="assets/js/vm-ui-v9.js" defer></script>
+<script data-vm-warranty-sync="1">
+(function(){
+  function getLang(){
+    var htmlLang = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    var saved = '';
+    try { saved = (localStorage.getItem('vm_lang') || localStorage.getItem('lang') || '').toLowerCase(); } catch(e){}
+    if (saved.indexOf('en') === 0 || htmlLang.indexOf('en') === 0) return 'en';
+    return 'hi';
+  }
+  function applyWarrantyLang(){
+    var lang = getLang();
+    document.querySelectorAll('.vm-warranty-ref[data-hi-html][data-en-html]').forEach(function(sec){
+      var titleEl = sec.querySelector('.vm-warranty-title');
+      var bodyEl  = sec.querySelector('.vm-warranty-body');
+      var label   = lang === 'en' ? sec.getAttribute('data-en-label') : sec.getAttribute('data-hi-label');
+      var html    = lang === 'en' ? sec.getAttribute('data-en-html')  : sec.getAttribute('data-hi-html');
+      if (titleEl && label) titleEl.textContent = label;
+      if (bodyEl && html)   bodyEl.innerHTML    = html;
+      sec.setAttribute('lang', lang);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyWarrantyLang);
+  } else {
+    applyWarrantyLang();
+  }
+  window.addEventListener('vm:languagechange', applyWarrantyLang);
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest('[data-lang],[data-set-lang],.lang-toggle,.vm-lang-btn')) {
+      setTimeout(applyWarrantyLang, 60);
+    }
+  });
+})();
+</script>
 </body>
 </html>
 
