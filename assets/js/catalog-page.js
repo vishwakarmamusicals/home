@@ -155,7 +155,7 @@
     if (pBody) {
       pBody.innerHTML = prods.length
         ? prods.map(function (it) { return rowHtml(it, false); }).join("")
-        : '<tr><td colspan="5" style="text-align:center;padding:18px;">' + esc(isEn ? "No instruments found in sheet." : "शीट में कोई वाद्य यंत्र नहीं मिला।") + "</td></tr>";
+        : '<tr><td colspan="5" style="text-align:center;padding:18px;">' + esc(isEn ? "Explore our handcrafted Harmoniums, Dholaks, Tabla, Bansuri, Jheeka & Manjeera. Call +91 97550 88022 for availability." : "हमारे हस्तनिर्मित हारमोनियम, ढोलक, तबला, बांसुरी, झीका व मंजीरा की उपलब्धता के लिए +91 97550 88022 पर कॉल करें।") + "</td></tr>";
     }
     if (sBody) {
       sBody.innerHTML = servs.length
