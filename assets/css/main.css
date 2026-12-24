@@ -1983,3 +1983,17 @@ section#contact .vm-directions-row {
   align-items: center;
   gap: 8px;
 }
+/* Phase 2 Fix: High-contrast mobile sticky bar outline button */
+.mobile-sticky-bar a.btn-outline,
+.sticky-cta-bar a.btn-outline {
+  color: #fff6e5 !important;
+  border: 1.5px solid var(--gold-bright, #e6b84d) !important;
+  background: rgba(255, 246, 229, 0.08) !important;
+}
+.mobile-sticky-bar a.btn-outline:hover,
+.mobile-sticky-bar a.btn-outline:focus,
+.sticky-cta-bar a.btn-outline:hover,
+.sticky-cta-bar a.btn-outline:focus {
+  background: rgba(230, 184, 77, 0.18) !important;
+  color: #ffffff !important;
+}
