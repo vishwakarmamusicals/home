@@ -594,6 +594,7 @@
     "हमारी विरासत जानें →": "Learn about our heritage →",
     "प्रमुख वाद्य यंत्र संग्रह": "Major Musical Instrument Collection",
     "वाद्य-विशिष्ट सामग्री विवरण के लिए संबंधित उत्पाद पृष्ठ देखें।": "For instrument-specific material details, see the relevant product page.",
+  "वाद्य-विशिष्ट सामग्री विवरण": "Instrument-Specific Material Details",
     "लाइव वाद्य सूची लोड हो रही है...": "Loading live playlist...",
     "वाद्य विवरण और उपलब्ध जानकारी तैयार की जा रही है।": "Preparing instrument details and availability information.",
     "सभी वाद्य यंत्र देखें →": "View All Musical Instruments →",
@@ -1052,7 +1053,7 @@
     "kg भार": "kg weight",
     "ऑर्डर दर्ज होने के बाद भुगतान": "After an order is placed, payment",
     "में रहता है। Zoho Invoice के माध्यम से UPI या HDFC Bank Transfer सत्यापन के बाद ही कार्यशाला तैयारी और Delhivery One डिस्पैच आगे बढ़ता है।": " remains under review. Workshop preparation and dispatch through Delhivery One proceed only after UPI or HDFC Bank Transfer is verified via Zoho Invoice.",
-    "पार्सल शिपिंग पिनकोड और उपलब्ध वज़न डेटा के आधार पर अनुमानित है। विशेष सहायता के लिए +91 97550 88022 पर कॉल करें।": "Parcel shipping is estimated from the PIN code and available weight data. For special assistance, call +91 97550 88022.",  "संपर्क व दुकान का पता →": "Contact & Shop Address →",  "Instrument-विशिष्ट सामग्री Details": "Instrument-Specific Material Details"
+    "पार्सल शिपिंग पिनकोड और उपलब्ध वज़न डेटा के आधार पर अनुमानित है। विशेष सहायता के लिए +91 97550 88022 पर कॉल करें।": "Parcel shipping is estimated from the PIN code and available weight data. For special assistance, call +91 97550 88022.",  "संपर्क व दुकान का पता →": "Contact & Shop Address →"
 ,  "सही Instrument चुनने या मरम्मत की जानकारी के लिए सीधे +91 97550 88022 या info@vishwakarmamusicals.in पर जुड़ें।": "For guidance on choosing the right instrument or repairs, contact +91 97550 88022 or info@vishwakarmamusicals.in directly."
 ,  "🔎 ऑर्डर / मरम्मत स्टेटस जाँचें": "🔎 Check Order / Repair Status"
 ,  "अपनी ID अंग्रेज़ी अक्षरों (A–Z) और अंकों (0–9) में दर्ज करें।": "Enter your ID using English letters (A–Z) and digits (0–9)."
