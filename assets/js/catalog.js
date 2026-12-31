@@ -167,6 +167,11 @@ function vmTryCuratedEnglish(value) {
   return translated && !vmHasHindiName(translated) ? translated : "";
 }
 
+function vmIsItemActive(rawStatus) {
+  var s = String(rawStatus == null ? "" : rawStatus).trim().toLowerCase();
+  return s === "active" || s === "yes" || s === "true" || s === "1" || s === "सक्रिय";
+}
+
 function vmReadField(row, index) {
   return index >= 0 && row[index] !== undefined ? sanitizeVMText(String(row[index])).trim() : "";
 }
@@ -213,9 +218,9 @@ function vmParseCatalogRows(rows) {
     categoryHi: colExact(["category hi", "category hindi"]),
     categoryEn: colExact(["category en", "category english", "category_en"]),
     price: col(["final customer price (₹)", "live price", "selling price", "price"]),
-    status: col(["product_status", "product status", "status"]),
+    status: colExact(["product status", "website status", "item status", "active status", "status", "is active", "active"]),
     itemType: col(["item type", "type"]),
-    mainImage: col(["main_image_url", "public_https_main_image_url", "main image url", "main image", "image url", "thumbnail", "thumbnail url", "image"]),
+    mainImage: col(["main image url", "main image", "image url", "thumbnail", "thumbnail url", "image"]),
     legacyDescription: colExact(["short description", "short desc", "description"]),
     descriptionHi: colExact(["description hi", "short description hi", "description hindi"]),
     descriptionEn: colExact(["description en", "short description en", "description english", "short_description_en", "description_en", "detailed_description_en"]),
@@ -227,11 +232,7 @@ function vmParseCatalogRows(rows) {
     statusNoteHi: colExact(["status note hi", "status note hindi"]),
     statusNoteEn: colExact(["status note en", "status note english"]),
     slug: col(["page slug", "slug"]),
-    weight: col(["weight_grams", "weight grams", "weight (g)", "weight"]),
-    liveStock: col(["live_stock", "live stock", "stock"]),
-    publishGate: col(["catalog_publish_gate", "catalog publish gate"]),
-    strictReadiness: col(["strict_publish_readiness", "strict publish readiness"]),
-    mediaStatus: col(["media_status", "media status"])
+    weight: col(["weight grams", "weight (g)", "weight"])
   };
   ["sku", "nameHi", "nameEn", "descriptionHi", "descriptionEn", "featuresHi", "featuresEn", "categoryHi", "categoryEn"].forEach(function (key) {
     if (idx[key] === -1) empty.headerIssues.push("Missing column: " + key.replace(/([A-Z])/g, "_$1").toLowerCase());
@@ -241,18 +242,8 @@ function vmParseCatalogRows(rows) {
     var row = rows[r];
     var sku = vmReadField(row, idx.sku).toUpperCase();
     if (!sku || vmNormalizeHeader(sku) === "sku" || vmNormalizeHeader(sku) === "sku code") continue;
-    var status = vmReadField(row, idx.status).toLowerCase();
-    if (["inactive", "disabled", "hidden", "no", "false", "0", "archived"].indexOf(status) !== -1) continue;
-    // VM_STRICT_PUBLISH_GATE_V1
-    var vmGateVal = idx.publishGate !== -1 ? vmReadField(row, idx.publishGate).toUpperCase() : "";
-    var vmStrictVal = idx.strictReadiness !== -1 ? vmReadField(row, idx.strictReadiness).toUpperCase() : "";
-    if (vmGateVal && vmGateVal.indexOf("BLOCKED") !== -1) continue;
-    if (vmStrictVal && vmStrictVal.indexOf("BLOCKED") !== -1) continue;
-    var vmWeightNum = idx.weight !== -1 ? parseFloat(String(vmReadField(row, idx.weight)).replace(/[^0-9.]/g, "")) : 0;
-    var vmPriceNum = idx.price !== -1 ? parseFloat(String(vmReadField(row, idx.price)).replace(/[^0-9.]/g, "")) : 0;
-    var vmImgVal = idx.mainImage !== -1 ? vmReadField(row, idx.mainImage).trim() : "";
-    var vmStockNum = idx.liveStock !== -1 ? parseFloat(String(vmReadField(row, idx.liveStock)).replace(/[^0-9.-]/g, "")) : 1;
-    if (!vmPriceNum || vmPriceNum <= 0 || !vmWeightNum || vmWeightNum <= 0 || !vmImgVal || vmStockNum <= 0) continue;
+    var status = vmReadField(row, idx.status);
+    if (idx.status === -1 || !vmIsItemActive(status)) continue;
     var itemType = vmReadField(row, idx.itemType).toLowerCase();
     if (itemType.indexOf("raw") !== -1 || itemType.indexOf("pack") !== -1 || sku.indexOf("VM-RM") === 0 || sku.indexOf("VM-PK") === 0) continue;
     var isService = itemType.indexOf("service") !== -1 || itemType.indexOf("repair") !== -1 || sku.indexOf("VM-S") === 0 || sku.indexOf("VM-R") === 0;
@@ -282,7 +273,7 @@ function vmParseCatalogRows(rows) {
     var price = Number(vmReadField(row, idx.price).replace(/[^\d.]/g, "")) || 0;
     var slug = (vmReadField(row, idx.slug) || sku).toLowerCase();
     var product = {
-      sku: sku, isService: isService,
+      sku: sku, isService: isService, status: status, isActive: true,
       nameFull: legacyName || nameHi || nameEn || sku, nameHi: nameHi, nameEn: nameEn,
       nameHindi: nameHi, nameEnglish: nameEn,
       rawCategory: rawCategory, categoryHi: categoryHi, categoryEn: categoryEn,
@@ -388,6 +379,7 @@ window.VMCatalog = {
   renderTwoLineTitleHtml: vmRenderTwoLineTitleHtml,
   getSingleLanguageName: vmGetSingleLanguageName,
   getLocalizedField: vmGetLocalizedField,
+  isItemActive: vmIsItemActive,
   parseCatalogRows: vmParseCatalogRows,
   validateBilingualRows: vmValidateBilingualRows,
   isTranslationMissing: function (product, field, language) {
@@ -418,15 +410,15 @@ window.VMCatalog = {
     });
   },
   getCachedProducts: function () {
-    var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) ? VM_CONFIG.catalogCacheKey : "vm_dynamic_products_v22";
+    var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) ? VM_CONFIG.catalogCacheKey : "vm_dynamic_products_v23";
     try {
       var raw = localStorage.getItem(key);
       var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      return Array.isArray(parsed) ? parsed.filter(function (p) { return p && (p.isActive === true || vmIsItemActive(p.status)); }) : [];
     } catch (errApi) { vmSetCatalogDiag('api', false, errApi && errApi.message ? errApi.message : 'API error'); return []; }
   },
   saveCachedProducts: function (products) {
-    var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) ? VM_CONFIG.catalogCacheKey : "vm_dynamic_products_v22";
+    var key = (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) ? VM_CONFIG.catalogCacheKey : "vm_dynamic_products_v23";
     try { localStorage.setItem(key, JSON.stringify(products)); } catch (e) {}
   },
   fetchLiveProducts: async function () {
@@ -459,8 +451,8 @@ window.VMCatalog = {
         if (!resCsv.ok) continue;
         var csvText = await resCsv.text();
         var rowsCsv = window.VMCsv.parse(csvText);
-        var prodsCsv = vmMapRows(rowsCsv);
-        if (prodsCsv.length > 0) {
+        if (rowsCsv.length >= 2) {
+          var prodsCsv = vmMapRows(rowsCsv);
           this.saveCachedProducts(prodsCsv);
           return prodsCsv;
         }
@@ -476,16 +468,3 @@ window.VMCatalog = {
 
 
 
-
-
-/* === VISHWAKARMA MUSICALS — STRICT PUBLISH GATE HELPER (v1.0) === */
-window.vmIsItemOrderable = function(item) {
-  if (!item) return false;
-  if (typeof item.is_orderable === 'boolean') return item.is_orderable;
-  var status = String(item.product_status || item.status || '').trim().toLowerCase();
-  var price = Number(item.price_inr != null ? item.price_inr : item.price) || 0;
-  var stock = Number(item.live_stock != null ? item.live_stock : (item.stock != null ? item.stock : 0)) || 0;
-  var weight = Number(item.weight_grams != null ? item.weight_grams : (item.weight || 0)) || 0;
-  var img = String(item.image_url || item.mainImage || '').trim();
-  return status === 'active' && price > 0 && stock > 0 && weight > 0 && img !== '';
-};

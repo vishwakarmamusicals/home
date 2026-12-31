@@ -42,7 +42,7 @@
   }
 
   function normalizeItem(obj, idx) {
-    var sku = String(obj.sku || obj["SKU Code"] || obj.code || ("VM-" + (idx + 1))).trim().toUpperCase();
+    var sku = String(obj.sku || obj["SKU Code"] || obj["SKU_Code"] || obj.code || "").trim().toUpperCase();
   var nameHi = String(obj.name_hi || obj["Item Name (HI)"] || obj["Item Name"] || sku).trim();
   var nameEn = String(obj.nameEn || obj.nameEnglish || obj.item_name_en || obj.name_en || obj["Item Name (EN)"] || obj.name || sku).trim();
     var catHi = String(obj.categoryHi || obj.category_hi || obj.Category || obj.category || "").trim();
@@ -55,8 +55,16 @@
     var imgRaw = String(obj.mainImage || obj.img || obj.Main_Image_URL || obj.thumbnail || obj.image || "").trim();
     var unitHi = String(obj.unitHi || obj.unit_hi || obj.Unit || obj.unit || "").trim();
     var unitEn = String(obj.unitEn || obj.unit_en || obj.Unit || obj.unit || "").trim();
+    var rawStatus = obj.status != null ? obj.status : (obj["Product_Status"] || obj["Product Status"] || obj["Website_Status"] || obj["Website Status"] || obj["Item_Status"] || obj["Item Status"] || obj["Active_Status"] || obj["Active Status"] || obj["Status"] || obj["Is_Active"] || obj["Active"] || "");
+    var isActive = obj.isActive === true || (window.VMCatalog && typeof window.VMCatalog.isItemActive === "function"
+      ? window.VMCatalog.isItemActive(rawStatus)
+      : ["active", "yes", "true", "1", "सक्रिय"].indexOf(String(rawStatus).trim().toLowerCase()) !== -1);
+    var isInternalMaterial = itemType.indexOf("raw") !== -1 || itemType.indexOf("pack") !== -1 || sku.indexOf("VM-RM") === 0 || sku.indexOf("VM-PK") === 0;
 
     return {
+      status: String(rawStatus).trim(),
+      isActive: isActive,
+      isInternalMaterial: isInternalMaterial,
       sku: sku,
       isService: isService,
       nameHi: nameHi,
@@ -77,18 +85,7 @@
   function mapObjectList(items) {
     if (!Array.isArray(items)) return [];
     return items.map(normalizeItem).filter(function (it) {
-    // VM_CATPAGE_STRICT_GATE_V1
-    if (!it) return false;
-    var st = String(it.Product_Status || it.status || "").trim().toLowerCase();
-    var gt = String(it.Catalog_Publish_Gate || "").trim().toUpperCase();
-    var sr = String(it.Strict_Publish_Readiness || "").trim().toUpperCase();
-    if (["inactive", "disabled", "hidden", "no", "false", "0", "archived"].indexOf(st) !== -1) return false;
-    if (gt.indexOf("BLOCKED") !== -1 || sr.indexOf("BLOCKED") !== -1) return false;
-    var wt = parseFloat(String(it.Weight_Grams || it.weight || 0).replace(/[^0-9.]/g, "")) || 0;
-    var img = String(it.mainImage || it.Main_Image_URL || it.img || "").trim();
-    var pr = parseFloat(String(it.price || 0).replace(/[^0-9.]/g, "")) || 0;
-    if (pr <= 0 || wt <= 0 || !img) return false;
-      return Boolean(it.sku || it.nameFull);
+      return Boolean(it.sku) && it.isActive === true && !it.isInternalMaterial;
     });
   }
 
@@ -98,7 +95,7 @@
       if (window.VMCatalog && typeof window.VMCatalog.parseCatalogRows === "function") {
         var parsed = window.VMCatalog.parseCatalogRows(rows);
         var combined = [].concat(parsed.products || [], parsed.services || []);
-        if (combined.length > 0) return mapObjectList(combined);
+        return mapObjectList(combined);
       }
       if (rows.length >= 2) {
         var headers = rows[0].map(function (h) { return String(h || "").trim(); });
@@ -122,6 +119,7 @@
     var cat = isEn ? (item.categoryEn || "") : (item.categoryHi || item.categoryEn || "");
     var desc = isEn ? (item.descEn || "") : (item.descHi || item.descEn || "");
     if (desc === "" && !isEn) desc = item.descHi || "";
+    var detail = desc;
     var label = service ? (isEn ? "Service" : "सेवा") : (isEn ? "Instrument" : "वाद्य यंत्र");
     var url = "product.html?sku=" + encodeURIComponent(item.sku || "");
     var unitVal = isEn ? (item.unitEn || item.unitHi) : (item.unitHi || item.unitEn);
@@ -155,7 +153,7 @@
     if (pBody) {
       pBody.innerHTML = prods.length
         ? prods.map(function (it) { return rowHtml(it, false); }).join("")
-        : '<tr><td colspan="5" style="text-align:center;padding:18px;">' + esc(isEn ? "Explore our handcrafted Harmoniums, Dholaks, Tabla, Bansuri, Jheeka & Manjeera. Call +91 97550 88022 for availability." : "हमारे हस्तनिर्मित हारमोनियम, ढोलक, तबला, बांसुरी, झीका व मंजीरा की उपलब्धता के लिए +91 97550 88022 पर कॉल करें।") + "</td></tr>";
+        : '<tr><td colspan="5" style="text-align:center;padding:18px;">' + esc(isEn ? "No instruments found in sheet." : "शीट में कोई वाद्य यंत्र नहीं मिला।") + "</td></tr>";
     }
     if (sBody) {
       sBody.innerHTML = servs.length
@@ -168,7 +166,7 @@
   }
 
   function getCacheKey() {
-    return (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v22";
+    return (typeof VM_CONFIG !== "undefined" && VM_CONFIG.catalogCacheKey) || "vm_dynamic_products_v23";
   }
 
   function saveCache(items) {
@@ -190,7 +188,7 @@
 
   function loadFromCsvUrls(urls, idx) {
     if (!Array.isArray(urls) || idx >= urls.length) {
-      return Promise.resolve([]);
+      return Promise.resolve(null);
     }
     var u = String(urls[idx] || "").trim();
     if (!u) return loadFromCsvUrls(urls, idx + 1);
@@ -200,8 +198,7 @@
         return r.text();
       })
       .then(function (txt) {
-        var parsed = parseCsvViaCentral(txt);
-        if (parsed.length > 0) return parsed;
+        if (String(txt || "").trim()) return parseCsvViaCentral(txt);
         return loadFromCsvUrls(urls, idx + 1);
       })
       .catch(function () {
@@ -239,13 +236,13 @@
         return;
       }
       loadFromCsvUrls(csvUrls, 0).then(function (csvItems) {
-        if (csvItems.length > 0) {
+        if (Array.isArray(csvItems)) {
           saveCache(csvItems);
           render(csvItems, lang() === "en" ? "Synced from published sheet CSV." : "प्रकाशित शीट CSV से सिंक किया गया।");
           return;
         }
         if (cached.length === 0) {
-          render([], lang() === "en" ? "Our handcrafted musical instrument catalog is currently being updated with complete verified specifications. For immediate inquiries on Harmoniums, Safri Harmoniums, Dholaks, Tabla, Bansuri, Jheeka & Manjeera, please call +91 97550 88022 or visit our Amanganj workshop." : "हमारे हस्तनिर्मित वाद्ययंत्रों का ऑनलाइन कैटलॉग वर्तमान में अपडेट किया जा रहा है। नए हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, बांसुरी, झीका व मंजीरा की तुरंत जानकारी के लिए +91 97550 88022 पर कॉल करें या अमानगंज कार्यशाला में पधारें।");
+          render([], lang() === "en" ? "Unable to load live sheet data right now." : "अभी लाइव शीट डाटा लोड नहीं हो सका।");
         }
       });
     });
