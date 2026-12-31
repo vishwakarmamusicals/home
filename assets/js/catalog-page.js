@@ -43,18 +43,31 @@
 
   function normalizeItem(obj, idx) {
     var sku = String(obj.sku || obj["SKU Code"] || obj["SKU_Code"] || obj.code || "").trim().toUpperCase();
-  var nameHi = String(obj.name_hi || obj["Item Name (HI)"] || obj["Item Name"] || sku).trim();
-  var nameEn = String(obj.nameEn || obj.nameEnglish || obj.item_name_en || obj.name_en || obj["Item Name (EN)"] || obj.name || sku).trim();
-    var catHi = String(obj.categoryHi || obj.category_hi || obj.Category || obj.category || "").trim();
-    var catEn = String(obj.categoryEn || obj.category_en || obj.Category || obj.category || "").trim();
-    var descHi = String(obj.descriptionHi || obj.shortDescHi || obj.description_hi   || obj.Product_Subtitle || obj.description || "").trim();
-    var descEn = String(obj.descriptionEn || obj.shortDescEn || obj.description_en   || obj.Product_Subtitle || obj.description || "").trim();
+    var rawName = String(obj.nameFull || obj["Item Name"] || obj.name || sku).trim();
+    var splitName = window.VMCatalog && typeof window.VMCatalog.splitBilingualName === "function"
+      ? window.VMCatalog.splitBilingualName(rawName) : null;
+    var nameHi = String(obj.name_hi || obj["Item Name (HI)"] || obj.nameHi || (splitName && splitName.hindi) || (/[\u0900-\u097F]/.test(rawName) ? rawName : "")).trim();
+    var nameEn = String(obj.nameEn || obj.nameEnglish || obj.item_name_en || obj.name_en || obj["Item Name (EN)"] || (splitName && splitName.english) || (/^[^\u0900-\u097F]*$/.test(rawName) ? rawName : "")).trim();
+    if (/[\u0900-\u097F]/.test(nameEn)) nameEn = "";
+    if (!nameEn && window.VMCatalog && typeof window.VMCatalog.getSingleLanguageName === "function") {
+      nameEn = window.VMCatalog.getSingleLanguageName({ nameFull: rawName, nameHi: nameHi, nameEn: "" }, "en", sku);
+    }
+    if (!nameEn || /[\u0900-\u097F]/.test(nameEn)) nameEn = sku;
+    if (!nameHi) nameHi = nameEn || sku;
+    var catRaw = String(obj.Category || obj.category || "").trim();
+    var catHi = String(obj.categoryHi || obj.category_hi || (/[\u0900-\u097F]/.test(catRaw) ? catRaw : "")).trim();
+    var catEn = String(obj.categoryEn || obj.category_en || (/^[^\u0900-\u097F]*$/.test(catRaw) ? catRaw : "")).trim();
+    if (/[\u0900-\u097F]/.test(catEn)) catEn = "";
+    var descRaw = String(obj.Product_Subtitle || obj.description || "").trim();
+    var descHi = String(obj.descriptionHi || obj.shortDescHi || obj.description_hi || (/[\u0900-\u097F]/.test(descRaw) ? descRaw : "")).trim();
+    var descEn = String(obj.descriptionEn || obj.shortDescEn || obj.description_en || (/^[^\u0900-\u097F]*$/.test(descRaw) ? descRaw : "")).trim();
+    if (/[\u0900-\u097F]/.test(descEn)) descEn = "";
     var price = parsePrice(obj.price != null ? obj.price : (obj["Final Customer Price (₹)"] || obj.MRP_Price || 0));
     var itemType = String(obj.type || obj.Item_Type || "").trim().toLowerCase();
     var isService = Boolean(obj.isService) || /service|repair|tuning|मरम्मत|सेवा/.test(itemType + " " + catHi + " " + catEn) || sku.indexOf("VM-S") === 0 || sku.indexOf("VM-R") === 0;
     var imgRaw = String(obj.mainImage || obj.img || obj.Main_Image_URL || obj.thumbnail || obj.image || "").trim();
     var unitHi = String(obj.unitHi || obj.unit_hi || obj.Unit || obj.unit || "").trim();
-    var unitEn = String(obj.unitEn || obj.unit_en || obj.Unit || obj.unit || "").trim();
+    var unitEn = String(obj.unitEn || obj.unit_en || ((obj.Unit || obj.unit) && !/[\u0900-\u097F]/.test(String(obj.Unit || obj.unit)) ? (obj.Unit || obj.unit) : "")).trim();
     var rawStatus = obj.status != null ? obj.status : (obj["Product_Status"] || obj["Product Status"] || obj["Website_Status"] || obj["Website Status"] || obj["Item_Status"] || obj["Item Status"] || obj["Active_Status"] || obj["Active Status"] || obj["Status"] || obj["Is_Active"] || obj["Active"] || "");
     var isActive = obj.isActive === true || (window.VMCatalog && typeof window.VMCatalog.isItemActive === "function"
       ? window.VMCatalog.isItemActive(rawStatus)
@@ -69,7 +82,7 @@
       isService: isService,
       nameHi: nameHi,
     nameEn: nameEn,
-      nameFull: obj.nameFull  || nameEn || sku,
+      nameFull: rawName || nameHi || nameEn || sku,
       categoryHi: catHi,
       categoryEn: catEn,
       descHi: descHi,
@@ -115,14 +128,13 @@
 
   function rowHtml(item, service) {
     var isEn = lang() === "en";
-    var name = isEn ? (item.nameEn || item.sku) : (item.nameHi || item.nameEn || item.sku);
+    var name = isEn ? (item.nameEn || item.sku) : (item.nameHi || item.sku);
     var cat = isEn ? (item.categoryEn || "") : (item.categoryHi || item.categoryEn || "");
-    var desc = isEn ? (item.descEn || "") : (item.descHi || item.descEn || "");
-    if (desc === "" && !isEn) desc = item.descHi || "";
+    var desc = isEn ? (item.descEn || "") : (item.descHi || "");
     var detail = desc;
     var label = service ? (isEn ? "Service" : "सेवा") : (isEn ? "Instrument" : "वाद्य यंत्र");
     var url = "product.html?sku=" + encodeURIComponent(item.sku || "");
-    var unitVal = isEn ? (item.unitEn || item.unitHi) : (item.unitHi || item.unitEn);
+    var unitVal = isEn ? item.unitEn : (item.unitHi || item.unitEn);
     var unitText = (!service && unitVal) ? (" / " + esc(unitVal)) : "";
     var thumbSrc = pickThumb(item);
     var thumbHtml = thumbSrc
@@ -138,7 +150,7 @@
   }
 
   var currentItems = null;
-  var currentSourceNote = "";
+  var currentSourceNote = null;
 
   function render(items, sourceNote) {
     currentItems = Array.isArray(items) ? items : [];
@@ -160,8 +172,8 @@
         ? servs.map(function (it) { return rowHtml(it, true); }).join("")
         : '<tr><td colspan="5" style="text-align:center;padding:18px;">' + esc(isEn ? "No workshop services found in sheet." : "शीट में कोई कार्यशाला सेवा नहीं मिली।") + "</td></tr>";
     }
-    if (note && sourceNote) {
-      note.textContent = sourceNote;
+    if (note && currentSourceNote) {
+      note.textContent = currentSourceNote[isEn ? "en" : "hi"] || "";
     }
   }
 
@@ -213,7 +225,7 @@
 
     var cached = readCache();
     if (cached.length > 0) {
-      render(cached, lang() === "en" ? "Showing cached catalog; syncing live sheet..." : "कैश कैटलॉग दिख रहा है; लाइव शीट सिंक हो रही है...");
+      render(cached, { hi: "कैश कैटलॉग दिख रहा है; लाइव शीट सिंक हो रही है...", en: "Showing cached catalog; syncing the live sheet..." });
     }
 
     var apiPromise = apiUrl
@@ -232,17 +244,17 @@
     apiPromise.then(function (apiItems) {
       if (apiItems.length > 0) {
         saveCache(apiItems);
-        render(apiItems, lang() === "en" ? "Synced from live sheet API." : "लाइव शीट API से सिंक किया गया।");
+        render(apiItems, { hi: "लाइव शीट API से सिंक किया गया।", en: "Synced from the live sheet API." });
         return;
       }
       loadFromCsvUrls(csvUrls, 0).then(function (csvItems) {
         if (Array.isArray(csvItems)) {
           saveCache(csvItems);
-          render(csvItems, lang() === "en" ? "Synced from published sheet CSV." : "प्रकाशित शीट CSV से सिंक किया गया।");
+          render(csvItems, { hi: "प्रकाशित शीट CSV से सिंक किया गया।", en: "Synced from the published sheet CSV." });
           return;
         }
         if (cached.length === 0) {
-          render([], lang() === "en" ? "Unable to load live sheet data right now." : "अभी लाइव शीट डाटा लोड नहीं हो सका।");
+          render([], { hi: "अभी लाइव शीट डाटा लोड नहीं हो सका।", en: "Live sheet data could not be loaded right now." });
         }
       });
     });
@@ -258,4 +270,3 @@
     initCatalogPage();
   }
 })();
-

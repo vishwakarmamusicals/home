@@ -135,8 +135,9 @@ function vmGetSingleLanguageName(rawName, language, fallback) {
     if (vmNameMatchesLanguage(translated, activeLanguage)) return translated;
   }
 
-  if (activeLanguage === "en") return "";  var safeFallback = vmCleanNamePart(fallback);
+  var safeFallback = vmCleanNamePart(fallback);
   if (vmNameMatchesLanguage(safeFallback, activeLanguage)) return safeFallback;
+  if (activeLanguage === "en") return "";
   return "वाद्य यंत्र";
 }
 
@@ -462,7 +463,6 @@ window.VMCatalog = {
     return null;
   }
 };
-
 
 
 

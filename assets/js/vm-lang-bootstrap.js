@@ -6,14 +6,7 @@
   try {
     var saved = String(window.localStorage.getItem(key) || "").toLowerCase();
     if (supported.indexOf(saved) !== -1) lang = saved;
-    else {
-      var choices = Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages : [navigator.language || ""];
-      for (var i = 0; i < choices.length; i++) {
-        var code = String(choices[i] || "").toLowerCase().split("-")[0];
-        if (supported.indexOf(code) !== -1) { lang = code; break; }
-      }
-    }
+    else lang = "hi";
   } catch (ignore) {}
   var root = document.documentElement;
   root.setAttribute("lang", lang);
@@ -24,6 +17,9 @@
     if (root.getAttribute("data-vm-lang-pending") === "1") {
       root.setAttribute("data-vm-lang-pending", "0");
       root.setAttribute("data-vm-lang-fallback", "1");
+      root.setAttribute("lang", "hi");
+      root.setAttribute("data-vm-lang", "hi");
+      window.VM_INITIAL_LANG = "hi";
     }
   }, 4000);
 })();

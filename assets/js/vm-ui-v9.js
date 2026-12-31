@@ -340,15 +340,6 @@
       var saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved && SUPPORTED_LANGS.indexOf(saved.toLowerCase()) !== -1) return saved.toLowerCase();
     } catch (e) {}
-    var list = (Array.isArray(navigator.languages) && navigator.languages.length)
-      ? navigator.languages.slice()
-      : (navigator.language ? [navigator.language] : []);
-    for (var i = 0; i < list.length; i++) {
-      var code = String(list[i] || "").toLowerCase().split("-")[0];
-      if (code === "en") return "en";
-      if (code === "hi") return "hi";
-      if (SUPPORTED_LANGS.indexOf(code) !== -1) return code;
-    }
     return "hi";
   }
 
@@ -364,66 +355,139 @@
 
   var VM_TRANSLATIONS_EN = {
     "विश्वकर्मा म्यूज़िकल्स": "Vishwakarma Musicals",
-    "होम": "Home", "वाद्य यंत्र": "Instruments", "वर्कशॉप व मरम्मत": "Workshop & Repair",
-    "डाउनलोड": "Downloads", "हमारे बारे में": "About Us", "संपर्क व दुकान": "Contact",
-    "संपर्क व पता": "Contact", "कार्ट": "Cart", "कैटलॉग": "Catalog",
-    "चेकआउट": "Checkout", "गोपनीयता नीति": "Privacy Policy", "नियम व शर्तें": "Terms & Conditions",
-    "अस्वीकरण": "Disclaimer", "मुख्य नेविगेशन": "Main navigation", "मुख्य नेविगेशन मेन्यू": "Main navigation menu",
-    "मेन्यू खोलें": "Open menu", "मेन्यू बंद करें": "Close menu", "भाषा चुनें": "Choose language",
-    "सभी वाद्य": "All instruments", "हारमोनियम": "Harmonium", "सफ़री हारमोनियम": "Safri Harmonium",
-    "सफ़री": "Safri", "ढोलक": "Dholak", "तबला": "Tabla", "बांसुरी": "Bansuri",
-    "झीका": "Jheeka", "झांझ": "Jhanjh", "मंजीरा": "Manjira", "पारंपरिक लकड़ी का डमरू": "Traditional Wooden Damru",
-    "लोक वाद्य": "Folk Instruments", "सहायक सामग्री": "Accessories", "धोंकनी": "Bellows",
-    "मुख्य शिल्पकार": "Master Craftsman", "संस्थापक व मुख्य शिल्पकार": "Founder & Master Craftsman",
-    "स्था. 1990": "Est. 1990", "स्थापित 1990": "Established 1990", "स्थापना 1990": "Est. 1990",
+    "होम": "Home",
+    "वाद्य यंत्र": "Instruments",
+    "वर्कशॉप व मरम्मत": "Workshop & Repair",
+    "डाउनलोड": "Downloads",
+    "हमारे बारे में": "About Us",
+    "संपर्क व दुकान": "Contact",
+    "संपर्क व पता": "Contact",
+    "कार्ट": "Cart",
+    "कैटलॉग": "Catalog",
+    "चेकआउट": "Checkout",
+    "गोपनीयता नीति": "Privacy Policy",
+    "नियम व शर्तें": "Terms & Conditions",
+    "अस्वीकरण": "Disclaimer",
+    "मुख्य नेविगेशन": "Main navigation",
+    "मुख्य नेविगेशन मेन्यू": "Main navigation menu",
+    "मेन्यू खोलें": "Open menu",
+    "मेन्यू बंद करें": "Close menu",
+    "भाषा चुनें": "Choose Language",
+    "सभी वाद्य": "All instruments",
+    "हारमोनियम": "Harmonium",
+    "सफ़री हारमोनियम": "Safri Harmonium",
+    "सफ़री": "Safri",
+    "ढोलक": "Dholak",
+    "तबला": "Tabla",
+    "बांसुरी": "Bansuri",
+    "झीका": "Jheeka",
+    "झांझ": "Jhanjh",
+    "मंजीरा": "Manjeera",
+    "पारंपरिक लकड़ी का डमरू": "Traditional Wooden Damru",
+    "लोक वाद्य": "Folk Instruments",
+    "सहायक सामग्री": "Accessories",
+    "धोंकनी": "Bellows",
+    "मुख्य शिल्पकार": "Master Craftsman",
+    "संस्थापक व मुख्य शिल्पकार": "Founder & Master Craftsman",
+    "स्था. 1990": "Est. 1990",
+    "स्थापित 1990": "Established 1990",
+    "स्थापना 1990": "Est. 1990",
     "मुख्य शिल्पकार तुलसीदास विश्वकर्मा": "Master Craftsman Tulsidas Vishwakarma",
     "कार्यशाला सेवा": "Workshop service",
-    "अमानगंज कार्यशाला में उपलब्ध": "Available at the Amanganj workshop", "संपर्क करें": "Contact us",
-    "कार्ट देखें →": "View cart →", "कार्ट में जोड़ें": "Add to cart", "कार्ट देखें": "View cart",
-    "वाद्य संग्रह देखें →": "View instruments →", "वाद्य संग्रह देखें": "View instruments",
-    "सेवा विवरण देखें": "View service details", "सेवा विवरण देखें →": "View service details →",
-    "विवरण": "Details", "कोड (SKU)": "Code (SKU)", "अनुमानित मूल्य": "Estimated price",
-    "मूल्य": "Price", "श्रेणी व शिल्प विवरण": "Category & craft details", "सेवा कोड": "Service code",
-    "कार्य विवरण": "Work details", "परामर्श": "Consultation", "कॉल करें": "Call",
-    "कृपया पहले": "Please first", "कोई वाद्य नहीं मिला।": "No instruments were found.",
-    "ऑर्डर या मरम्मत कार्य की स्थिति": "Order or repair status", "स्थिति देखें": "Check status",
-    "स्थिति जाँची जा रही है...": "Checking status...", "मरम्मत कार्य की स्थिति": "Repair status",
-    "ऑर्डर / बिल की स्थिति": "Order / invoice status", "जॉब ID": "Job ID", "रिकॉर्ड ID": "Record ID",
-    "स्थिति": "Status", "वाद्य": "Instrument", "संभावित तिथि": "Estimated date", "भुगतान": "Payment",
-    "डिलीवरी": "Delivery", "कूरियर ट्रैकिंग": "Courier tracking", "ऑर्डर / इनवॉइस / जॉब ID *": "Order / invoice / job ID *",
-    "मोबाइल नंबर के अंतिम 4 अंक *": "Last 4 digits of mobile number *", "ऑर्डर / मरम्मत स्टेटस जाँचें": "Check order / repair status",
-    "आपका कार्ट अभी खाली है।": "Your cart is empty.", "कार्ट खाली है।": "The cart is empty.",
-    "मात्रा घटाएं": "Decrease quantity", "मात्रा बढ़ाएं": "Increase quantity", "हटाएं": "Remove",
-    "कुल वाद्य": "Total items", "कुल वाद्य मूल्य": "Total item value", "+ और वाद्य जोड़ें": "+ Add more instruments",
-    "चेकआउट पर आगे बढ़ें →": "Continue to checkout →", "चुने गए वाद्य यंत्र": "Selected instruments",
+    "अमानगंज कार्यशाला में उपलब्ध": "Available at the Amanganj workshop",
+    "संपर्क करें": "Contact us",
+    "कार्ट देखें →": "View cart →",
+    "कार्ट में जोड़ें": "Add to cart",
+    "कार्ट देखें": "View cart",
+    "वाद्य संग्रह देखें →": "View instruments →",
+    "वाद्य संग्रह देखें": "View instruments",
+    "सेवा विवरण देखें": "View service details",
+    "सेवा विवरण देखें →": "View service details →",
+    "विवरण": "Details",
+    "कोड (SKU)": "Code (SKU)",
+    "अनुमानित मूल्य": "Estimated price",
+    "मूल्य": "Price",
+    "श्रेणी व शिल्प विवरण": "Category & craft details",
+    "सेवा कोड": "Service code",
+    "कार्य विवरण": "Work details",
+    "परामर्श": "Consultation",
+    "कॉल करें": "Call",
+    "कृपया पहले": "Please first",
+    "कोई वाद्य नहीं मिला।": "No instruments were found.",
+    "ऑर्डर या मरम्मत कार्य की स्थिति": "Order or repair status",
+    "स्थिति देखें": "Check status",
+    "स्थिति जाँची जा रही है...": "Checking status...",
+    "मरम्मत कार्य की स्थिति": "Repair status",
+    "ऑर्डर / बिल की स्थिति": "Order / invoice status",
+    "जॉब ID": "Job ID",
+    "रिकॉर्ड ID": "Record ID",
+    "स्थिति": "Status",
+    "वाद्य": "Instrument",
+    "संभावित तिथि": "Estimated date",
+    "भुगतान": "Payment",
+    "डिलीवरी": "Delivery",
+    "कूरियर ट्रैकिंग": "Courier tracking",
+    "ऑर्डर / इनवॉइस / जॉब ID *": "Order / invoice / job ID *",
+    "मोबाइल नंबर के अंतिम 4 अंक *": "Last 4 digits of mobile number *",
+    "ऑर्डर / मरम्मत स्टेटस जाँचें": "Check order / repair status",
+    "आपका कार्ट अभी खाली है।": "Your cart is empty.",
+    "कार्ट खाली है।": "The cart is empty.",
+    "मात्रा घटाएं": "Decrease quantity",
+    "मात्रा बढ़ाएं": "Increase quantity",
+    "हटाएं": "Remove",
+    "कुल वाद्य": "Total items",
+    "कुल वाद्य मूल्य": "Total item value",
+    "+ और वाद्य जोड़ें": "+ Add more instruments",
+    "चेकआउट पर आगे बढ़ें →": "Continue to checkout →",
+    "चुने गए वाद्य यंत्र": "Selected instruments",
     "ऑर्डर पुष्टि व शिपिंग गणना के लिए आगे बढ़ने से पहले आइटम और मात्रा जांचें।": "Review items and quantities before continuing to order confirmation and shipping calculation.",
-    "ऑर्डर चेकआउट": "Order checkout", "ग्राहक व डिलीवरी विवरण": "Customer and delivery details",
-    "पूरा नाम": "Full name", "मोबाइल नंबर (10 अंक)": "Mobile number (10 digits)", "डिलीवरी पिनकोड (6 अंक)": "Delivery PIN code (6 digits)",
+    "ऑर्डर चेकआउट": "Order checkout",
+    "ग्राहक व डिलीवरी विवरण": "Customer and delivery details",
+    "पूरा नाम": "Full name",
+    "मोबाइल नंबर (10 अंक)": "Mobile number (10 digits)",
+    "डिलीवरी पिनकोड (6 अंक)": "Delivery PIN code (6 digits)",
     "पूरा डिलीवरी पता (मकान/गली/शहर/राज्य)": "Complete delivery address (house/street/city/state)",
-    "अपना नाम दर्ज करें": "Enter your name", "10 अंकों का मोबाइल नंबर": "10-digit mobile number", "जैसे 488441": "For example, 488441",
+    "अपना नाम दर्ज करें": "Enter your name",
+    "10 अंकों का मोबाइल नंबर": "10-digit mobile number",
+    "जैसे 488441": "For example, 488441",
     "मकान नं., मोहल्ला/मार्ग, शहर, जिला, राज्य": "House no., locality/road, city, district, state",
-    "ऑर्डर विवरण सबमिट करें →": "Submit order details →", "← कार्ट बदलें": "← Edit cart",
-    "कार्ट व शिपिंग सारांश": "Cart and shipping summary", "कुल वाद्य मूल्य:": "Total item value:",
-    "अनुमानित पार्सल शिपिंग:": "Estimated parcel shipping:", "अनुमानित कुल राशि:": "Estimated total:",
+    "ऑर्डर विवरण सबमिट करें →": "Submit order details →",
+    "← कार्ट बदलें": "← Edit cart",
+    "कार्ट व शिपिंग सारांश": "Cart and shipping summary",
+    "कुल वाद्य मूल्य:": "Total item value:",
+    "अनुमानित पार्सल शिपिंग:": "Estimated parcel shipping:",
+    "अनुमानित कुल राशि:": "Estimated total:",
     "पिनकोड के अनुसार शिपिंग अनुमान देखें और वाद्य यंत्र ऑर्डर का विवरण सबमिट करें।": "View the shipping estimate by PIN code and submit your instrument order details.",
     "सेव किया गया पता / विवरण ऑटो-फ़िल करें": "Autofill saved address / details",
     "कृपया केवल अंग्रेज़ी अक्षरों (A, B, C, D...) और अंकों में लिखें।": "Please use English letters (A, B, C, D...) and numbers only.",
     "अभी वाद्य सूची उपलब्ध नहीं हो सकी": "The instrument list is currently unavailable",
-    "वाद्य सूची लोड हो रही है...": "Loading instrument list...", "वाद्य विवरण लोड हो रहा है...": "Loading instrument details...",
-    "वाद्य की जानकारी तैयार की जा रही है।": "Getting the instrument details ready.",
+    "वाद्य सूची लोड हो रही है...": "Loading the instrument list...",
+    "वाद्य विवरण लोड हो रहा है...": "Loading instrument details...",
+    "वाद्य की जानकारी तैयार की जा रही है।": "Preparing instrument details.",
     "वाद्य विवरण और उपलब्ध जानकारी तैयार की जा रही है।": "Preparing instrument details and availability information.",
-    "वाद्य संग्रह पर जाएं": "Go to instrument collection", "वाद्य विवरण नहीं मिल सका": "Instrument details could not be found",
-    "ऑर्डर विवरण दर्ज हो गया है।": "Order details have been recorded.", "ऑर्डर भेजने में समस्या आई।": "There was a problem submitting the order.",
+    "वाद्य संग्रह पर जाएं": "Go to instrument collection",
+    "वाद्य विवरण नहीं मिल सका": "Instrument details could not be found",
+    "ऑर्डर विवरण दर्ज हो गया है।": "Order details have been recorded.",
+    "ऑर्डर भेजने में समस्या आई।": "There was a problem submitting the order.",
     "दिए गए विवरण से कोई रिकॉर्ड नहीं मिला।": "No record was found for the details provided.",
     "ऑनलाइन स्थिति देखने में समस्या आ रही है।": "There is a problem checking status online.",
     "❖ सुरक्षित ऑनलाइन स्टेटस जाँच ❖": "❖ Secure online status lookup ❖",
-    "❖ गूगल मैप्स लोकेशन ❖": "❖ Google Maps location ❖", "दुकान का सटीक स्थान": "Exact shop location",
-    "हरदौल मंदिर के पास": "Near Hardaul Temple", "मकान नं. 109": "House No. 109",
+    "❖ गूगल मैप्स लोकेशन ❖": "❖ Google Maps location ❖",
+    "दुकान का सटीक स्थान": "Exact shop location",
+    "हरदौल मंदिर के पास": "Near Hardaul Temple",
+    "मकान नं. 109": "House No. 109",
     "शाला मोहल्ला, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत": "Shala Mohalla, Amanganj, District Panna, Madhya Pradesh - 488441, India",
-    "फ़ोन": "Phone", "ईमेल": "Email", "आधिकारिक ईमेल": "Official email", "सीधा कॉल": "Direct call",
-    "पता": "Address", "कार्यशाला पता": "Workshop address", "कार्यशाला व दुकान पता": "Workshop and shop address",
-    "सीधा संपर्क व पता": "Direct contact and address", "संपर्क व दुकान का पता": "Contact and shop address",
-    "दुकान व कार्यशाला का पता": "Shop and workshop address", "समय व पंजीकरण": "Hours and registration",
+    "फ़ोन": "Phone",
+    "ईमेल": "Email",
+    "आधिकारिक ईमेल": "Official email",
+    "सीधा कॉल": "Direct call",
+    "पता": "Address",
+    "कार्यशाला पता": "Workshop address",
+    "कार्यशाला व दुकान पता": "Workshop and shop address",
+    "सीधा संपर्क व पता": "Direct contact and address",
+    "संपर्क व दुकान का पता": "Contact and shop address",
+    "दुकान व कार्यशाला का पता": "Shop and workshop address",
+    "समय व पंजीकरण": "Hours and registration",
     "प्रतिदिन सुबह 9:00 बजे से रात 9:00 बजे तक": "Daily, 9:00 AM to 9:00 PM",
     "सोशल मीडिया व व्हाट्सएप लिंक": "Social media and WhatsApp links",
     "हर ऑनलाइन ऑर्डर भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद ही प्रसंस्करण व डिस्पैच के लिए आगे बढ़ता है।": "Each online order proceeds to processing and dispatch only after payment verification (PAYMENT_REVIEW → VERIFIED).",
@@ -432,28 +496,28 @@
     "वर्ष 1990 में स्थापित विश्वकर्मा म्यूज़िकल्स, ": "Vishwakarma Musicals, established in 1990, ",
     "में स्थित एक पारंपरिक वाद्य निर्माण, ट्यूनिंग और मरम्मत केंद्र है।": "is a traditional instrument-making, tuning, and repair center.",
     "निर्माण, धोंकनी व पुड़ों का संतुलन तथा मरम्मत कार्य संभालते हैं।": "They personally handle instrument making, Bellows fitting, drumhead balancing, and repairs.",
-    "संस्थापक व मुख्य शिल्पकार तुलसी दास विश्वकर्मा स्वयं हारमोनियम, ढोलक, तबला, बांसुरी, झीका, पारंपरिक लकड़ी का डमरू और अन्य पारंपरिक वाद्यों का": "Founder and Master Craftsman Tulsi Das Vishwakarma personally makes harmoniums, dholaks, tablas, Bansuri, Jheeka, Traditional Wooden Damru, and other traditional instruments.",
+    "संस्थापक व मुख्य शिल्पकार तुलसी दास विश्वकर्मा स्वयं हारमोनियम, ढोलक, तबला, बांसुरी, झीका, पारंपरिक लकड़ी का डमरू और अन्य पारंपरिक वाद्यों का": "Founder and Master Craftsman Tulsidas Vishwakarma personally makes harmoniums, dholaks, tablas, Bansuri, Jheeka, Traditional Wooden Damru, and other traditional instruments.",
     "सीजन्ड लकड़ी व शुद्ध सामग्री": "Seasoned wood and pure materials",
-    "लकड़ी और सामग्री का सत्यापित विवरण हर वाद्य के व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "For verified wood and material details, see each instrument’s individual product page.",
+    "लकड़ी और सामग्री का सत्यापित विवरण हर वाद्य के व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for verified wood and material details.",
     "स्वर व धोंकनी की परख": "Testing of tone and breath control",
     "हर वाद्य की हवा के प्रवाह, धोंकनी की कसावट और स्वर मिलान को कार्यशाला में परखने के बाद ही सौंपा जाता है।": "Each instrument is delivered only after testing the airflow, reed tension, and tone matching in the workshop.",
     "सीधा मार्गदर्शन व सहायता": "Direct guidance and support",
     "सही वाद्य चुनने या मरम्मत की जानकारी के लिए सीधे +91 97550 88022 या info@vishwakarmamusicals.in पर जुड़ें।": "For information on choosing the right instrument or repairs, contact us directly at +91 97550 88022 or info@vishwakarmamusicals.in.",
     "📞 विशेषज्ञ को कॉल करें": "📞 Call expert",
     "विश्वकर्मा म्यूज़िकल्स लोगो": "Vishwakarma Musicals Logo",
-    "तुलसी दास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार": "Tulsi Das Vishwakarma — Founder and Master Craftsman",
-    "तुलसी दास विश्वकर्मा": "Tulsi Das Vishwakarma",
+    "तुलसी दास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार": "Tulsidas Vishwakarma — Founder and Master Craftsman",
+    "तुलसी दास विश्वकर्मा": "Tulsidas Vishwakarma",
     "आपका कार्ट | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Your Cart | Vishwakarma Musicals Amanganj",
     "• दर: ₹": " • Rate: ₹",
     "❖ स्था. 1990 • आपका शॉपिंग कार्ट ❖": "❖ Est. 1990 • Your Shopping Cart ❖",
     "❖ स्था. 1990 • आधिकारिक मूल्य एवं सेवा सूची ❖": "❖ Est. 1990 • Official Price and Service List ❖",
     "आधिकारिक वाद्य यंत्र एवं कार्यशाला सेवा कैटलॉग | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Official Musical Instruments and Workshop Service Catalog | Vishwakarma Musicals Amanganj",
     "विश्वकर्मा म्यूज़िकल्स — संपूर्ण कैटलॉग": "Vishwakarma Musicals — Complete Catalog",
-    "हस्तनिर्मित हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "Live list of repair services for handmade harmoniums, sheesham dholaks, tablas, Jheeka, manjiras, flutes, and the Amanganj Workshop.",
+    "हस्तनिर्मित हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "Live list of repair services for handmade harmoniums, sheesham dholaks, tablas, Jheeka, Manjeeras, flutes, and the Amanganj Workshop.",
     "🖨️ कैटलॉग प्रिंट / PDF सेव करें": "🖨️ Print / Save PDF",
     "📞 +91 97550 88022 पर कॉल करें": "📞 Call +91 97550 88022",
     "हस्तनिर्मित शास्त्रीय व लोक वाद्य यंत्र निर्माण, ट्यूनिंग एवं मरम्मत कार्यशाला (स्था. 1990)": "Workshop for the Making, Tuning, and Repair of Handmade Classical and Folk Instruments (Est. 1990)",
-    "मुख्य शिल्पकार: श्री तुलसी दास विश्वकर्मा | GSTIN:": "Master Craftsman: Mr. Tulsi Das Vishwakarma | GSTIN:",
+    "मुख्य शिल्पकार: श्री तुलसी दास विश्वकर्मा | GSTIN:": "Master Craftsman: Mr. Tulsidas Vishwakarma | GSTIN:",
     "वेबसाइट:": "Website:",
     "मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत": "House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India",
     "⏳ आधिकारिक कैटलॉग तैयार किया जा रहा है...": "⏳ Preparing the official catalog...",
@@ -464,10 +528,10 @@
     "मरम्मत / ट्यूनिंग सेवा का नाम": "Name of Repair / Tuning Service",
     "सेवा शुल्क (GST सहित)": "Service Fee (including GST)",
     "महत्वपूर्ण व्यावसायिक एवं कार्यशाला नियम": "Important Business and Workshop Rules",
-    "⏳ कार्यशाला सेवाओं की सूची तैयार की जा रही है...": "⏳ Preparing the workshop services list...",
+    "⏳ कार्यशाला सेवाओं की सूची तैयार की जा रही है...": "⏳ Preparing the workshop service list...",
     "सीधा संपर्क:": "Direct contact:",
-    "किसी भी वाद्य यंत्र की उपलब्धता, कस्टम निर्माण या मरम्मत परामर्श के लिए सीधे": "Directly for availability of any instrument, custom fabrication or repair consultation",
-    "पर वॉयस कॉल करें।": "Make a voice call to .",
+    "किसी भी वाद्य यंत्र की उपलब्धता, कस्टम निर्माण या मरम्मत परामर्श के लिए सीधे": "For instrument availability, custom orders, or repair advice, call",
+    "पर वॉयस कॉल करें।": ".",
     "कूरियर शिपिंग नीति:": "Courier Shipping Policy:",
     "Delhivery One कूरियर द्वारा देशव्यापी डिलीवरी": "Nationwide delivery by Delhivery One courier",
     "केवल नए वाद्य यंत्रों की खरीद": "the purchase of new musical instruments only",
@@ -495,20 +559,20 @@
     "अपना ऑर्डर / इनवॉइस / जॉब ID और पंजीकृत मोबाइल नंबर के अंतिम 4 अंक दर्ज करें।": "Enter your order / invoice / job ID and the last 4 digits of your registered mobile number.",
     "📞 सहायता: +91 97550 88022": "📞 Support: +91 97550 88022",
     "🗺️ Google Maps में रास्ता खोलें": "🗺️ Open in Google Maps",
-	    "जैसे: WR-2026-001 या ORD-2026-...": "For example: WR-2026-001 or ORD-2026-...",
-	    "जैसे: 8022": "For example: 8022",
-	    "विश्वकर्मा म्यूज़िकल्स अमानगंज Google Maps लोकेशन": "Vishwakarma Musicals Amanganj Google Maps Location",
-	    "अस्वीकरण | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Disclaimer | Vishwakarma Musicals, Amanganj",
-	    "❖ नीति व विधिक मानक ❖": "❖ Policy and Legal Standards ❖",
-	    "❖ आधिकारिक मानक: 1990 से स्थापित परंपरा (अद्यतन: 2026)": "❖ Official Standard: Tradition established since 1990 (Updated: 2026)",
-	    "पोर्टल पर उल्लिखित संदर्भ जैसे \"1990 से स्थापित\" और \"5.0★ Google रेटिंग\" हमारी कार्यशाला के वास्तविक ऐतिहासिक अनुभव और Google Business Profile पर संतुष्ट ग्राहकों द्वारा दी गई सार्वजनिक समीक्षाओं पर आधारित हैं।": "References on this portal, such as \"Established 1990\" and \"5.0★ Google Rating\", are based on our workshop's actual history and public reviews shared by satisfied customers on Google Business Profile.",
-	    "विश्वकर्मा म्यूज़िकल्स (अमानगंज, जिला पन्ना) — प्राकृतिक काष्ठ, चर्म, वाद्य ट्यूनिंग व वेबसाइट सूचनाओं संबंधी स्पष्टीकरण।": "Vishwakarma Musicals (Amanganj, Panna District) — Clarifications regarding natural wood, leather, instrument tuning and website information.",
+    "जैसे: WR-2026-001 या ORD-2026-...": "For example: WR-2026-001 or ORD-2026-...",
+    "जैसे: 8022": "For example: 8022",
+    "विश्वकर्मा म्यूज़िकल्स अमानगंज Google Maps लोकेशन": "Vishwakarma Musicals Amanganj Google Maps Location",
+    "अस्वीकरण | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Disclaimer | Vishwakarma Musicals, Amanganj",
+    "❖ नीति व विधिक मानक ❖": "❖ Policy and Legal Standards ❖",
+    "❖ आधिकारिक मानक: 1990 से स्थापित परंपरा (अद्यतन: 2026)": "❖ Official Standard: Tradition established since 1990 (Updated: 2026)",
+    "पोर्टल पर उल्लिखित संदर्भ जैसे \"1990 से स्थापित\" और \"5.0★ Google रेटिंग\" हमारी कार्यशाला के वास्तविक ऐतिहासिक अनुभव और Google Business Profile पर संतुष्ट ग्राहकों द्वारा दी गई सार्वजनिक समीक्षाओं पर आधारित हैं।": "References on this portal, such as \"Established 1990\" and \"5.0★ Google Rating\", are based on our workshop's actual history and public reviews shared by satisfied customers on Google Business Profile.",
+    "विश्वकर्मा म्यूज़िकल्स (अमानगंज, जिला पन्ना) — प्राकृतिक काष्ठ, चर्म, वाद्य ट्यूनिंग व वेबसाइट सूचनाओं संबंधी स्पष्टीकरण।": "Vishwakarma Musicals (Amanganj, Panna District) — Clarifications regarding natural wood, leather, instrument tuning and website information.",
     "विधिक स्पष्टीकरण एवं तकनीकी प्रकटीकरण": "Legal Clarifications and Technical Disclosures",
     "१. सामान्य सूचनात्मक उद्देश्य": "1. General Informational Purposes",
     "कार्यशाला सेवाओं के परिचय व ऑर्डर बुकिंग मार्गदर्शन हेतु प्रस्तुत किए गए हैं।": "Introductions to workshop services and guidance for order booking are provided.",
     "इस आधिकारिक वेब पोर्टल पर प्रकाशित समस्त पाठ्य सामग्री, छायाचित्र, ऑडियो-विजुअल संदर्भ और सेवा विवरण विश्वकर्मा म्यूज़िकल्स के पारंपरिक शिल्प, वाद्य संग्रह तथा": "All textual content, photographs, audio-visual references and service details published on this official web portal are the property of Vishwakarma Musicals and are protected by copyright.",
     "२. प्राकृतिक सामग्री एवं हस्तशिल्प की स्वाभाविक भिन्नता": "2. Natural Variation in Materials and Handcrafted Work",
-    "सभी वाद्यों की लकड़ी और सामग्री का सत्यापित विवरण संबंधित उत्पाद पृष्ठ पर देखें।": "See each instrument’s product page for verified wood and material details.",
+    "सभी वाद्यों की लकड़ी और सामग्री का सत्यापित विवरण संबंधित उत्पाद पृष्ठ पर देखें।": "See the relevant product page for verified wood and material details for each instrument.",
     "पशु चर्म, प्राकृतिक बांस और पीतल/कांसा जैसी धातुओं से शुद्ध हस्तशिल्प द्वारा निर्मित किए जाते हैं:": "Made by pure handcrafting from animal hide, natural bamboo, and metals like brass/bronze:",
     "काष्ठ के प्राकृतिक रेशे (Wood Grain):": "Natural Wood Grain:",
     "हर वाद्य की लकड़ी और सामग्री का सत्यापित विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for verified wood and material details.",
@@ -538,7 +602,7 @@
     "द्वारा दी गई सार्वजनिक समीक्षाओं पर आधारित हैं।": "Based on public reviews provided by .",
     "शिकायत निवारण अधिकारी": "Grievance Redressal Officer",
     "इस अस्वीकरण, वाद्य सामग्री अथवा किसी विधिक स्पष्टीकरण के संबंध में किसी भी जिज्ञासा के समाधान हेतु आप सीधे संपर्क कर सकते हैं:": "You can contact directly to resolve any query regarding this disclaimer, the instrumental material or any legal clarification:",
-    "श्री तुलसी दास विश्वकर्मा": "Mr. Tulsi Das Vishwakarma",
+    "श्री तुलसी दास विश्वकर्मा": "Mr. Tulsidas Vishwakarma",
     "आधिकारिक विधिक ईमेल": "Official Legal Email",
     "फ़ोन संपर्क": "Phone contact",
     "कार्यशाला व पत्राचार पता": "Workshop and Correspondence Address",
@@ -551,7 +615,7 @@
     "A4 प्रिंट व PDF रेडी": "A4 Print and PDF Ready",
     "विश्वकर्मा म्यूज़िकल्स का आधिकारिक वाद्य कैटलॉग, हारमोनियम धोंकनी व ढोलक रख-रखाव निर्देशिका और डिजिटल विज़िटिंग कार्ड सीधे देखें व PDF में सहेजें।": "View the official instrument catalog of Vishwakarma Musicals, the maintenance guide for harmonium Bellows and dholak, and the digital visiting card directly and save them as PDFs.",
     "आधिकारिक वाद्य एवं सेवा कैटलॉग": "Official Instrument and Service Catalog",
-    "स्केल चेंजर हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "Live list of repair services for Scale Changer Harmonium, Sheesham Dholak, Tabla, Jheeka, Manjira, Flute and Amanganj Workshop.",
+    "स्केल चेंजर हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "Live list of repair services for Scale Changer Harmonium, Sheesham Dholak, Tabla, Jheeka, Manjeera, Flute and Amanganj Workshop.",
     "📜 कैटलॉग खोलें व PDF सेव करें →": "📜 Open the catalog and save as PDF →",
     "रख-रखाव निर्देशिका": "Maintenance Manual",
     "वाद्य यंत्र सुरक्षा एवं मौसम देखभाल गाइड": "Instrument Safety and Weather Care Guide",
@@ -569,7 +633,7 @@
     "ढोलक व तबला पुड़े:": "Dholak and Tabla Drumheads:",
     "बजाने के बाद स्टॉपर बंद रखें और धोंकनी को पूरी तरह अंदर दबाकर लॉक करें। वाद्य को कभी भी सीलन वाली दीवार या सीधी तेज़ धूप में न रखें।": "After playing, keep the stopper closed and lock the Bellows by pushing them fully inward. Never place the instrument against a damp wall or in direct, strong sunlight.",
     "वर्षा ऋतु में अत्यधिक नमी से बचाने के लिए वाद्य को सूखे कपड़े या कवर में रखें। तान कसने के बाद लंबे समय तक बिना बजाए अत्यधिक तनाव में न छोड़ें।": "Keep the instrument wrapped in a dry cloth or cover to protect it from excessive moisture during the rainy season. After tuning the strings, do not leave the instrument under excessive tension for a long time without playing it.",
-    "झीका, मंजीरा व बांसुरी:": "Jheeka, Manjira and Flute:",
+    "झीका, मंजीरा व बांसुरी:": "Jheeka, Manjeera and Flute:",
     "कूरियर व मरम्मत नियम:": "Courier and Repair Policy:",
     "उपयोग के बाद सूखे सूती कपड़े से पोंछकर रखें ताकि पीतल/कांसा की चमक और बांसुरी की प्राकृतिक नमी संतुलित बनी रहे।": "After use, wipe with a dry cotton cloth to maintain the shine of the brass/bronze and the natural moisture balance of the flute.",
     "Delhivery One कूरियर शिपिंग केवल नए वाद्य यंत्रों के ऑर्डर पर उपलब्ध है।": "Delhivery One courier shipping is only available for orders of new musical instruments.",
@@ -577,9 +641,8 @@
     "ऑर्डर एवं भुगतान नियम:": "Order and Payment Terms:",
     "नए वाद्य यंत्र की कार्यशाला तैयारी या डिस्पैच से पहले UPI अथवा HDFC Bank Transfer द्वारा अग्रिम/पूर्ण भुगतान अनिवार्य है।": "Advance/full payment via UPI or HDFC Bank Transfer is mandatory before the workshop preparation or dispatch of the new instrument.",
     "🖨️ इस गाइड को प्रिंट / PDF सेव करें": "🖨️ Print / Save this guide as a PDF",
-    "विशेषज्ञता:": "specialization:",
-    "हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं कार्यशाला जाँच।": "Harmonium, Sheesham Dholak, Tabla, Jheeka, Manjira, Flute and Complete Instrument Repair and 440Hz Tuning.",
-    "मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत": "House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India",
+    "विशेषज्ञता:": "Specialization:",
+    "हारमोनियम, शीशम ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं कार्यशाला जाँच।": "Harmonium, Sheesham Dholak, Tabla, Jheeka, Manjeera, Flute and Complete Instrument Repair and 440Hz Tuning.",
     "🖨️ कार्ड प्रिंट / PDF": "🖨️ Print Card / PDF",
     "प्रतिदिन सुबह 9:00 से रात 9:00 बजे तक": "Every day from 9:00 a.m. to 9:00 p.m.",
     "⬇️ कार्ड डाउनलोड करें": "⬇️ Download Card",
@@ -591,16 +654,15 @@
     "देशव्यापी सुरक्षित शिपिंग": "Nationwide secure shipping",
     "वर्ष 1990 से अमानगंज में वाद्य निर्माण, रीड व स्वर मिलान, धोंकनी फिटिंग, पुड़े बांधने और मरम्मत का कार्य स्वयं तन्मयता और अनुभव के साथ कर रहे हैं, ताकि हर कलाकार को": "Since 1990, Tulsidas Vishwakarma has personally crafted and repaired instruments in Amanganj, fitting Bellows, balancing reeds and tone, and lacing drumheads so every artist",
     "शुद्ध, टिकाऊ और संतुलित ध्वनि मिले।": "Get pure, durable and balanced sound.",
-    "हमारी विरासत जानें →": "Learn about our heritage →",
-    "प्रमुख वाद्य यंत्र संग्रह": "Major Musical Instrument Collection",
+    "हमारी विरासत जानें →": "Discover our heritage →",
+    "प्रमुख वाद्य यंत्र संग्रह": "Featured Instrument Collection",
     "वाद्य-विशिष्ट सामग्री विवरण के लिए संबंधित उत्पाद पृष्ठ देखें।": "For instrument-specific material details, see the relevant product page.",
-  "वाद्य-विशिष्ट सामग्री विवरण": "Instrument-Specific Material Details",
-    "लाइव वाद्य सूची लोड हो रही है...": "Loading live playlist...",
-    "वाद्य विवरण और उपलब्ध जानकारी तैयार की जा रही है।": "Preparing instrument details and availability information.",
-    "सभी वाद्य यंत्र देखें →": "View All Musical Instruments →",
+    "वाद्य-विशिष्ट सामग्री विवरण": "Instrument-Specific Material Details",
+    "लाइव वाद्य सूची लोड हो रही है...": "Loading the live instrument list...",
+    "सभी वाद्य यंत्र देखें →": "View all instruments →",
     "वाद्य चयन और रखरखाव मार्गदर्शन": "Instrument selection and maintenance guidance",
     "भजन-कीर्तन, मंच, रियाज़ या सफ़र—अपनी ज़रूरत के अनुसार सही वाद्य चुनें और उसकी उम्र बढ़ाएं।": "Whether it's for devotional singing, performances, practice, or travel—choose the right instrument for your needs and extend its lifespan.",
-    "धोंकनी की हवा के संतुलन, रीड रिस्पॉन्स और पोर्टेबल या कॉन्सर्ट ज़रूरत के आधार पर सही मॉडल चुनें।": "Choose the right model based on the air balance of the mouthpiece, reed response, and whether you need a portable or concert model.",
+    "धोंकनी की हवा के संतुलन, रीड रिस्पॉन्स और पोर्टेबल या कॉन्सर्ट ज़रूरत के आधार पर सही मॉडल चुनें।": "Choose the right model based on bellows airflow, reed response, and whether you need a portable or concert model.",
     "ढोलक, तबला व पुड़ों की देखभाल": "Care of Dholak, Tabla and Pakhawaj",
     "नमी व तेज धूप से बचाकर, सही तनाव और मसाले के संतुलन से पुड़ों की मधुर गूंज बनाए रखें।": "Protect drumheads from moisture and direct sunlight; maintain their resonant tone with proper tension and masala balance.",
     "बांसुरी, झीका व पारंपरिक लकड़ी का डमरू": "Bansuri, Jheeka, and Traditional Wooden Damru",
@@ -618,10 +680,10 @@
     "वाद्य खरीद, पार्सल शिपिंग या कार्यशाला में मरम्मत के समय की जानकारी के लिए सीधे संपर्क करें।": "Contact us directly for information on instrument purchases, parcel shipping, or workshop repair times.",
     "विश्वकर्मा म्यूज़िकल्स - ग्राहक भरोसा, गुणवत्ता व कार्यशाला प्रमाण": "Vishwakarma Musicals - Customer Trust, Quality and Workshop Certificate",
     "संचालन समय": "Business hours",
-    "प्रोप्राइटर: तुलसी दास विश्वकर्मा | मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | सीधा कॉल:": "Proprietor: Tulsi Das Vishwakarma | 35+ years of experience | House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India | Direct Call:",
-    "1990 से हस्तनिर्मित परंपरा": "Handmade tradition since 1990",
+    "प्रोप्राइटर: तुलसी दास विश्वकर्मा | मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | सीधा कॉल:": "Proprietor: Tulsidas Vishwakarma | House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India | Direct Call:",
+    "1990 से हस्तनिर्मित परंपरा": "Handcrafted tradition since 1990",
     "प्रत्येक वाद्य की सामग्री का विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for its material specifications.",
-    "सत्यापित GSTIN व MSME पंजीकरण": "Verified GSTIN and MSME Registration",
+    "सत्यापित GSTIN व MSME पंजीकरण": "Verified GSTIN & MSME Registration",
     "GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; पारदर्शी Zoho बिलिंग व स्पष्ट कर विवरण।": "GSTIN: 23BSDPV5529B1ZV and Udyam MSME registered establishment; transparent Zoho billing and clear tax details.",
     "सुरक्षित HDFC बैंक / UPI सत्यापन": "Secure HDFC Bank / UPI Verification",
     "Delhivery One कूरियर": "Delhivery One Courier",
@@ -633,14 +695,13 @@
     "ढोलक व तबला पुड़ी फिटिंग": "Dholak and Tabla Drumhead Fitting",
     "पारंपरिक वाद्यों की देखभाल": "Care of traditional instruments",
     "विश्वकर्मा म्यूज़िकल्स अमानगंज लोकेशन मैप": "Vishwakarma Musicals Amanganj Location Map",
-    ").replace(/(?:पारंपरिक )?लकड़ी का डमरू/g,": ").replace(/(?:traditional )?wooden damaru/g,",
     "हमारे म्यूज़िकल इंस्ट्रूमेंट का कलेक्शन | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Our Collection of Musical Instruments | Vishwakarma Musicals Amanganj",
     "❖ स्था. 1990 • लाइव शीट कैटलॉग ❖": "❖ Est. 1990 • Live Sheet Catalog ❖",
     "सम्पूर्ण वाद्य यंत्र संग्रह": "Complete Musical Instrument Collection",
     "मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत से निर्मित व परखे गए वाद्य यंत्र।": "Musical instruments made and tested at House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India.",
-    "वाद्य खोजें": "Search for instruments",
+    "वाद्य खोजें": "Search instruments",
     "वाद्य का नाम या कोड (SKU) खोजें...": "Search for the instrument name or code (SKU)...",
-	    "गोपनीयता नीति | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Privacy Policy | Vishwakarma Musicals, Amanganj",
+    "गोपनीयता नीति | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Privacy Policy | Vishwakarma Musicals, Amanganj",
     "❖ डेटा सुरक्षा व ग्राहक विश्वास ❖": "❖ Data Security and Customer Trust ❖",
     "विश्वकर्मा म्यूज़िकल्स (अमानगंज, जिला पन्ना) — आपकी व्यक्तिगत जानकारी की सुरक्षा, पारदर्शी उपयोग और विधिक अधिकारों का स्पष्ट विवरण।": "Vishwakarma Musicals (Amanganj, District Panna) — Clear description of the protection of your personal information, transparent use and legal rights.",
     "❖ प्रभावी तिथि: 01 अप्रैल 2025 (अद्यतन: 2026)": "❖ Effective Date: April 1, 2025 (Updated: 2026)",
@@ -677,7 +738,7 @@
     "वाद्य विवरण | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Instrument Description | Vishwakarma Musicals Amanganj",
     "❖ स्था. 1990 • अमानगंज कार्यशाला ❖": "❖ Estd. 1990 • Amanganj Workshop ❖",
     "❖ आधिकारिक व्यापार एवं कार्यशाला नियम ❖": "❖ Official Business and Workshop Rules ❖",
-	    "नियम व शर्तें | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Terms & Conditions | Vishwakarma Musicals, Amanganj",
+    "नियम व शर्तें | विश्वकर्मा म्यूज़िकल्स अमानगंज": "Terms & Conditions | Vishwakarma Musicals, Amanganj",
     "GSTIN: 23BSDPV5529B1ZV • अमानगंज कार्यशाला": "GSTIN: 23BSDPV5529B1ZV • Amanganj Workshop",
     "विश्वकर्मा म्यूज़िकल्स (अमानगंज, जिला पन्ना) — वाद्य यंत्र खरीद, अग्रिम भुगतान, Delhivery कूरियर शिपिंग, कार्यशाला मरम्मत एवं सीमित कारीगरी वारंटी संबंधी नियम।": "Vishwakarma Musicals (Amanganj, District Panna) — Terms and Conditions for Instrument Purchase, Advance Payment, Delhivery Courier Shipping, Workshop Repairs, and Limited Workmanship Warranty.",
     "१. सामान्य स्वीकृति एवं व्यावसायिक परिचय": "1. General Acceptance and Business Introduction",
@@ -811,7 +872,7 @@
     "पीतल की झिल्लियाँ – गूंजदार खनक": "Brass cymbals – Resonant clink",
     "फाग व होली उत्सव विशेष": "Phag and Holi Festival Special",
     "झीका: फाइबर व स्टील झिल्ली (Fibre Frame Steel Jheeka)": "Jheeka: Fiber Frame Steel Jheeka",
-    "फाइबर फ्रेम व स्टील झिल्लियों से युक्त झीका। हल्का, मौसम से अप्रभावित और कहीं भी ले जाने में आसान।": "A hammock with a fiber frame and steel springs. Lightweight, weather-resistant, and easy to carry anywhere.",
+    "फाइबर फ्रेम व स्टील झिल्लियों से युक्त झीका। हल्का, मौसम से अप्रभावित और कहीं भी ले जाने में आसान।": "A Jheeka folk instrument with a fiber frame and steel jingles. Lightweight, weather-resistant, and easy to carry.",
     "मजबूत फाइबर फ्रेम": "Sturdy fiber frame",
     "स्टील की तीखी झिल्लियाँ": "Sharp steel blades",
     "हल्की व टिकाऊ बनावट": "Lightweight and durable construction",
@@ -828,14 +889,14 @@
     "खड़ताल: फाइबर व स्टील झिल्ली (Fibre Khartal)": "Khartal: Fiber and Steel Membrane (Fiber Khartal)",
     "टिकाऊ फाइबर संरचना": "Durable fiber structure",
     "भजन-कीर्तन व फाग विशेष": "Bhajan-Kirtan and Phag Special",
-    "शुद्ध ढलवां पीतल झांझ-मंजीरा (Brass Manjira Pair)": "Pure Cast Brass Manjira Pair",
+    "शुद्ध ढलवां पीतल झांझ-मंजीरा (Brass Manjira Pair)": "Pure Cast Brass Manjeera Pair",
     "भारी गेज, दीर्घकालीन सुरीली गूंज। अखंड कीर्तन, मंदिर आरती व भजन मंडलियों के लिए अनिवार्य ताल वाद्य।": "Heavy gauge, long-lasting melodious resonance. An essential percussion instrument for continuous kirtans, temple aartis, and bhajan groups.",
     "विभिन्न वज़न वर्गों में उपलब्ध": "Available in different weight categories",
     "100% शुद्ध ढलवां पीतल (Brass)": "100% Pure Cast Brass",
     "मजबूत सूती रस्सी की सुरक्षित पकड़": "Secure grip of strong cotton rope",
-    "शुद्ध ढलवां कांसा झांझ-मंजीरा (Bronze Manjira Pair)": "Pure Cast Bronze Manjira Pair",
+    "शुद्ध ढलवां कांसा झांझ-मंजीरा (Bronze Manjira Pair)": "Pure Cast Bronze Manjeera Pair",
     "शुद्ध ढलवां कांसा (Bell Metal)": "Pure Cast Bronze (Bell Metal)",
-    "शुद्ध ढलवां कांसा (Kansa) धातु से बने मंजीरे, जिनकी गूंज अत्यंत लंबी और मीठी होती है। आरती में विशेष पसंद।": "Manjiras made of pure cast bronze (Kansa) metal, whose resonance is extremely long and melodious. Especially preferred for Aarti.",
+    "शुद्ध ढलवां कांसा (Kansa) धातु से बने मंजीरे, जिनकी गूंज अत्यंत लंबी और मीठी होती है। आरती में विशेष पसंद।": "Manjeeras made of pure cast bronze (Kansa) metal, whose resonance is extremely long and melodious. Especially preferred for Aarti.",
     "दीर्घकालीन गूंज (Long Sustain)": "Long Sustain",
     "विभिन्न वज़न विकल्पों में उपलब्ध": "Available in various weight options",
     "शास्त्रीय घुंघरू पट्टी (Classical Ghungroo Belt)": "Classical Ghungroo Belt",
@@ -887,7 +948,7 @@
     "ढोलक नट-बोल्ट फिटिंग व पॉलिश (Dholak Nut-Bolt Hardware Fitting & Body Polish)": "Dholak Nut-Bolt Hardware Fitting & Body Polish",
     "डमरू पुड़ा बदलना व डोरी बंधाई (Damru Puda Replacement & Cord Knotting)": "Damru Drumhead Replacement and Cord Knotting",
     "झीका झांझ पिन व फ्रेम मरम्मत (Jheeka Brass/Steel Jingle Pin & Frame Repair)": "Jheeka Brass/Steel Jingle Pin & Frame Repair",
-    "मजीरा गद्दी डोरी बंधाई व सफाई (Manjira / Jhanjh Cotton Cord Fitting & Edge Cleaning)": "Manjira / Jhanjh Cotton Cord Fitting & Edge Cleaning",
+    "मजीरा गद्दी डोरी बंधाई व सफाई (Manjira / Jhanjh Cotton Cord Fitting & Edge Cleaning)": "Manjeera / Jhanjh Cotton Cord Fitting & Edge Cleaning",
     "तबला रिपेयरिंग, बद्धी खिंचाई व पुड़ी सेटिंग (Tabla Repair & Tuning)": "Tabla Repair, Strap Tensioning, and Drumhead Setting",
     "ऊंट चमड़े की बद्धी खिंचाई": "Stretching of camel leather straps",
     "तबला जोड़ी की संपूर्ण रिपेयरिंग, बद्धी खिंचाई, पुड़ी फिटिंग व मास्टर ट्यूनिंग की सक्रिय कार्यशाला सेवा।": "Comprehensive repair of tabla sets, tightening of straps, fitting of heads and professional tuning – all through our active workshop service.",
@@ -895,30 +956,17 @@
     "काली पक्की स्याही ट्यूनिंग": "Black permanent ink tuning",
     "भाषा:": "Language:",
     "हिंदी": "Hindi",
-    "वाद्य यंत्र": "Instruments",
-    "कैटलॉग": "Catalog",
     "लाइव कैटलॉग": "Catalog",
     "वर्ष 1990 में स्थापित विश्वकर्मा म्यूज़िकल्स, मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत में स्थित एक पारंपरिक वाद्य निर्माण, ट्यूनिंग और मरम्मत कार्यशाला है। मुख्य शिल्पकार तुलसीदास विश्वकर्मा स्वयं अपने हाथों से वाद्य तैयार करते हैं, उनका संतुलन बनाते हैं और मरम्मत करते हैं।": "Established in 1990, Vishwakarma Musicals is a traditional instrument-making, tuning, and repair workshop at House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India. Master craftsman Tulsidas Vishwakarma personally builds, balances, and repairs the instruments.",
     "लकड़ी और अन्य सामग्री के सत्यापित विवरण के लिए संबंधित वाद्य के व्यक्तिगत उत्पाद पृष्ठ पर दी गई जानकारी देखें।": "For verified details about wood and other materials, see the relevant instrument’s individual product page.",
-    "लकड़ी और सामग्री का सत्यापित विवरण हर वाद्य के व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for verified wood and material details.",
-    "सभी वाद्यों की लकड़ी और सामग्री का सत्यापित विवरण संबंधित उत्पाद पृष्ठ पर देखें।": "See the relevant product page for verified wood and material details for each instrument.",
-    "हर वाद्य की लकड़ी और सामग्री का सत्यापित विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s individual product page for verified wood and material details.",
-    "वाद्य विवरण और उपलब्ध जानकारी तैयार की जा रही है।": "Preparing instrument details and availability information.",
-    "वाद्य की जानकारी तैयार की जा रही है।": "Preparing instrument details.",
-    "⏳ आधिकारिक कैटलॉग तैयार किया जा रहा है...": "⏳ Preparing the official catalog...",
-    "⏳ वाद्य यंत्रों की सूची तैयार की जा रही है...": "⏳ Preparing the instrument list...",
-    "⏳ कार्यशाला सेवाओं की सूची तैयार की जा रही है...": "⏳ Preparing the workshop service list...",
     "दूर से आने वाले ग्राहक, मरम्मत या सुर मिलान के लिए अमानगंज कार्यशाला आने से पहले +91 97550 88022 पर कॉल करके समय व व्यवस्था की पुष्टि करें।": "Customers traveling from outside are welcome to call +91 97550 88022 before visiting the Amanganj workshop for repairs or tuning.",
-    "मरम्मत या सुर मिलान के लिए अमानगंज कार्यशाला आने से पहले +91 97550 88022 पर कॉल करें।": "For repairs or tuning, please call +91 97550 88022 before visiting the Amanganj workshop.",
     "कूरियर शिपिंग लेबल और डिलीवरी में सही पहचान के लिए नाम व पूरा पता अंग्रेज़ी अक्षरों (A–Z) और अंकों (0–9) में भरें।": "For accurate courier shipping labels and delivery, enter your name and full address using English letters (A–Z) and digits (0–9).",
     "UPI या बैंक ट्रांसफर का भुगतान प्राप्ति और पुष्टि के बाद ही ऑर्डर की तैयारी / डिस्पैच आगे बढ़ेगा। कृपया भुगतान स्थिति के अपडेट की प्रतीक्षा करें।": "Order preparation or dispatch proceeds only after UPI or bank-transfer payment is received and confirmed. Please wait for the payment-status update.",
-    "स्केल चेंजर हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "A live list of scale-changer harmoniums, dholaks, tabla, Jheeka, Manjira, bansuri, and repair services at the Amanganj workshop.",
-    "हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं कार्यशाला जाँच।": "Harmonium, dholak, tabla, Jheeka, Manjira, bansuri, instrument repairs, and 440 Hz tuning.",
+    "स्केल चेंजर हारमोनियम, सफ़री हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी तथा अमानगंज कार्यशाला की मरम्मत सेवाओं की लाइव सूची।": "A live list of scale-changer harmoniums, dholaks, tabla, Jheeka, Manjeera, bansuri, and repair services at the Amanganj workshop.",
+    "हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं कार्यशाला जाँच।": "Harmonium, dholak, tabla, Jheeka, Manjeera, bansuri, instrument repairs, and 440 Hz tuning.",
     "हारमोनियम, ढोलक, तबला, झीका, मंजीरा, बांसुरी व संपूर्ण वाद्य मरम्मत एवं 440Hz सुर मिलान।": "Harmonium, Dholak, Tabla, Jheeka, Manjeera, Flute, and Complete Instrument Repair & 440 Hz Tuning.",
-    "विशेषज्ञता:": "Specialization:",
     "कार्यशाला में मरम्मत सेवा के लिए आने से पहले +91 97550 88022 पर कॉल करें।": "Please call +91 97550 88022 before visiting the workshop for repair service.",
     "कार्यशाला व मरम्मत": "Workshop & Repairs",
-    "संपर्क व दुकान": "Contact",
     "डाउनलोड व ब्रोशर": "Downloads & Brochures",
     "📞 कॉल:": "📞 Call:",
     "अक्षर (A-Z / हिंदी) का प्रयोग करें — उदाहरण: राहुल शर्मा या Rahul Sharma": "Use Latin (A–Z) or Hindi letters — e.g., Rahul Sharma.",
@@ -930,81 +978,69 @@
     "अक्षरों (A, B, C...) में शहर/कस्बे का नाम लिखें — उदाहरण: Panna या Amanganj": "Enter your city or town using letters — e.g., Panna or Amanganj.",
     "उदाहरण: Amanganj": "e.g., Amanganj",
     "मकान/गली/स्थान के साथ पूरा पता लिखें — उदाहरण: Ward No. 5, Main Road, Near Temple, Pin 488441": "Enter your full address with house, street or landmark — e.g., Ward No. 5, Main Road, Near Temple, PIN 488441.",
-	    "उदाहरण: Main Market Road, Pin 488441": "e.g., Main Market Road, PIN 488441",
-	    "भाषा चुनें": "Choose Language",
-	    "मकान नं.": "House No.",
-	    "सभी प्रकार की मरम्मत व ट्यूनिंग सेवाएं": "All repair and tuning services",
-	    "सामान्य सूचनात्मक उद्देश्य": "General information only",
-	    "प्राकृतिक सामग्री एवं हस्तशिल्प की स्वाभाविक भिन्नता": "Natural variation in materials and handmade work",
-	    "मौसम का प्रभाव एवं सुर रख-रखाव संबंधी दायित्व": "Weather effects and your responsibility for care and tuning",
-	    "ध्वनि, स्वर एवं वादन अनुभव की निर्भरता": "Sound, tuning, and playing experience may vary",
-	    "ऐतिहासिक आंकड़े एवं बाहरी लिंक्स": "Historical information and external links",
-	    "विधिक स्पष्टीकरण एवं संपर्क सूत्र": "Legal notice and contact details",
-	    "तान कसने के बाद लंबे समय तक बिना बजाए अत्यधिक तनाव में न छोड़ें।": "After tightening the strings, do not leave them under excessive tension for long periods when the instrument is not being played.",
-	    "परिचय एवं हमारी प्रतिबद्धता": "Introduction and our commitment",
-	    "हम कौन-सी जानकारी एकत्र करते हैं": "Information we collect",
-	    "आपकी जानकारी का उपयोग": "How we use your information",
-	    "हम अपनी वेबसाइट पर आपके किसी भी बैंक खाते का पासवर्ड, डेबिट/क्रेडिट कार्ड नंबर या UPI पिन संग्रहीत नहीं करते हैं।": "We do not store your bank account password, debit or credit card number, or UPI PIN on our website.",
-	    "के माध्यम से किए जाते हैं।": "are made through these channels.",
-	    "आपके अधिकार एवं शिकायत निवारण संपर्क": "Your rights and grievance contact",
-	    "सामान्य स्वीकृति एवं व्यावसायिक परिचय": "General acceptance and business overview",
-	    "कार्यशाला मरम्मत एवं ट्यूनिंग सेवा शर्तें": "Terms for workshop repair and tuning services",
-	    "६ माह की सीमित कारीगरी वारंटी एवं न्यायक्षेत्र": "Six-month limited workmanship warranty and jurisdiction",
-	    "मकान नं. 109, हरदौल मंदिर के पास": "House No. 109, Near Hardaul Temple",
-	    "A hammock with a fiber frame and steel springs. Lightweight, weather-resistant, and easy to carry anywhere.": "A light, durable Jheeka with a fibre frame and steel jingles, suitable for carrying and playing in different settings.",
-	    "Sharp steel blades": "Bright, crisp steel jingles",
-	    "For verified wood and material details, refer to each instrument’s product page.": "For verified wood and material details, refer to each instrument’s product page.",
-	    "वर्ष 1990 में स्थापित": "Established in 1990",
-	    "पोर्टल पर उल्लिखित संदर्भ जैसे \"1990 से स्थापित\" और \"5.0★ Google रेटिंग\"": "References on this site, including its establishment in 1990",
-	    "Google Business Profile पर संतुष्ट ग्राहकों द्वारा दी गई सार्वजनिक समीक्षाओं पर आधारित हैं।": "reflect the reviews shared by satisfied customers on its Google Business Profile.",
-	    "अमानगंज में संगीत वाद्यों का निर्माण, बिक्री, सुर-मिलान और मरम्मत।": "Instrument making, sales, tuning, and repairs in Amanganj.",
-	    "हारमोनियम, ढोलक, तबला, बांसुरी, झीका, मंजीरा इत्यादि वाद्ययंत्रों के लिए कार्यशाला से संपर्क करें या ऑनलाइन ऑर्डर करें।": "Contact the workshop or order online for Harmonium, Dholak, Tabla, Flute, Jheeka, Manjeera, and other musical instruments.",
-	    "कार्ट में जोड़ा गया।": "added to your cart.",
-	    "अमानगंज": "Amanganj",
-	    "मरम्मत / ट्यूनिंग सेवा": "Repair / tuning service",
-	    "आधुनिक सुरीला वाद्य": "Modern melodic instrument",
-	    "अमानगंज कार्यशाला में कुशल कारीगरी से निर्मित प्रामाणिक वाद्य यंत्र।": "An authentic instrument crafted with skill at the Amanganj workshop.",
-	    "440Hz स्टैंडर्ड स्वर ट्यूनिंग": "Tuned to the 440 Hz standard.",
-	    "अमानगंज कार्यशाला में परखा गया": "Checked at the Amanganj workshop.",
-	    "सुरक्षित पैकेजिंग व डिलीवरी": "Securely packed for delivery.",
-	    "नाम और पते में अंग्रेज़ी अक्षरों (A–Z, जैसे A, B, C) और अंकों (0–9) का उपयोग करें।": "For names and addresses, use English letters (A–Z, such as A, B, C) and digits (0–9).",
-	    "केवल 10 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 10 digits (0–9).",
-	    "केवल 6 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 6 digits (0–9).",
-	    "केवल 4 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 4 digits (0–9).",
-	    "ID में अंग्रेज़ी अक्षरों (A–Z, जैसे A, B, C) और अंकों (0–9) का उपयोग करें।": "For the ID, use English letters (A–Z, such as A, B, C) and digits (0–9).",
-	    "तुलसीदास विश्वकर्मा": "Tulsidas Vishwakarma",
-	    "तुलसीदास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार": "Tulsidas Vishwakarma — Founder & Master Craftsman",
-	    "वर्ष 1990 से अमानगंज में वाद्य निर्माण, रीड व स्वर मिलान, धोंकनी फिटिंग, पुड़े बांधने और मरम्मत का कार्य स्वयं तन्मयता और अनुभव के साथ कर रहे हैं, ताकि हर कलाकार को शुद्ध, टिकाऊ और संतुलित ध्वनि मिले।": "Since 1990, he has personally made and repaired instruments in Amanganj, matched reeds and tuning, fitted Bellows, and fitted drumheads, with the aim of giving every artist clear, durable, balanced sound.",
-	    "हमारी विरासत जानें →": "Discover our heritage →",
-	    "प्रमुख वाद्य यंत्र संग्रह": "Featured Instrument Collection",
-	    "शीशम, सागौन, आम व चीड़ की सूखी लकड़ी और प्राकृतिक पुड़ों से तैयार वाद्य यंत्रों का लाइव संग्रह।": "A live collection of instruments made with seasoned sheesham, teak, mango, and pine wood and natural drumheads.",
-	    "लाइव वाद्य सूची लोड हो रही है...": "Loading the live instrument list...",
-	    "सभी वाद्य यंत्र देखें →": "View all instruments →",
-	    "डायरेक्शन देखें": "Get directions",
-	    "विश्वकर्मा म्यूज़िकल्स — गुणवत्ता व कार्यशाला प्रमाण": "Vishwakarma Musicals — Quality & Workshop Assurance",
-	    "प्रोप्राइटर: तुलसीदास विश्वकर्मा | मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | कॉल: +91 97550 88022 | ईमेल: info@vishwakarmamusicals.in": "Proprietor: Tulsidas Vishwakarma | House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India | Phone: +91 97550 88022 | Email: info@vishwakarmamusicals.in",
-	    "1990 से हस्तनिर्मित परंपरा": "Handcrafted tradition since 1990",
-	    "प्रत्येक वाद्य की सामग्री का सत्यापित विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s product page for verified material details.",
-	    "सत्यापित GSTIN व MSME पंजीकरण": "Verified GSTIN & MSME Registration",
-	    "GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; स्पष्ट कर विवरण व पारदर्शी बिलिंग व्यवस्था।": "GSTIN: 23BSDPV5529B1ZV. Udyam MSME-registered business with clear tax details and transparent billing.",
-	    "भुगतान सत्यापन, Delhivery One व वारंटी": "Payment Verification, Delhivery One & Warranty",
-	    "भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद Delhivery One से सुरक्षित डिस्पैच। वारंटी की लागू शर्तें ऑर्डर के समय लिखित रूप में बताई जाएँगी।": "Secure dispatch via Delhivery One follows payment verification (PAYMENT_REVIEW → VERIFIED). Applicable warranty terms will be provided in writing when you order.",
-	    "मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत में शिल्पित, कार्यशाला जाँच व परखे गए वाद्य यंत्र।": "Instruments crafted, workshop-checked, and tested at House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India.",
-	    "वाद्य खोजें": "Search instruments",
-	    "वाद्य नाम, धोंकनी, झीका, मंजीरा, डमरू या SKU कोड खोजें...": "Search by instrument name, Bellows, Jheeka, Manjeera, Damru, or SKU...",
-	    "क्रम चुनें": "Sort by",
-	    "क्रम: अनुशंसित": "Sort: Recommended",
-	    "मूल्य: कम से अधिक": "Price: Low to high",
-	    "मूल्य: अधिक से कम": "Price: High to low",
-	    "फ़िल्टर रीसेट": "Reset filters",
-	    "सीधी कार्यशाला सहायता: +91 97550 88022": "Direct workshop assistance: +91 97550 88022",
-	    "वाद्य सूची लोड हो रही है...": "Loading the instrument list...",
-	    "प्रोप्राइटर:": "Proprietor:",
-	    "शाला मोहल्ला": "Shala Mohalla",
-	    "जिला पन्ना": "District Panna",
-	    "म.प्र.": "Madhya Pradesh",
-	    "कॉल:": "Phone:",
-	    "ईमेल:": "Email:",
+    "उदाहरण: Main Market Road, Pin 488441": "e.g., Main Market Road, PIN 488441",
+    "मकान नं.": "House No.",
+    "सभी प्रकार की मरम्मत व ट्यूनिंग सेवाएं": "All repair and tuning services",
+    "सामान्य सूचनात्मक उद्देश्य": "General information only",
+    "प्राकृतिक सामग्री एवं हस्तशिल्प की स्वाभाविक भिन्नता": "Natural variation in materials and handmade work",
+    "मौसम का प्रभाव एवं सुर रख-रखाव संबंधी दायित्व": "Weather effects and your responsibility for care and tuning",
+    "ध्वनि, स्वर एवं वादन अनुभव की निर्भरता": "Sound, tuning, and playing experience may vary",
+    "ऐतिहासिक आंकड़े एवं बाहरी लिंक्स": "Historical information and external links",
+    "विधिक स्पष्टीकरण एवं संपर्क सूत्र": "Legal notice and contact details",
+    "तान कसने के बाद लंबे समय तक बिना बजाए अत्यधिक तनाव में न छोड़ें।": "After tightening the strings, do not leave them under excessive tension for long periods when the instrument is not being played.",
+    "परिचय एवं हमारी प्रतिबद्धता": "Introduction and our commitment",
+    "हम कौन-सी जानकारी एकत्र करते हैं": "Information we collect",
+    "आपकी जानकारी का उपयोग": "How we use your information",
+    "हम अपनी वेबसाइट पर आपके किसी भी बैंक खाते का पासवर्ड, डेबिट/क्रेडिट कार्ड नंबर या UPI पिन संग्रहीत नहीं करते हैं।": "We do not store your bank account password, debit or credit card number, or UPI PIN on our website.",
+    "के माध्यम से किए जाते हैं।": "are made through these channels.",
+    "आपके अधिकार एवं शिकायत निवारण संपर्क": "Your rights and grievance contact",
+    "सामान्य स्वीकृति एवं व्यावसायिक परिचय": "General acceptance and business overview",
+    "कार्यशाला मरम्मत एवं ट्यूनिंग सेवा शर्तें": "Terms for workshop repair and tuning services",
+    "६ माह की सीमित कारीगरी वारंटी एवं न्यायक्षेत्र": "Six-month limited workmanship warranty and jurisdiction",
+    "मकान नं. 109, हरदौल मंदिर के पास": "House No. 109, Near Hardaul Temple",
+    "वर्ष 1990 में स्थापित": "Established in 1990",
+    "पोर्टल पर उल्लिखित संदर्भ जैसे \"1990 से स्थापित\" और \"5.0★ Google रेटिंग\"": "References on this site, including its establishment in 1990",
+    "Google Business Profile पर संतुष्ट ग्राहकों द्वारा दी गई सार्वजनिक समीक्षाओं पर आधारित हैं।": "reflect the reviews shared by satisfied customers on its Google Business Profile.",
+    "अमानगंज में संगीत वाद्यों का निर्माण, बिक्री, सुर-मिलान और मरम्मत।": "Instrument making, sales, tuning, and repairs in Amanganj.",
+    "हारमोनियम, ढोलक, तबला, बांसुरी, झीका, मंजीरा इत्यादि वाद्ययंत्रों के लिए कार्यशाला से संपर्क करें या ऑनलाइन ऑर्डर करें।": "Contact the workshop or order online for Harmonium, Dholak, Tabla, Flute, Jheeka, Manjeera, and other musical instruments.",
+    "कार्ट में जोड़ा गया।": "added to your cart.",
+    "अमानगंज": "Amanganj",
+    "मरम्मत / ट्यूनिंग सेवा": "Repair / tuning service",
+    "आधुनिक सुरीला वाद्य": "Modern melodic instrument",
+    "अमानगंज कार्यशाला में कुशल कारीगरी से निर्मित प्रामाणिक वाद्य यंत्र।": "An authentic instrument crafted with skill at the Amanganj workshop.",
+    "440Hz स्टैंडर्ड स्वर ट्यूनिंग": "Tuned to the 440 Hz standard.",
+    "अमानगंज कार्यशाला में परखा गया": "Checked at the Amanganj workshop.",
+    "सुरक्षित पैकेजिंग व डिलीवरी": "Securely packed for delivery.",
+    "नाम और पते में अंग्रेज़ी अक्षरों (A–Z, जैसे A, B, C) और अंकों (0–9) का उपयोग करें।": "For names and addresses, use English letters (A–Z, such as A, B, C) and digits (0–9).",
+    "केवल 10 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 10 digits (0–9).",
+    "केवल 6 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 6 digits (0–9).",
+    "केवल 4 अंग्रेज़ी अंक (0–9) दर्ज करें।": "Enter exactly 4 digits (0–9).",
+    "ID में अंग्रेज़ी अक्षरों (A–Z, जैसे A, B, C) और अंकों (0–9) का उपयोग करें।": "For the ID, use English letters (A–Z, such as A, B, C) and digits (0–9).",
+    "तुलसीदास विश्वकर्मा": "Tulsidas Vishwakarma",
+    "तुलसीदास विश्वकर्मा — संस्थापक व मुख्य शिल्पकार": "Tulsidas Vishwakarma — Founder & Master Craftsman",
+    "वर्ष 1990 से अमानगंज में वाद्य निर्माण, रीड व स्वर मिलान, धोंकनी फिटिंग, पुड़े बांधने और मरम्मत का कार्य स्वयं तन्मयता और अनुभव के साथ कर रहे हैं, ताकि हर कलाकार को शुद्ध, टिकाऊ और संतुलित ध्वनि मिले।": "Since 1990, he has personally made and repaired instruments in Amanganj, matched reeds and tuning, fitted Bellows, and fitted drumheads, with the aim of giving every artist clear, durable, balanced sound.",
+    "शीशम, सागौन, आम व चीड़ की सूखी लकड़ी और प्राकृतिक पुड़ों से तैयार वाद्य यंत्रों का लाइव संग्रह।": "A live collection of instruments made with seasoned sheesham, teak, mango, and pine wood and natural drumheads.",
+    "डायरेक्शन देखें": "Get directions",
+    "विश्वकर्मा म्यूज़िकल्स — गुणवत्ता व कार्यशाला प्रमाण": "Vishwakarma Musicals — Quality & Workshop Assurance",
+    "प्रोप्राइटर: तुलसीदास विश्वकर्मा | मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत | कॉल: +91 97550 88022 | ईमेल: info@vishwakarmamusicals.in": "Proprietor: Tulsidas Vishwakarma | House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India | Phone: +91 97550 88022 | Email: info@vishwakarmamusicals.in",
+    "प्रत्येक वाद्य की सामग्री का सत्यापित विवरण उसके व्यक्तिगत उत्पाद पृष्ठ पर देखें।": "See each instrument’s product page for verified material details.",
+    "GSTIN: 23BSDPV5529B1ZV व Udyam MSME पंजीकृत प्रतिष्ठान; स्पष्ट कर विवरण व पारदर्शी बिलिंग व्यवस्था।": "GSTIN: 23BSDPV5529B1ZV. Udyam MSME-registered business with clear tax details and transparent billing.",
+    "भुगतान सत्यापन, Delhivery One व वारंटी": "Payment Verification, Delhivery One & Warranty",
+    "भुगतान सत्यापन (PAYMENT_REVIEW → VERIFIED) के बाद Delhivery One से सुरक्षित डिस्पैच। वारंटी की लागू शर्तें ऑर्डर के समय लिखित रूप में बताई जाएँगी।": "Secure dispatch via Delhivery One follows payment verification (PAYMENT_REVIEW → VERIFIED). Applicable warranty terms will be provided in writing when you order.",
+    "मकान नं. 109, ग्राउंड फ्लोर, शाला मोहल्ला, वार्ड नं. 10, हरदौल मंदिर के पास, मंगल भवन के सामने, अमानगंज, जिला पन्ना, मध्य प्रदेश - 488441, भारत में शिल्पित, कार्यशाला जाँच व परखे गए वाद्य यंत्र।": "Instruments crafted, workshop-checked, and tested at House No. 109, Ground Floor, Shala Mohalla, Ward No. 10, Near Hardaul Temple, Opposite Mangal Bhawan, Amanganj, District Panna, Madhya Pradesh - 488441, India.",
+    "वाद्य नाम, धोंकनी, झीका, मंजीरा, डमरू या SKU कोड खोजें...": "Search by instrument name, Bellows, Jheeka, Manjeera, Damru, or SKU...",
+    "क्रम चुनें": "Sort by",
+    "क्रम: अनुशंसित": "Sort: Recommended",
+    "मूल्य: कम से अधिक": "Price: Low to high",
+    "मूल्य: अधिक से कम": "Price: High to low",
+    "फ़िल्टर रीसेट": "Reset filters",
+    "सीधी कार्यशाला सहायता: +91 97550 88022": "Direct workshop assistance: +91 97550 88022",
+    "प्रोप्राइटर:": "Proprietor:",
+    "शाला मोहल्ला": "Shala Mohalla",
+    "जिला पन्ना": "District Panna",
+    "म.प्र.": "Madhya Pradesh",
+    "कॉल:": "Phone:",
+    "ईमेल:": "Email:",
     "🛒 कार्ट": "🛒 Cart",
     "🛒 कार्ट देखें": "🛒 View Cart",
     "🎵 वाद्य संग्रह देखें →": "🎵 View Instrument Collection →",
@@ -1053,36 +1089,59 @@
     "kg भार": "kg weight",
     "ऑर्डर दर्ज होने के बाद भुगतान": "After an order is placed, payment",
     "में रहता है। Zoho Invoice के माध्यम से UPI या HDFC Bank Transfer सत्यापन के बाद ही कार्यशाला तैयारी और Delhivery One डिस्पैच आगे बढ़ता है।": " remains under review. Workshop preparation and dispatch through Delhivery One proceed only after UPI or HDFC Bank Transfer is verified via Zoho Invoice.",
-    "पार्सल शिपिंग पिनकोड और उपलब्ध वज़न डेटा के आधार पर अनुमानित है। विशेष सहायता के लिए +91 97550 88022 पर कॉल करें।": "Parcel shipping is estimated from the PIN code and available weight data. For special assistance, call +91 97550 88022.",  "संपर्क व दुकान का पता →": "Contact & Shop Address →"
-,  "सही Instrument चुनने या मरम्मत की जानकारी के लिए सीधे +91 97550 88022 या info@vishwakarmamusicals.in पर जुड़ें।": "For guidance on choosing the right instrument or repairs, contact +91 97550 88022 or info@vishwakarmamusicals.in directly."
-,  "🔎 ऑर्डर / मरम्मत स्टेटस जाँचें": "🔎 Check Order / Repair Status"
-,  "अपनी ID अंग्रेज़ी अक्षरों (A–Z) और अंकों (0–9) में दर्ज करें।": "Enter your ID using English letters (A–Z) and digits (0–9)."
-,  "सत्यापन के लिए मोबाइल नंबर के अंतिम 4 अंक (0–9) दर्ज करें।": "Enter the last 4 digits (0–9) of your mobile number for verification."
-,  "🔎 स्थिति देखें": "🔎 Check Status"
-,  "🛠️ मरम्मत कार्य की स्थिति": "🛠️ Repair Job Status"
-,  "जॉब ID:": "Job ID:"
-,  "स्थिति:": "Status:"
-,  "वाद्य:": "Instrument:"
-,  "संभावित तिथि:": "Estimated Date:"
-,  "📦 ऑर्डर / बिल की स्थिति": "📦 Order / Invoice Status"
-,  "रिकॉर्ड ID:": "Record ID:"
-,  "भुगतान:": "Payment:"
-,  "डिलीवरी:": "Delivery:"
-,  "कूरियर ट्रैकिंग:": "Courier Tracking:"
-,  "⏳ स्थिति जाँची जा रही है...": "⏳ Checking status..."
-,  "अभी ऑनलाइन स्थिति देखने में समस्या आ रही है। कृपया +91 97550 88022 पर सीधे कॉल करें।": "Unable to check status online right now. Please call +91 97550 88022 directly."
+    "पार्सल शिपिंग पिनकोड और उपलब्ध वज़न डेटा के आधार पर अनुमानित है। विशेष सहायता के लिए +91 97550 88022 पर कॉल करें।": "Parcel shipping is estimated from the PIN code and available weight data. For special assistance, call +91 97550 88022.",
+    "संपर्क व दुकान का पता →": "Contact & Shop Address →",
+    "सही Instrument चुनने या मरम्मत की जानकारी के लिए सीधे +91 97550 88022 या info@vishwakarmamusicals.in पर जुड़ें।": "For guidance on choosing the right instrument or repairs, contact +91 97550 88022 or info@vishwakarmamusicals.in directly.",
+    "🔎 ऑर्डर / मरम्मत स्टेटस जाँचें": "🔎 Check Order / Repair Status",
+    "अपनी ID अंग्रेज़ी अक्षरों (A–Z) और अंकों (0–9) में दर्ज करें।": "Enter your ID using English letters (A–Z) and digits (0–9).",
+    "सत्यापन के लिए मोबाइल नंबर के अंतिम 4 अंक (0–9) दर्ज करें।": "Enter the last 4 digits (0–9) of your mobile number for verification.",
+    "🔎 स्थिति देखें": "🔎 Check Status",
+    "🛠️ मरम्मत कार्य की स्थिति": "🛠️ Repair Job Status",
+    "जॉब ID:": "Job ID:",
+    "स्थिति:": "Status:",
+    "वाद्य:": "Instrument:",
+    "संभावित तिथि:": "Estimated Date:",
+    "📦 ऑर्डर / बिल की स्थिति": "📦 Order / Invoice Status",
+    "रिकॉर्ड ID:": "Record ID:",
+    "भुगतान:": "Payment:",
+    "डिलीवरी:": "Delivery:",
+    "कूरियर ट्रैकिंग:": "Courier Tracking:",
+    "⏳ स्थिति जाँची जा रही है...": "⏳ Checking status...",
+    "अभी ऑनलाइन स्थिति देखने में समस्या आ रही है। कृपया +91 97550 88022 पर सीधे कॉल करें।": "Unable to check status online right now. Please call +91 97550 88022 directly.",
+    "ब्रेडक्रम्ब": "Breadcrumb",
+    "अमानगंज कार्यशाला": "Amanganj Workshop"
   };
   var vmTextOriginals = new WeakMap();
   var vmAttributeOriginals = new WeakMap();
   var vmPageTitleOriginal = document.title;
-  var vmLastAppliedTitle = document.title;
+  var vmNormalizedTranslations = Object.create(null);
   var vmTranslationKeys = Object.keys(VM_TRANSLATIONS_EN).sort(function (a, b) { return b.length - a.length; });
   var vmMissingTranslationNodes = typeof WeakSet !== "undefined" ? new WeakSet() : null;
   var vmMissingTranslationCount = 0;
 
-  function vmHasHindi(value) {
-    return /[\u0900-\u097F]/.test(String(value || ""));
+  function vmHasHindi(value) { return /[\u0900-\u097F]/.test(String(value || "")); }
+  function vmHasLatin(value) { return /[A-Za-z]/.test(String(value || "")); }
+  function vmNormalizeI18nKey(value) {
+    var normalized = String(value == null ? "" : value)
+      .replace(/&nbsp;|&#160;|&#xA0;/gi, " ")
+      .replace(/&amp;/gi, "&").replace(/&quot;|&#34;|&#x22;/gi, '\"')
+      .replace(/&#39;|&apos;|&#x27;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
+      .replace(/[\u00A0\u2007\u202F]/g, " ")
+      .replace(/[“”„‟]/g, '\"').replace(/[‘’‚‛]/g, "'")
+      .replace(/[‐‑‒–—―]/g, "-").replace(/…/g, "...")
+      .replace(/[：]/g, ":").replace(/[，]/g, ",").replace(/[。]/g, ".")
+    try { return normalized.normalize("NFC"); } catch (e) { return normalized; }
   }
+  function vmCanonicalKey(value) {
+    var normalized = vmNormalizeI18nKey(value);
+    return normalized.replace(/\s+/g, " ").trim();
+  }
+  Object.keys(VM_TRANSLATIONS_EN).forEach(function (key) {
+    var normalized = vmCanonicalKey(key);
+    if (!Object.prototype.hasOwnProperty.call(vmNormalizedTranslations, normalized)) vmNormalizedTranslations[normalized] = VM_TRANSLATIONS_EN[key];
+    else if (vmNormalizedTranslations[normalized] !== VM_TRANSLATIONS_EN[key]) vmNormalizedTranslations[normalized] = null;
+  });
+
   function vmFlagMissingTranslation(node) {
     var target = node && node.nodeType === 3 ? node.parentElement : node;
     if (target && target.nodeType === 1) {
@@ -1092,140 +1151,158 @@
     if (node && vmMissingTranslationNodes && vmMissingTranslationNodes.has(node)) return;
     if (node && vmMissingTranslationNodes) vmMissingTranslationNodes.add(node);
     vmMissingTranslationCount++;
-    if (typeof window.CustomEvent === "function") {
-      window.dispatchEvent(new CustomEvent("vm:translationmissing", { detail: { language: "en", count: vmMissingTranslationCount } }));
-    }
+    if (typeof window.CustomEvent === "function") window.dispatchEvent(new CustomEvent("vm:translationmissing", { detail: { language: "en", count: vmMissingTranslationCount } }));
   }
-  function vmTranslateKnown(value) {
-    var text = String(value || ""), trimmed = text.trim();
+  function vmClearMissingTranslation(node) {
+    var target = node && node.nodeType === 3 ? node.parentElement : node;
+    if (target && target.nodeType === 1 && target.getAttribute("data-vm-translation-missing") === "en") target.removeAttribute("data-vm-translation-missing");
+  }
+  function vmTranslateKnown(value, node) {
+    var text = String(value == null ? "" : value), trimmed = text.trim();
     if (!trimmed) return value;
-    var exact = VM_TRANSLATIONS_EN[trimmed];
-    if (exact) return text.replace(trimmed, String(exact));
+    var normalized = vmCanonicalKey(trimmed);
+    var exact = Object.prototype.hasOwnProperty.call(VM_TRANSLATIONS_EN, trimmed) ? VM_TRANSLATIONS_EN[trimmed] : vmNormalizedTranslations[normalized];
+    if (exact != null && exact !== undefined) { vmClearMissingTranslation(node); return text.replace(trimmed, String(exact)); }
     var translated = trimmed;
     for (var i = 0; i < vmTranslationKeys.length; i++) {
       var key = vmTranslationKeys[i];
       if (key.length < 3 || translated.indexOf(key) === -1) continue;
       translated = translated.split(key).join(String(VM_TRANSLATIONS_EN[key]));
     }
-    return translated === trimmed ? value : text.replace(trimmed, translated);
+    if (translated !== trimmed && !vmHasHindi(translated)) { vmClearMissingTranslation(node); return text.replace(trimmed, translated); }
+    if (vmHasHindi(translated)) vmFlagMissingTranslation(node);
+    return value;
   }
-  function translateValue(value, node) {
-    var known = vmTranslateKnown(value);
-    if (vmHasHindi(known)) {
-      vmFlagMissingTranslation(node);
-      return known;
+  function vmTranslateKnownToHindi(value, node) {
+    var text = String(value == null ? "" : value), normalized = vmCanonicalKey(text);
+    if (!normalized) return value;
+    for (var i = 0; i < vmTranslationKeys.length; i++) {
+      var key = vmTranslationKeys[i];
+      var english = String(VM_TRANSLATIONS_EN[key] || "");
+      if (vmCanonicalKey(english) === normalized && vmHasHindi(key)) { vmClearMissingTranslation(node); return key; }
     }
-    return known;
+    var translated = text;
+    for (var j = 0; j < vmTranslationKeys.length; j++) {
+      var source = String(VM_TRANSLATIONS_EN[vmTranslationKeys[j]] || "");
+      if (source.length < 3 || translated.indexOf(source) === -1 || !vmHasHindi(vmTranslationKeys[j])) continue;
+      translated = translated.split(source).join(vmTranslationKeys[j]);
+    }
+    if (translated !== text && !/[A-Za-z]/.test(translated)) return translated;
+    return value;
   }
-  function vmIsPublicSheetTarget(node) {
-    var el = node && node.nodeType === 1 ? node : (node && node.parentElement);
-    return !!(el && el.closest && el.closest(".pcard-dark-in-light, .product-detail-card, .catalog-table, .catalog-sheet"));
+  function vmSourceTextState(value, activeLang) {
+    var text = String(value == null ? "" : value);
+    var sourceLang = vmHasHindi(text) ? "hi" : activeLang;
+    return { source: text, sourceLang: sourceLang, lastApplied: text };
   }
-
+  function vmTranslateState(state, activeLang, node) {
+    if (state.sourceLang === activeLang) return state.source;
+    return activeLang === "en" ? vmTranslateKnown(state.source, node) : vmTranslateKnownToHindi(state.source, node);
+  }
+  function vmExcludedElement(el) {
+    return !!(el && el.closest && el.closest("script, style, noscript, template, code, pre, #vm-lang-switch-btn"));
+  }
+  function vmExplicitValue(el, lang) {
+    var hi = el.getAttribute("data-i18n-hi");
+    var en = el.getAttribute("data-i18n-en");
+    if (lang === "hi") return hi != null ? hi : null;
+    if (en != null && en !== "") return en;
+    if (hi != null && hi !== "") return vmTranslateKnown(hi, el);
+    return null;
+  }
+  function vmApplyExplicitI18n(root, lang) {
+    var selector = "[data-i18n-hi], [data-i18n-en]";
+    var nodes = [];
+    if (root.nodeType === 1 && root.matches && root.matches(selector)) nodes.push(root);
+    if (root.querySelectorAll) nodes = nodes.concat(Array.prototype.slice.call(root.querySelectorAll(selector)));
+    nodes.forEach(function (el) {
+      if (vmExcludedElement(el)) return;
+      var value = vmExplicitValue(el, lang);
+      if (value == null) return;
+      var targetAttr = el.getAttribute("data-i18n-attr");
+      if (targetAttr) {
+        if (el.getAttribute(targetAttr) !== value) el.setAttribute(targetAttr, value);
+      } else if (!el.children.length) {
+        if (el.textContent !== value) el.textContent = value;
+      } else {
+        el.setAttribute("data-vm-i18n-structure-warning", "Use a leaf element or data-i18n-attr for localized text.");
+      }
+    });
+  }
+  function vmIsExplicitDescendant(el) { return !!(el && el.closest && el.closest("[data-i18n-hi], [data-i18n-en]")); }
+  function vmAttributeList(el) {
+    var attrs = ["placeholder", "aria-label", "title", "alt", "data-label"];
+    if (el.tagName === "META" && /^(description|og:description|twitter:description)$/i.test(el.getAttribute("name") || el.getAttribute("property") || "")) attrs.push("content");
+    if (el.tagName === "INPUT" && /^(button|submit|reset)$/i.test(el.type || "")) attrs.push("value");
+    return attrs;
+  }
+  function vmApplyAttribute(el, attr, lang) {
+    if (!el.hasAttribute(attr)) return;
+    var all = vmAttributeOriginals.get(el);
+    if (!all) { all = Object.create(null); vmAttributeOriginals.set(el, all); }
+    if (!all[attr]) all[attr] = vmSourceTextState(el.getAttribute(attr), lang);
+    var value = vmTranslateState(all[attr], lang, el);
+    if (el.getAttribute(attr) !== value) el.setAttribute(attr, value);
+  }
   function applyUnifiedTranslations(activeLang, changedRoots) {
     var fullScan = !Array.isArray(changedRoots);
     var roots = fullScan ? [document.body] : changedRoots;
-    for (var r = 0; r < roots.length; r++) {
-      var root = roots[r];
-      if (!root) continue;
+    roots.forEach(function (root) {
+      if (!root) return;
       var walkRoot = root.nodeType === 9 ? root.body : root;
-      if (!walkRoot) continue;
-      if (walkRoot.nodeType === 3) walkRoot = walkRoot.parentElement;
-      if (!walkRoot) continue;
+      if (walkRoot && walkRoot.nodeType === 3) walkRoot = walkRoot.parentElement;
+      if (!walkRoot) return;
+      vmApplyExplicitI18n(walkRoot, activeLang);
       if (typeof NodeFilter !== "undefined") {
         var walker = document.createTreeWalker(walkRoot, NodeFilter.SHOW_TEXT, {
           acceptNode: function (node) {
-            return node.parentElement && node.parentElement.closest("script, style, noscript, template, #vm-lang-switch-btn")
-              ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+            var parent = node.parentElement;
+            if (!parent || vmExcludedElement(parent) || vmIsExplicitDescendant(parent)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
           }
         });
         var textNodes = [], current;
         while ((current = walker.nextNode())) textNodes.push(current);
         textNodes.forEach(function (node) {
-          if (!vmTextOriginals.has(node)) vmTextOriginals.set(node, node.nodeValue);
-          var original = vmTextOriginals.get(node);
-          if (activeLang === "en") {
-            var translated = translateValue(original, node);
-            node.nodeValue = translated;
-          } else {
-            node.nodeValue = original;
-          }
+          if (!vmTextOriginals.has(node)) vmTextOriginals.set(node, vmSourceTextState(node.nodeValue, activeLang));
+          var state = vmTextOriginals.get(node);
+          var translated = vmTranslateState(state, activeLang, node);
+          state.lastApplied = translated;
+          if (node.nodeValue !== translated) node.nodeValue = translated;
         });
       }
       var elements = [];
       if (walkRoot.nodeType === 1) elements.push(walkRoot);
-      if (walkRoot.querySelectorAll) {
-        var descendants = walkRoot.querySelectorAll("*");
-        for (var e = 0; e < descendants.length; e++) elements.push(descendants[e]);
-      }
+      if (walkRoot.querySelectorAll) elements = elements.concat(Array.prototype.slice.call(walkRoot.querySelectorAll("*")));
       elements.forEach(function (el) {
-        if (el.closest && el.closest("script, style, noscript, template, #vm-lang-switch-btn")) return;
-        ["placeholder", "aria-label", "title", "alt", "data-label"].forEach(function (attr) {
-          if (!el.hasAttribute(attr)) return;
-          var saved = vmAttributeOriginals.get(el);
-          if (!saved) { saved = {}; vmAttributeOriginals.set(el, saved); }
-          if (!Object.prototype.hasOwnProperty.call(saved, attr)) saved[attr] = el.getAttribute(attr);
-          var original = saved[attr];
-          var translated = activeLang === "en" ? translateValue(original, el) : original;
-          if (el.getAttribute(attr) !== translated) el.setAttribute(attr, translated);
-        });
+        if (vmExcludedElement(el) || vmIsExplicitDescendant(el)) return;
+        vmAttributeList(el).forEach(function (attr) { vmApplyAttribute(el, attr, activeLang); });
       });
-    }
+    });
     if (fullScan) {
-      if (document.title !== vmLastAppliedTitle) vmPageTitleOriginal = document.title;
-      vmLastAppliedTitle = activeLang === "en" ? translateValue(vmPageTitleOriginal, document.querySelector("title")) : vmPageTitleOriginal;
-      if (document.title !== vmLastAppliedTitle) document.title = vmLastAppliedTitle;
+      var title = vmTranslateState(vmSourceTextState(vmPageTitleOriginal, "hi"), activeLang, document.querySelector("title"));
+      if (document.title !== title) document.title = title;
     }
   }
-
   function applyLanguageState(lang) {
     var activeLang = SUPPORTED_LANGS.indexOf(lang) !== -1 ? lang : "hi";
     var previousLang = document.documentElement.getAttribute("data-vm-lang") || activeLang;
     document.documentElement.setAttribute("lang", activeLang);
     document.documentElement.setAttribute("data-vm-lang", activeLang);
     try { window.localStorage.setItem(STORAGE_KEY, activeLang); } catch (e) {}
-
-    var nodes = document.querySelectorAll("[data-i18n-hi]");
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      var hiVal = el.getAttribute("data-i18n-hi");
-      var enVal = el.getAttribute("data-i18n-en");
-      var customVal = el.getAttribute("data-i18n-" + activeLang);
-      if (activeLang === "en") {
-        var explicitEnglish = enVal ? stripParentheticalForEnglish(enVal) : translateValue(hiVal, el);
-        el.textContent = vmHasHindi(explicitEnglish) ? (vmFlagMissingTranslation(el), explicitEnglish) : explicitEnglish;
-      }
-      else if (customVal) el.textContent = customVal;
-      else if (hiVal) el.textContent = hiVal;
-    }
-
-
-    var navAndHeaderItems = document.querySelectorAll(".site-header .brand-name, .site-header .main-nav a, .site-header .cart-trigger-btn > span:first-child");
-    for (var n = 0; n < navAndHeaderItems.length; n++) {
-      var item = navAndHeaderItems[n];
-      if (!item.getAttribute("data-vm-orig-text")) {
-        item.setAttribute("data-vm-orig-text", item.textContent);
-      }
-      var orig = item.getAttribute("data-vm-orig-text");
-      item.textContent = activeLang === "en" ? translateTextNodeValue(orig, "en") : orig;
-    }
-
+    if (window.vmTranslationObserver) window.vmTranslationObserver.disconnect();
+    applyUnifiedTranslations(activeLang);
     var enLines = document.querySelectorAll(".vm-card-en-line, .vm-name-en");
     for (var j = 0; j < enLines.length; j++) {
       enLines[j].style.display = activeLang === "en" ? "" : "none";
       var hiLine = enLines[j].parentElement && enLines[j].parentElement.querySelector(".vm-card-hi-line, .vm-name-hi");
       if (hiLine) hiLine.style.display = activeLang === "en" ? "none" : "";
     }
-
-
-    applyUnifiedTranslations(activeLang);
     if (typeof window.vmFitCardTitles === "function") window.vmFitCardTitles(document);
     document.documentElement.setAttribute("data-vm-lang-pending", "0");
-    if (typeof window.CustomEvent === "function") {
-      document.dispatchEvent(new CustomEvent("vm:languagechange", { bubbles: true, detail: { language: activeLang, previousLanguage: previousLang } }));
-    }
+    if (window.vmTranslationObserver) window.vmTranslationObserver.observe(document.documentElement, window.vmTranslationObserverOptions);
+    if (typeof window.CustomEvent === "function") document.dispatchEvent(new CustomEvent("vm:languagechange", { bubbles: true, detail: { language: activeLang, previousLanguage: previousLang } }));
   }
-
 
   function loadSavedProfile() {
     try { var raw = window.localStorage.getItem(PROFILE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
@@ -1320,59 +1397,50 @@
     }
   }
 
-  function vmTranslateKnownToHindi(value) {
-    var text = String(value || "");
-    var normalized = text.trim().toLowerCase();
-    if (!normalized) return value;
-    for (var i = 0; i < vmTranslationKeys.length; i++) {
-      var key = vmTranslationKeys[i];
-      var english = String(VM_TRANSLATIONS_EN[key] || "").trim();
-      if (!english || english.toLowerCase() !== normalized) continue;
-      var hindi = key;
-      if (window.VMCatalog && typeof window.VMCatalog.splitBilingualName === "function") {
-        var parts = window.VMCatalog.splitBilingualName(key);
-        if (parts && parts.hindi) hindi = parts.hindi;
-      }
-      if (/[\u0900-\u097F]/.test(hindi) && !/[A-Za-z]/.test(hindi)) return hindi;
-    }
-    return value;
-  }
-
-
-
   if (typeof MutationObserver !== "undefined" && document.documentElement) {
     var vmObserverTimer = null;
-    var vmObserverOpts = { childList: true, subtree: true };
     var vmPendingTranslationRoots = new Set();
+    var vmObserverOptions = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title", "alt", "data-label", "content", "value", "data-i18n-hi", "data-i18n-en", "data-i18n-attr"] };
     var vmTranslationObserver = new MutationObserver(function (records) {
       records.forEach(function (record) {
-        for (var i = 0; i < record.addedNodes.length; i++) {
-          var added = record.addedNodes[i];
-          var root = added.nodeType === 1 ? added : (added.parentElement || null);
-          if (root && root !== document.documentElement && root !== document.body) vmPendingTranslationRoots.add(root);
+        var target = record.target;
+        var el = target.nodeType === 1 ? target : target.parentElement;
+        if (!el || vmExcludedElement(el)) return;
+        if (record.type === "characterData") {
+          vmTextOriginals.delete(target);
+          if (vmMissingTranslationNodes) vmMissingTranslationNodes.delete(target);
+          vmPendingTranslationRoots.add(el);
+        } else if (record.type === "attributes") {
+          if (record.attributeName && vmAttributeOriginals.has(el)) delete vmAttributeOriginals.get(el)[record.attributeName];
+          vmPendingTranslationRoots.add(el);
+        } else {
+          for (var i = 0; i < record.addedNodes.length; i++) {
+            var added = record.addedNodes[i];
+            var root = added.nodeType === 1 ? added : (added.parentElement || null);
+            if (root && !vmExcludedElement(root)) vmPendingTranslationRoots.add(root);
+          }
         }
       });
       if (vmObserverTimer) clearTimeout(vmObserverTimer);
       vmObserverTimer = setTimeout(function () {
-        vmTranslationObserver.disconnect();
         var roots = Array.from(vmPendingTranslationRoots);
         vmPendingTranslationRoots.clear();
         roots = roots.filter(function (root, index) {
-          if (!root || !root.isConnected) return false;
+          if (!root || !root.isConnected || vmExcludedElement(root)) return false;
           for (var i = 0; i < roots.length; i++) if (i !== index && roots[i] && roots[i].contains && roots[i].contains(root)) return false;
           return true;
         });
+        if (!roots.length) return;
+        vmTranslationObserver.disconnect();
         try {
-          if (roots.length) {
-            var currentLang = document.documentElement.getAttribute("data-vm-lang") || detectDeviceLanguage();
-            applyUnifiedTranslations(currentLang === "en" ? "en" : "hi", roots);
-          }
-        } finally {
-          if (document.documentElement) vmTranslationObserver.observe(document.documentElement, vmObserverOpts);
-        }
-      }, 250);
+          var currentLang = document.documentElement.getAttribute("data-vm-lang") || "hi";
+          applyUnifiedTranslations(currentLang === "en" ? "en" : "hi", roots);
+        } finally { vmTranslationObserver.observe(document.documentElement, vmObserverOptions); }
+      }, 80);
     });
-    vmTranslationObserver.observe(document.documentElement, vmObserverOpts);
+    window.vmTranslationObserver = vmTranslationObserver;
+    window.vmTranslationObserverOptions = vmObserverOptions;
+    vmTranslationObserver.observe(document.documentElement, vmObserverOptions);
   }
 
   if (document.readyState === "loading") {
@@ -1386,14 +1454,38 @@
   }
   document.addEventListener("vm:languagechange", enhanceFormsWithEasyExamples);
 
+  var VM_STATUS_LABELS = {
+    PAYMENT_REVIEW: { hi: "भुगतान जाँच में", en: "Payment under review" },
+    VERIFIED: { hi: "सत्यापित", en: "Verified" },
+    READY_FOR_PROCESSING: { hi: "तैयारी के लिए तैयार", en: "Ready for processing" },
+    PACKED: { hi: "पैक किया गया", en: "Packed" },
+    DISPATCHED: { hi: "भेज दिया गया", en: "Dispatched" },
+    DELIVERED: { hi: "डिलीवर किया गया", en: "Delivered" },
+    PENDING: { hi: "लंबित", en: "Pending" },
+    IN_PROGRESS: { hi: "कार्य प्रगति पर है", en: "In progress" },
+    READY_FOR_PICKUP: { hi: "ले जाने के लिए तैयार", en: "Ready for pickup" },
+    CANCELLED: { hi: "रद्द", en: "Cancelled" }
+  };
   window.VM_LangController = {
     detectDeviceLanguage: detectDeviceLanguage,
     applyLanguageState: applyLanguageState,
     stripParentheticalForEnglish: stripParentheticalForEnglish,
     getTranslatedText: function (value, targetLanguage) {
       return targetLanguage === "en" ? vmTranslateKnown(value) : vmTranslateKnownToHindi(value);
+    },
+    localizeStatus: function (value, targetLanguage) {
+      var raw = String(value == null ? "" : value).trim();
+      var lang = targetLanguage === "en" ? "en" : "hi";
+      var key = raw.toUpperCase().replace(/[ -]+/g, "_");
+      if (VM_STATUS_LABELS[key]) return VM_STATUS_LABELS[key][lang];
+      return lang === "en" ? vmTranslateKnown(raw) : vmTranslateKnownToHindi(raw);
     }
   };
+  window.addEventListener("storage", function (event) {
+    if (event.key !== STORAGE_KEY || !event.newValue) return;
+    var next = SUPPORTED_LANGS.indexOf(String(event.newValue).toLowerCase()) !== -1 ? String(event.newValue).toLowerCase() : "hi";
+    if (document.documentElement.getAttribute("data-vm-lang") !== next) applyLanguageState(next);
+  });
 })();
 
 /* One shared switch handler and visual-state synchronizer. */
