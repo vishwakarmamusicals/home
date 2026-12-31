@@ -1052,7 +1052,23 @@
     "kg भार": "kg weight",
     "ऑर्डर दर्ज होने के बाद भुगतान": "After an order is placed, payment",
     "में रहता है। Zoho Invoice के माध्यम से UPI या HDFC Bank Transfer सत्यापन के बाद ही कार्यशाला तैयारी और Delhivery One डिस्पैच आगे बढ़ता है।": " remains under review. Workshop preparation and dispatch through Delhivery One proceed only after UPI or HDFC Bank Transfer is verified via Zoho Invoice.",
-    "पार्सल शिपिंग पिनकोड और उपलब्ध वज़न डेटा के आधार पर अनुमानित है। विशेष सहायता के लिए +91 97550 88022 पर कॉल करें।": "Parcel shipping is estimated from the PIN code and available weight data. For special assistance, call +91 97550 88022."
+    "पार्सल शिपिंग पिनकोड और उपलब्ध वज़न डेटा के आधार पर अनुमानित है। विशेष सहायता के लिए +91 97550 88022 पर कॉल करें।": "Parcel shipping is estimated from the PIN code and available weight data. For special assistance, call +91 97550 88022.",  "संपर्क व दुकान का पता →": "Contact & Shop Address →"
+,  "🔎 ऑर्डर / मरम्मत स्टेटस जाँचें": "🔎 Check Order / Repair Status"
+,  "अपनी ID अंग्रेज़ी अक्षरों (A–Z) और अंकों (0–9) में दर्ज करें।": "Enter your ID using English letters (A–Z) and digits (0–9)."
+,  "सत्यापन के लिए मोबाइल नंबर के अंतिम 4 अंक (0–9) दर्ज करें।": "Enter the last 4 digits (0–9) of your mobile number for verification."
+,  "🔎 स्थिति देखें": "🔎 Check Status"
+,  "🛠️ मरम्मत कार्य की स्थिति": "🛠️ Repair Job Status"
+,  "जॉब ID:": "Job ID:"
+,  "स्थिति:": "Status:"
+,  "वाद्य:": "Instrument:"
+,  "संभावित तिथि:": "Estimated Date:"
+,  "📦 ऑर्डर / बिल की स्थिति": "📦 Order / Invoice Status"
+,  "रिकॉर्ड ID:": "Record ID:"
+,  "भुगतान:": "Payment:"
+,  "डिलीवरी:": "Delivery:"
+,  "कूरियर ट्रैकिंग:": "Courier Tracking:"
+,  "⏳ स्थिति जाँची जा रही है...": "⏳ Checking status..."
+,  "अभी ऑनलाइन स्थिति देखने में समस्या आ रही है। कृपया +91 97550 88022 पर सीधे कॉल करें।": "Unable to check status online right now. Please call +91 97550 88022 directly."
   };
   var vmTextOriginals = new WeakMap();
   var vmAttributeOriginals = new WeakMap();
