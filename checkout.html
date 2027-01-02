@@ -158,7 +158,7 @@
       </div>
       <p class="pfn-copy">
         <span class="pfn-copy-main">© 2026 विश्वकर्मा म्यूज़िकल्स | फ़ोन: <a href="tel:+919755088022">+91 97550 88022</a> | ईमेल: <a href="mailto:info@vishwakarmamusicals.in">info@vishwakarmamusicals.in</a></span>
-        <span class="pfn-gst-line">GSTIN: 23BSDPV5529B1ZV</span>
+        
       </p>
     </footer>
   </div>
@@ -294,6 +294,7 @@
               return {
                 sku: String(item.sku || "").trim(),
                 name: sanitizeVMText(String(item.name || item.sku || "").trim()),
+                nameEn: sanitizeVMText(String(item.nameEn || item.name || item.sku || "").trim()),
                 qty: Math.max(1, Math.floor(Number(item.qty) || 1))
               };
             }),
@@ -327,8 +328,23 @@
               "ऑर्डर दर्ज होने के बाद भुगतान की जाँच के लिए थोड़ा समय दें। Zoho Invoice के अनुसार UPI या HDFC Bank Transfer सत्यापन के बाद ही तैयारी/डिस्पैच होगा।<br>" +
               "<a href=\"contact.html\" style=\"color:#a7f3c5;text-decoration:underline;display:inline-block;margin-top:6px;\">ऑर्डर स्थिति देखें →</a>";
 
+            var preSummary = window.VMCartUI ? window.VMCartUI.summarize(items) : { count: 0, total: 0 };
+            var estShip = estimateShipping(items, pin);
+            var placedItemsHtml = items.map(function (it) {
+              var label = (window.VM_LANG === "en" && it.nameEn) ? it.nameEn : (it.name || it.sku);
+              return "<li>" + escapeCheckoutHtml(sanitizeVMText(label)) + " × " + Number(it.qty || 1) + "</li>";
+            }).join("");
             try { localStorage.removeItem(VM_CONFIG.cartStorageKey); } catch (ignore) {}
+            if (window.VMCartUI && typeof window.VMCartUI.syncBadge === "function") {
+              window.VMCartUI.syncBadge();
+            }
             renderCheckoutSummary();
+            resBox.innerHTML +=
+              "<div style=\"margin-top:8px;padding-top:8px;border-top:1px solid rgba(167,243,197,0.3);font-size:0.92rem;\">" +
+              "<strong>दर्ज आइटम (" + preSummary.count + "):</strong><ul style=\"margin:4px 0 6px 18px;\">" + placedItemsHtml + "</ul>" +
+              "उप-योग: ₹" + Number(preSummary.total || 0).toLocaleString("en-IN") +
+              " | अनुमानित शिपिंग: ₹" + Number(estShip || 0).toLocaleString("en-IN") +
+              "</div>";
           } catch (err) {
             resBox.style.display = "block";
             resBox.style.background = "#3b130a";
