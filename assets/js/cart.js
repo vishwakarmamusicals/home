@@ -1,3 +1,13 @@
+
+/* VM_NAME_I18N_FALLBACK_PATCH */
+function vmResolveItemName(item, lang) {
+  if (!item || typeof item !== "object") return "";
+  const isEn = String(lang || document.documentElement.lang || "hi").toLowerCase().startsWith("en");
+  const hi = String(item.nameHi || item.Item_Name_HI || item.name_hi || vmResolveItemName(item) || "").trim();
+  const en = String(item.nameEn || item.Item_Name_EN || item.name_en || vmResolveItemName(item) || "").trim();
+  return isEn ? (en || hi) : (hi || en);
+}
+
 function vmEscapeHtml(value) {
   return String(value == null ? "" : value)
     .replace(/&/g, "&amp;")
