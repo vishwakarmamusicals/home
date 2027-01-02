@@ -2,9 +2,10 @@
 /* VM_NAME_I18N_FALLBACK_PATCH */
 function vmResolveItemName(item, lang) {
   if (!item || typeof item !== "object") return "";
-  const isEn = String(lang || document.documentElement.lang || "hi").toLowerCase().startsWith("en");
-  const hi = String(item.nameHi || item.Item_Name_HI || item.name_hi || vmResolveItemName(item) || "").trim();
-  const en = String(item.nameEn || item.Item_Name_EN || item.name_en || vmResolveItemName(item) || "").trim();
+  const activeLang = String(lang || window.VM_LANG || document.documentElement.lang || "hi").toLowerCase();
+  const isEn = activeLang.startsWith("en");
+  const hi = String(item.nameHi || item.Item_Name_HI || item.name_hi || item.name || "").trim();
+  const en = String(item.nameEn || item.Item_Name_EN || item.name_en || item.name || "").trim();
   return isEn ? (en || hi) : (hi || en);
 }
 
@@ -114,7 +115,7 @@ window.VMCartUI = {
     return items.filter(function (i) { return i && i.sku; }).map(function (i) {
       return {
         sku: String(i.sku).trim(),
-        name: sanitizeVMText(String(i.name || i.sku).trim()),
+        name: sanitizeVMText(vmResolveItemName(i) || String(i.sku || "").trim()),
         price: Number(i.price) || 0,
         qty: Math.max(1, Math.min(10000, Number(i.qty) || 1)),
         weightGrams: Number(i.weightGrams) || 5000

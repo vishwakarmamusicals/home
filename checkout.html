@@ -252,7 +252,7 @@
         listEl.innerHTML = items.map(function (item) {
           var quantity = Math.max(1, Math.floor(Number(item.qty) || 1));
           var line = (Number(item.price) || 0) * quantity;
-          return '<div class="summary-line"><span>' + escapeCheckoutHtml(item.name) + ' × ' + quantity + '</span><strong>₹' + Number(line).toLocaleString("en-IN") + '</strong></div>';
+          return '<div class="summary-line"><span>' + escapeCheckoutHtml((String(window.VM_LANG || document.documentElement.lang || "hi").toLowerCase().startsWith("en") ? (item.nameEn || item.name || item.sku || "") : (item.nameHi || item.name || item.sku || ""))) + ' × ' + quantity + '</span><strong>₹' + Number(line).toLocaleString("en-IN") + '</strong></div>';
         }).join("");
       }
 
